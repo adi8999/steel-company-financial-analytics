@@ -1,10 +1,10 @@
-# Phase 7: Power BI Star-Schema Architecture & 6-Page Dashboard Build Guide (Deliverable 8)
+# Phase 7: Power BI Star-Schema Architecture & 11-Page Dashboard Build Guide (Deliverable 8)
 
-**Star-Schema CSV Data Mart (`7` tables):** `dashboard/powerbi_model/*.csv` (built by [07_build_powerbi_star_schema.py](file:///Users/aditya/End-to-End%20Steel%20Company%20Business%20&%20Financial%20Performance%20Analytics/scripts/07_build_powerbi_star_schema.py))  
-**Power Query M Import Script:** [power_query_m_loader.pq](file:///Users/aditya/End-to-End%20Steel%20Company%20Business%20&%20Financial%20Performance%20Analytics/dashboard/power_query_m_loader.pq)  
-**Production DAX Measures Library (`30` measures):** [dax_measures.dax](file:///Users/aditya/End-to-End%20Steel%20Company%20Business%20&%20Financial%20Performance%20Analytics/dashboard/dax_measures.dax)  
-**Custom Corporate JSON Theme:** [steel_executive_theme.json](file:///Users/aditya/End-to-End%20Steel%20Company%20Business%20&%20Financial%20Performance%20Analytics/dashboard/steel_executive_theme.json)  
-**Interactive Browser Preview (macOS / Offline):** [interactive_powerbi_preview.html](file:///Users/aditya/End-to-End%20Steel%20Company%20Business%20&%20Financial%20Performance%20Analytics/dashboard/interactive_powerbi_preview.html)
+**Star-Schema CSV Data Mart (`7` tables):** `dashboard/powerbi_model/*.csv` (built by [07_build_powerbi_star_schema.py](../scripts/07_build_powerbi_star_schema.py))  
+**Power Query M Import Script:** [power_query_m_loader.pq](../dashboard/power_query_m_loader.pq)  
+**Production DAX Measures Library (`46` measures):** [dax_measures.dax](../dashboard/dax_measures.dax)  
+**Custom Corporate JSON Theme:** [steel_executive_theme.json](../dashboard/steel_executive_theme.json)  
+**Interactive Browser Preview (Live GitHub Pages / Offline):** [interactive_powerbi_preview.html](../dashboard/interactive_powerbi_preview.html)
 
 ---
 
@@ -12,7 +12,7 @@
 
 In Phase 4, we normalized the source workbook into **18 Third Normal Form (3NF)** MySQL tables to guarantee transactional integrity. However, connecting Power BI visuals directly to 18 snowflake tables creates chained relationships, ambiguous filter paths, and complex cross-table DAX.
 
-Following Microsoft's **VertiPaq Star-Schema Best Practices**, [07_build_powerbi_star_schema.py](file:///Users/aditya/End-to-End%20Steel%20Company%20Business%20&%20Financial%20Performance%20Analytics/scripts/07_build_powerbi_star_schema.py) consolidates the 18 OLTP tables into **3 shared conformed dimensions** and **4 unified business-process fact tables**:
+Following Microsoft's **VertiPaq Star-Schema Best Practices**, [07_build_powerbi_star_schema.py](../scripts/07_build_powerbi_star_schema.py) consolidates the 18 OLTP tables into **3 shared conformed dimensions** and **4 unified business-process fact tables**:
 
 ```mermaid
 erDiagram
@@ -49,13 +49,13 @@ erDiagram
 
 ## 2. Quick Assembly Steps in Power BI Desktop
 
-1. **Import Theme:** In Power BI Desktop, go to **View -> Themes -> Browse for themes** and select [steel_executive_theme.json](file:///Users/aditya/End-to-End%20Steel%20Company%20Business%20&%20Financial%20Performance%20Analytics/dashboard/steel_executive_theme.json).
-2. **Load Star-Schema Tables:** Open **Transform Data (Power Query)**, create text parameter `pModelFolder` pointing to `dashboard/powerbi_model`, and paste the helper function + 7 table queries from [power_query_m_loader.pq](file:///Users/aditya/End-to-End%20Steel%20Company%20Business%20&%20Financial%20Performance%20Analytics/dashboard/power_query_m_loader.pq). Click **Close & Apply**.
+1. **Import Theme:** In Power BI Desktop, go to **View -> Themes -> Browse for themes** and select [steel_executive_theme.json](../dashboard/steel_executive_theme.json).
+2. **Load Star-Schema Tables:** Open **Transform Data (Power Query)**, create text parameter `pModelFolder` pointing to `dashboard/powerbi_model`, and paste the helper function + 7 table queries from [power_query_m_loader.pq](../dashboard/power_query_m_loader.pq). Click **Close & Apply**.
 3. **Configure Date Table & Month Sorting:**
    - Right-click `dim_calendar` -> **Mark as date table** -> select `date`.
    - Select `dim_calendar[year_month]` -> **Column tools -> Sort by column** -> select `year_month_sort`.
 4. **Verify Relationships:** In **Model View**, connect the 10 `1:*` single-direction relationships listed above and hide foreign-key columns (`txn_date`, `party_id`, `product_category`) on the 4 fact tables so report authors always slice from the shared dimensions.
-5. **Create `_Measures` Table:** Click **Enter Data** -> create an empty table named `_Measures`, then paste the measures from [dax_measures.dax](file:///Users/aditya/End-to-End%20Steel%20Company%20Business%20&%20Financial%20Performance%20Analytics/dashboard/dax_measures.dax) (organized into Display Folders: `1. Sales`, `2. Procurement`, `3. Expenses`, `4. Payments`).
+5. **Create `_Measures` Table:** Click **Enter Data** -> create an empty table named `_Measures`, then paste the measures from [dax_measures.dax](../dashboard/dax_measures.dax) (organized into Display Folders: `1. Sales`, `2. Procurement`, `3. Expenses`, `4. Payments`).
 
 ---
 
@@ -127,7 +127,7 @@ erDiagram
 
 ## 5. Phase 7 Enhancement: 5 Advanced BI Pages (Pages 7–11) & MoM/YoY Upgrades
 
-To elevate the dashboard from a 6-page core reporting pack into an **11-page executive analytics suite**, the following enhancements were added to [interactive_powerbi_preview.html](file:///Users/aditya/End-to-End%20Steel%20Company%20Business%20&%20Financial%20Performance%20Analytics/dashboard/interactive_powerbi_preview.html), [dax_measures.dax](file:///Users/aditya/End-to-End%20Steel%20Company%20Business%20&%20Financial%20Performance%20Analytics/dashboard/dax_measures.dax) (`46` total measures), and `dashboard/powerbi_model/*.csv`:
+To elevate the dashboard from a 6-page core reporting pack into an **11-page executive analytics suite**, the following enhancements were added to [interactive_powerbi_preview.html](../dashboard/interactive_powerbi_preview.html), [dax_measures.dax](../dashboard/dax_measures.dax) (`46` total measures), and `dashboard/powerbi_model/*.csv`:
 
 ### Cross-Cutting Upgrades (Pages 1–11)
 - **From–To Month Date-Range Slicers:** Upgraded single-month selection to full `From Month` / `To Month` range filtering alongside `Year`, `Product Category`, `Counterparty`, and `Channel / Stream`.
