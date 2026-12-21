@@ -1,0 +1,11 @@
+worksheet,raw_excel_rows,clean_rows,metric,raw_workbook_displayed,clean_verified_value,difference,root_cause_documented
+PURCHASE,178,138,Net Purchases (AED),13837003.61,13837003.61,0.0,"Dropped 6 subtotal + 33 blank + scratch Col Q rows; unmerged K10:O12 into 3 exact weight lines (7.540, 8.482, 7.905 MT)"
+CN PARTY,42,5,Supplier Credit Notes Net (AED),181312.0,94846.55,-86465.45,Fixed raw cell M22 double-counting subtotals in rows 7 & 9 (+91.2% raw inflation)
+SALSE,212,174,Domestic Active Gross Net-of-VAT (AED),16659465.94,16603360.7,-56105.24,"Removed 1 verified exact duplicate row (Row 196 = AED 56,105.24); moved 15 INV-CANCELLED to voided table; fixed blank M80 (+59.3k gross) & Row 32 weight (90.04->9.04 MT)"
+CN PRIME,42,6,Customer Credit Notes Net (AED),160838.0,160838.0,0.0,Normalized missing slash in reversed invoice FK; dropped 10 subtotal/placeholder rows
+Export,346,271,"Export Revenue (AED, 0% VAT)",13626185.63,6813092.82,-6813092.81,Fixed critical K346 =SUM(K2:K345) bug that double-counted section subtotals by +100%; parsed 53 tab-polluted Oct-25 dates
+Import,67,53,Import Shipments CIF (USD),4206659.69,4206659.69,0.0,Split side-by-side table into 17 shipments + 36 USD wire payments; fixed Row 19 contract date inversion (2025-11-04 -> 2025-06-04)
+Services,240,171,True Direct Logistics & Clearing OpEx (AED),2563704.7,341422.27,-2222282.43,"Reclassified AED 2,088,782.43 pass-through customs cargo principal & AED 133,500.00 pickup truck CapEx out of OpEx"
+Expenses,79,63,"SG&A, Aggregated Payroll & Commissions (AED)",555181.0,554181.0,-1000.0,"Merged Row 58 PENDING accrual into Row 63 cash deposit settlement (-AED 1,000 duplicate); corrected Mar-26 salary date typo"
+PAYMENT RECEIVABLE,120,41,2025 AR Posted Receipts (AED),1362085.64,1362085.64,0.0,Dropped accidental duplicate copy-paste block (rows 58-120); fixed H18 instalment balance double-count (-AED 183.8k); fixed 4 New-Year date typos
+PAYMENT PAYBLE,106,96,2025 AP Reconciled Paid (AED),2540057.07,2709781.07,169724.0,"Rescued +AED 169,724.00 cheque amounts typed inside CHEQUE NO text (rows 61-62); fixed mistyped Row 66 bill ref & '12-DEP-25' date"

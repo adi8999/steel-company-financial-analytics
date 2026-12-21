@@ -12,9 +12,9 @@
 If you load raw spreadsheet tabs directly into SQL as 10 flat tables, **two serious database failures occur**:
 
 1. **MySQL InnoDB Rejects Non-Unique Foreign Keys (`ERROR 1822`):**
-   - On `SALSE`, multi-item invoices like `PFGS/2025/INV/004` appear on **multiple rows** (one row per steel item). In MySQL 8.0+, a child table (`receivables_2025` or `sales_credit_notes`) **cannot** declare `FOREIGN KEY (sales_inv_no) REFERENCES domestic_sales_lines(document_no)` unless `document_no` is `UNIQUE` in the parent table!
+   - On `SALSE`, multi-item invoices like `SAL_INV_xxx` appear on **multiple rows** (one row per steel item). In MySQL 8.0+, a child table (`receivables_2025` or `sales_credit_notes`) **cannot** declare `FOREIGN KEY (sales_inv_no) REFERENCES domestic_sales_lines(document_no)` unless `document_no` is `UNIQUE` in the parent table!
 2. **M-to-N Join Fan-Out (Double-Counting Revenue & Cash):**
-   - Suppose Invoice `INV/004` has `2` steel line items in `SALSE` and `2` payment instalments in `PAYMENT RECEIVABLE`. Joining those two line-level tables directly on `INV NO` produces `2 × 2 = 4` rows—**doubling both sales revenue and payments received**!
+   - Suppose Invoice `SAL_INV_004` has `2` steel line items in `SALSE` and `2` payment instalments in `PAYMENT RECEIVABLE`. Joining those two line-level tables directly on `INV NO` produces `2 × 2 = 4` rows—**doubling both sales revenue and payments received**!
    - The exact same fan-out happens on `Import` Contract `#6` (`4` shipments × `9` USD wire payments = `36` multiplied rows!) and multi-line `PURCHASE` / `Services` bills paid via multiple post-dated cheques in `PAYMENT PAYBLE`.
 
 ### Our 3NF Solution: Header + Line Separation
@@ -76,7 +76,7 @@ erDiagram
 | 18 | `payables_2025` | 2025 AP PDC/payment line | 96 | `ap_line_id` | `CHECK` exclusive purchase vs. service FK | `supplier_party_id` → `dim_counterparties`; `linked_purchase_invoice_id` → `purchase_invoices`; `linked_service_invoice_id` → `service_invoices` |
 
 ### Why We Deliberately Did NOT Force Hard Foreign Keys in Two Places
-1. **`service_lines.linked_doc_ref` (`28` populated rows):** Contains slash-concatenated multi-invoice strings (`PFGS/2025/INV/005/PFGS/2025/INV/006`) and mixed document types (`PO`, `INV`, `DN`, `Export`, `Import`). Inventing a single-column FK would reject valid multi-drop truck trips.
+1. **`service_lines.linked_doc_ref` (`28` populated rows):** Contains slash-concatenated multi-invoice strings (`SAL_INV_xxx/SAL_INV_xxx`) and mixed document types (`PO`, `INV`, `DN`, `Export`, `Import`). Inventing a single-column FK would reject valid multi-drop truck trips.
 2. **`operating_expenses.vendor_party_id` (`NULL` on non-corporate rows):** Salaries (`PAYROLL_POOL`), government fees (`GOVT_VISA_SERVICES`, `GOVT_ECONOMIC_DEPT`), and individual sales agents (`COMMISSION_AGENT_01`/`02`) are not B2B corporate trade counterparties, so `vendor_party_id` is cleanly `NULL` while corporate service vendors (accounting & typing centers) link to `dim_counterparties`.
 
 ---

@@ -14,7 +14,7 @@
 | `B` | `MODE` | Transaction type constant (`'PURCHASE'`) | `text` | `VARCHAR(20)` | `0` (`0.0%`) | Single constant value | Public |
 | `C` | `SUPPLIER NAME` | Legal name of domestic UAE steel supplier | `text` | `VARCHAR(120)` → `party_id` | `0` (`0.0%`) | `26` raw strings; multiple typos/tabs/newlines/quotes | **Confidential (Anonymize)** |
 | `D` | `STATE` | UAE Emirate of supplier (`DUBAI`, `SHARJAH`, `UMM AL QUWAIN`, `ABU DHABI`, `AJMAN`, `RAS AL KHAIMAH`) | `text` | `VARCHAR(40)` | `0` (`0.0%`) | `8` raw casing/trailing-space variants for `6` Emirates | Public |
-| `E` | `PO REF NO` | Internal Purchase Order reference (`PFGS/2025/PO/...`) | `text` | `VARCHAR(40)` | `119` (`86.2%`) | Populated only on `19` rows in May–Nov 2025 | Internal |
+| `E` | `PO REF NO` | Internal Purchase Order reference (`PO_xxx`) | `text` | `VARCHAR(40)` | `119` (`86.2%`) | Populated only on `19` rows in May–Nov 2025 | Internal |
 | `F` | `INV.NO` | Supplier's tax invoice number | `number` (111), `text` (27) | `VARCHAR(50)` | `0` (`0.0%`) | Composite key with `SUPPLIER NAME`; trailing spaces on 3 rows | Internal |
 | `G` | `INV DATE` | Supplier invoice issue date (`2025-05-27` to `2026-09-12`) | `date` | `DATE` | `0` (`0.0%`) | Authoritative transaction date | Public |
 | `H` | `ITEM NAM` *(typo)* | Steel product description & dimensions (e.g., `HR COIL`, `GI COIL`, `HR SHEET`, `MS TUBE`, `UB BEAM`, `SEAMLESS PIPE`, `SCAFFOLDING`) | `text` | `VARCHAR(150)` | `48` (`34.8%`) | Missing on most rows from Feb–Sep 2026 | Public |
@@ -39,8 +39,8 @@
 | `B` | `MODE` | Transaction mode (`'CN'`) | `text` | `VARCHAR(10)` | `0` (`0.0%`) | Constant `'CN'` | Public |
 | `C` | `BUTYERS NAME` *(typo)* | Customer receiving the credit note | `text` | `VARCHAR(120)` → `party_id` | `0` (`0.0%`) | Trailing `\t`; singular/plural variant vs `SALSE` | **Confidential (Anonymize)** |
 | `D` | `STATE` | Customer UAE Emirate (`DUBAI`) | `text` | `VARCHAR(40)` | `0` (`0.0%`) | Matches `SALSE` | Public |
-| `E` | `INV REF.` | Original local sales invoice reversed | `text` | `VARCHAR(40)` (FK → `SALSE`) | `0` (`0.0%`) | `PFGS2026INV082` missing `/` separators; trailing `\t` | Internal |
-| `F` | `TAX CREDIT NOTE NO` | Official Credit Note ID (`PFGS/2026/CN/001`–`003`) | `text` | `VARCHAR(40)` | `0` (`0.0%`) | Composite PK with line number; trailing `\t` | Internal |
+| `E` | `INV REF.` | Original local sales invoice reversed | `text` | `VARCHAR(40)` (FK → `SALSE`) | `0` (`0.0%`) | `SAL_INV_106 (missing-slash raw ref)` missing `/` separators; trailing `\t` | Internal |
+| `F` | `TAX CREDIT NOTE NO` | Official Credit Note ID (`SAL_CN_001`–`003`) | `text` | `VARCHAR(40)` | `0` (`0.0%`) | Composite PK with line number; trailing `\t` | Internal |
 | `G` | `INV DATE` | Credit note issue date (`2026-07-21`) | `date` | `DATE` | `0` (`0.0%`) | Date of reversal (not original invoice date) | Public |
 | `H` | `ITEM NAM` *(typo)* | Returned item description | `text` | `VARCHAR(150)` | `0` (`0.0%`) | Recovers item details missing on Apr/Jul 2026 `SALSE` rows! | Public |
 | `I` | `GARDE` *(typo)* | Steel grade (`A36`) | `text` | `VARCHAR(30)` | `5` (`83.3%`) | Blank on painted scaffolding items | Public |
@@ -63,7 +63,7 @@
 | `B` | `MODE` | Transaction mode (`'SALES'`) | `text` | `VARCHAR(20)` | `0` (`0.0%`) | Constant `'SALES'` (even on `DN` rows) | Public |
 | `C` | `CUSTOMER NAME` | Domestic buyer name (or `'INV-CANCELLED'`) | `text` | `VARCHAR(120)` → `party_id` | `0` (`0.0%`) | `15` rows are `'INV-CANCELLED'`; heavy `\t`/`\n`/spelling variants | **Confidential (Anonymize)** |
 | `D` | `STATE` | Buyer's UAE Emirate | `text` | `VARCHAR(40)` | `15` (`7.9%`) | Missing only on the `15` cancelled invoices; `12` text variants across `6` Emirates | Public |
-| `E` | `INV NO` | Tax Invoice (`PFGS/YYYY/INV/NNN`) or Delivery Note (`PFGS/2026/DN/NNN`) number | `text` | `VARCHAR(40)` | `0` (`0.0%`) | Multi-line invoices share `INV NO`; `DN/0120` & `DN/0121` duplicated in Sep 2026 | Internal |
+| `E` | `INV NO` | Tax Invoice (`SAL_INV_NNN`) or Delivery Note (`SAL_DN_NNN`) number | `text` | `VARCHAR(40)` | `0` (`0.0%`) | Multi-line invoices share `INV NO`; `SAL_DN_034` & `SAL_DN_035` duplicated in Sep 2026 | Internal |
 | `F` | `INV.DATE` | Invoice / Delivery Note date (`2025-05-27` to `2026-09-15`) | `date` | `DATE` | `15` (`7.9%`) | Missing only on the `15` cancelled invoices | Public |
 | `G` | `ITEM NAME` | Sold steel item description (or transport recharge on row 20) | `text` | `VARCHAR(150)` | `117` (`61.6%`) | Missing on `102` active Feb–Sep 2026 rows + `15` cancelled rows | Public |
 | `H` | `QTY PCS` | Sold piece count (`1`–`976`) | `number` | `INT` | `124` (`65.3%`) | Formula `=30+58` on row 68 | Public |
@@ -149,7 +149,7 @@
 | `C` | `CUSTOMER NAME` | Saudi Arabian buyer legal name | `text` | `VARCHAR(120)` → `party_id` | `0` (`0.0%`) | `5` distinct buyers (`6` raw strings due to trailing `\t`) | **Confidential (Anonymize)** |
 | `D` | `ADDRESS` | Destination city (`'RIYADH'`) | `text` | `VARCHAR(60)` | `0` (`0.0%`) | Single value `'RIYADH'` | Public |
 | `E` | `TRN` | Buyer's Saudi VAT / National Registration Number | `text` | *Redact / Drop* (`has_trn` flag) | `197` (`72.7%`) | Note: rows `61–63` accidentally paste another buyer's `VAT-...` onto a different Riyadh customer! | **Tier 2 Confidential (Redact)** |
-| `F` | `INV NO` | Export Commercial Invoice ID (`PFGS/INV/YYYY/NNN`) | `text` | `VARCHAR(40)` | `0` (`0.0%`) | `63` distinct invoices; note prefix `PFGS/INV/YYYY/...` differs from local `PFGS/YYYY/INV/...` | Internal |
+| `F` | `INV NO` | Export Commercial Invoice ID (`CORP_PREFIX/INV/YYYY/NNN`) | `text` | `VARCHAR(40)` | `0` (`0.0%`) | `63` distinct invoices; note prefix `CORP_PREFIX/INV/YYYY/...` differs from local `CORP_PREFIX/YYYY/INV/...` | Internal |
 | `G` | `INV.DATE` | Export invoice date (`2025-06-26` to `2026-01-20`) | `date` (218), `text` (53) | `DATE` | `0` (`0.0%`) | Rows `18–70` (`53` rows) stored as text due to trailing `\t` (`'9-Oct-25\t'`) | Public |
 | `H` | `ITEM NAME` | Exported steel sheet/plate/API-5L pipe specification | `text` | `VARCHAR(150)` | `0` (`0.0%`) | Complete across all `271` rows! | Public |
 | `I` | `QTY NOS` | Exported piece / bundle count (`1`–`635`) | `number` | `INT` | `0` (`0.0%`) | Complete (`10,538` pieces total) | Public |
@@ -184,16 +184,16 @@
 ---
 
 ## Sheet 9: `PAYMENT RECEIVABLE` (`41` Main Rows in `Table1` | Used Range `A1:L120`)
-*Accounts Receivable collection tracker for **2025 local sales (`PFGS/2025/INV/001`–`035`)** in **AED**.*
+*Accounts Receivable collection tracker for **2025 local sales (`SAL_INV_001`–`035`)** in **AED**.*
 
 | Col | Exact Excel Header | Business Meaning | Observed Raw Type(s) | Target Clean Type | Missing (`n` / `%` of 41 rows) | Key / Relationship & Quality Notes | Confidentiality |
 |---|---|---|---|:---:|---:|---|---|
 | `A` | `BUYER NAME` | Domestic customer name | `text` | `VARCHAR(120)` → `party_id` | `0` (`0.0%`) | `14` raw names (all match 2025 `SALSE` buyers after cleaning) | **Confidential (Anonymize)** |
-| `B` | `LOCAL SALES  INV NO` *(double space)* | Referenced 2025 local sales invoice (`PFGS/2025/INV/001`–`035`) | `text` | `VARCHAR(40)` (FK → `SALSE`) | `0` (`0.0%`) | `35` unique invoices across `41` rows (5 invoices split into 2–3 receipt rows) | Internal |
+| `B` | `LOCAL SALES  INV NO` *(double space)* | Referenced 2025 local sales invoice (`SAL_INV_001`–`035`) | `text` | `VARCHAR(40)` (FK → `SALSE`) | `0` (`0.0%`) | `35` unique invoices across `41` rows (5 invoices split into 2–3 receipt rows) | Internal |
 | `C` | `INV DATE` | Invoice date (`2025-05-27` to `2025-12-31`) | `date` | `DATE` | `0` (`0.0%`) | Row `12` (`INV/008`) has `14-Aug-25` vs `15-Aug-25` in `SALSE` (1-day difference) | Public |
 | `D` | `PAYMENT TERMS` | Credit period granted in days (`0`, `30`, `45`, `90`) | `number` | `INT` | `2` (`4.9%` — instalment sub-rows `22–23`) | Fill down from row `21` (`45` days) | Public |
 | `E` | `DUE DATE` | Calculated payment due date (`=INV DATE + PAYMENT TERMS`) | `date` (formula) | `DATE` | `2` (`4.9%` — rows `22–23`) | Derived formula | Public |
-| `F` | ` INV.AMOUNT` *(leading space)* | Gross invoice amount incl. VAT (AED) | `number` | `DECIMAL(14,2)` | `4` (`9.8%` — blank on 2nd/3rd instalment rows `7, 18, 22, 23`) | Note: `INV/003` and `INV/007` split `INV.AMOUNT` across 2 rows, whereas `INV/004`, `INV/013`, `INV/016` put full `INV.AMOUNT` on row 1 and blank on follow-up rows! | Public |
+| `F` | ` INV.AMOUNT` *(leading space)* | Gross invoice amount incl. VAT (AED) | `number` | `DECIMAL(14,2)` | `4` (`9.8%` — blank on 2nd/3rd instalment rows `7, 18, 22, 23`) | Note: `SAL_INV_003` and `SAL_INV_007` split `INV.AMOUNT` across 2 rows, whereas `SAL_INV_004`, `SAL_INV_013`, `SAL_INV_016` put full `INV.AMOUNT` on row 1 and blank on follow-up rows! | Public |
 | `G` | `RECEIVING AMOUNT` | Cash/cheque amount collected (AED) | `number` | `DECIMAL(14,2)` | `16` (`39.0%`) | Blank on `6` rows that nevertheless have `STATUS=1` and a cheque number or `'RECEIVED'`! | Public |
 | `H` | `DEFERENCE` *(typo for DIFFERENCE)* | Row balance (`INV.AMOUNT - RECEIVING AMOUNT`, AED) | `number` (formula) | `DECIMAL(14,2)` | `0` (`0.0%`) | **Bug in `H18`:** repeats `+91,917.79` instead of `0`, inflating `H56` total by `183,835.58`! | Public |
 | `I` | `DATE` | Collection date **or** text status (`'PENDING'`, `'CHEQUE IN HAND'`, `'RECEIVED'`) | `date` (27), `text` (14) | Split into `receipt_date` (`DATE`) + `collection_note` (`VARCHAR`) | `0` (`0.0%`) | Rows `25, 28–30` have year-typo `2025-01-15` instead of `2026-01-15` | Public |

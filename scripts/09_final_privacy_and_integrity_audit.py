@@ -41,8 +41,11 @@ def build_patterns() -> list[tuple[str, re.Pattern]]:
             pats.append((r.anonymized_id, re.compile(r"\b" + re.escape(raw) + r"\b")))
 
     if SENSITIVE_TOKENS_JSON.exists():
-        extra_tokens = json.loads(SENSITIVE_TOKENS_JSON.read_text(encoding="utf-8")).get("extra_sensitive_tokens", [])
+        cfg = json.loads(SENSITIVE_TOKENS_JSON.read_text(encoding="utf-8"))
+        extra_tokens = cfg.get("extra_sensitive_tokens", [])
         pats += [("SENSITIVE_TOKEN", re.compile(re.escape(t.upper()))) for t in extra_tokens]
+        doc_tokens = cfg.get("document_prefix_tokens", [])
+        pats += [("RAW_DOC_PREFIX", re.compile(re.escape(t.upper()))) for t in doc_tokens]
     return pats
 
 

@@ -1,0 +1,22 @@
+kpi_or_check,unit,layer1_raw_excel,layer2_python_clean,layer3_sql_db,layer4_dashboard_html,max_clean_layer_drift,reconciliation_status,variance_explanation
+Row Count: Active Domestic Sales Lines,rows,175.0,174.0,174.0,174.0,0.0,PASS,Raw had 175 active rows; removed 1 verified exact cell-for-cell duplicate (Row 196)
+Row Count: Export Invoice Lines,rows,271.0,271.0,271.0,271.0,0.0,PASS,Exact 1:1 match across all 4 layers (271 lines; 5 subtotal rows excluded from raw grid)
+Total Net Sales Revenue (Dom + Exp - CN),AED,30124813.58,23255615.52,23255615.52,23255615.52,0.0,PASS,"Raw Excel K346 double-counted Exports (+AED 6,813,092.81) + Row 196 exact duplicate (+AED 56,105.24)"
+Net Domestic Steel Purchases (Net of CN),AED,13655691.61,13742157.06,13742157.06,13742157.06,0.0,PASS,"Raw CN PARTY!M22 double-counted subtotals (-AED 86,465.45 raw understatement of net purchases)"
+Overseas Mill Import Shipments (CIF),USD,4206659.69,4206659.69,4206659.69,4206659.69,0.0,PASS,Exact 1:1 match across all 4 layers (17 shipments across 12 contracts)
+Combined Steel Procurement (UAE + Import Peg),AED,29104649.32,29191114.76,29191114.76,29191114.76,0.0,PASS,Matches exact AED peg across Layers 2-4 (raw diff solely from CN PARTY!M22 subtotal bug)
+Total Verified Operating Expenses,AED,3118885.7,895603.27,895603.27,895603.27,0.0,PASS,"Reclassified -AED 2,088,782.43 pass-through cargo base, -AED 133,500.00 truck CapEx, and -AED 1,000.00 dup accrual"
+Customer Payments Received (2025 AR Posted),AED,1362085.64,1362085.64,1362085.64,1362085.64,0.0,PASS,Exact 1:1 match across all 4 layers (after dropping duplicate copy-paste block rows 58-120)
+Unposted 2025 Customer Receivables Balance,AED,1868750.72,1868750.72,1868750.72,1868750.72,0.0,PASS,Exact 1:1 match across Layers 1-4 (cleaned H18 instalment double-count; includes AED 949.4k STATUS=1 backlog)
+2025 Domestic AP Reconciled Payments Made,AED,2540057.07,2709781.07,2709781.07,2709781.07,0.0,PASS,"Rescued +AED 169,724.00 cheque amounts embedded in CHEQUE NO text on rows 61-62"
+2025 Domestic AP Outstanding Payables,AED,,1141297.46,1141297.46,1141297.46,0.0,PASS,Raw sheet left Dec-2025 BALANCE cells blank; computed dynamically and identical across Layers 2-4
+Overseas Mill USD Wire Payments Made,USD,3520988.54,3520988.54,3520988.54,3520988.53,0.01,PASS,Exact match across all 4 layers (36 USD wire tranches; <= $0.01 peg rounding on dashboard AED->USD back-calc)
+Open Overseas Mill Contract Payables (Peg),AED,2518127.3,2518127.31,2518127.31,2518127.27,0.04,PASS,Exact match across Layers 2-4 (<= AED 0.03 rounding across 36 individual wire conversions)
+Top Customer Total (PARTY_006 Net Sales),AED,,3877133.62,3877133.62,3877133.62,0.0,PASS,"100% identical across Python, SQL, and Dashboard (raw sheet split PARTY_006 across spelling aliases)"
+Top Supplier Total (PARTY_067 Mill Imports),AED,,6336383.9,6336383.9,6336383.9,0.0,PASS,"100% identical across Python, SQL, and Dashboard"
+Imported Stock Snapshot Value (IN STOCK JAN-26),AED,,6841881.46,6841881.46,6841881.46,0.0,PASS,"100% identical across Python, SQL, and Dashboard (9 Chinese shipments)"
+Imported Stock Snapshot Weight (IN STOCK JAN-26),MT,,3214.388,3214.388,3214.388,0.0,PASS,"100% identical across Python, SQL, and Dashboard (3,214.388 MT)"
+Open Mill Import Orders Value (OPEN_ORDER),AED,,4759749.02,4759749.02,4759749.02,0.0,PASS,"100% identical across Python, SQL, and Dashboard (2 Jun-2026 HR Coil contracts; excluded from on-hand stock)"
+Invoice-Level AR Aging Total (2025 Domestic AR),AED,1868750.72,1868750.72,1868750.72,1868750.72,0.0,PASS,Exact AED 0.00 drift across Layers 1-4 after invoice-level rollup (nets paid 2-tranche SAL_INV_013 & PARTY_014 to 0.00)
+Invoice-Level AP Aging Total (2025 Domestic AP),AED,,1141297.46,1141297.46,1141297.46,0.0,PASS,"Exact AED 0.00 drift across Layers 2-4 after excluding PAID_RECONCILED cross-invoice offset (+AED 1,260)"
+Net Recorded Cash Movement (Partial Sub-Ledgers),AED,,-14831271.82,-14831271.82,-14831271.82,0.0,PASS,Exact match across Layers 2-4 (2025 AR inflows - 2025 AP - Mill USD wires - Paid SG&A; <= AED 0.03 peg rounding)

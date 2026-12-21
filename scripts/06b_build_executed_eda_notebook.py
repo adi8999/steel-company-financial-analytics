@@ -442,16 +442,16 @@ plt.show()
 
 # Plot Figure 8: Unusual revenue documents timeline
 all_rev = pd.concat([
-    sal_docs[["document_no", "document_type", "customer_party_id", "inv_date", "doc_net_aed"]].rename(columns={"doc_net_aed": "net_aed"}),
-    exp_docs[["export_inv_no", "customer_party_id", "inv_date", "invoice_net_aed"]].assign(document_type="EXPORT_INVOICE").rename(columns={"export_inv_no": "document_no", "invoice_net_aed": "net_aed"}),
+    sal_docs[["document_no", "document_type", "customer_party_id", "inv_date", "doc_net_aed", "has_suspected_duplicate_key"]].rename(columns={"doc_net_aed": "net_aed"}),
+    exp_docs[["export_inv_no", "customer_party_id", "inv_date", "invoice_net_aed"]].assign(document_type="EXPORT_INVOICE", has_suspected_duplicate_key=0).rename(columns={"export_inv_no": "document_no", "invoice_net_aed": "net_aed"}),
 ], ignore_index=True)
 all_rev["dt"] = pd.to_datetime(all_rev["inv_date"])
 mu, sd = all_rev["net_aed"].mean(), all_rev["net_aed"].std(ddof=1)
 all_rev["z_score"] = (all_rev["net_aed"] - mu) / sd
 rev_cns = set(sal_cns["linked_sales_inv_no"].unique())
 all_rev["group"] = np.select(
-    [all_rev["document_no"].isin(rev_cns), all_rev["document_no"] == "PFGS/2026/DN/0120", all_rev["z_score"] >= 2.5],
-    ["100% Reversed via Jul-26 CN (n=3)", "Reused DN Key DN/0120 (n=1)", "Mega-Order Outlier Z>=2.5 (n=6)"],
+    [all_rev["document_no"].isin(rev_cns), all_rev["has_suspected_duplicate_key"] == 1, all_rev["z_score"] >= 2.5],
+    ["100% Reversed via Jul-26 CN (n=3)", "Reused DN Key SAL_DN_034 (n=1)", "Mega-Order Outlier Z>=2.5 (n=6)"],
     default="Standard Active Document (n=196)",
 )
 
@@ -459,14 +459,14 @@ fig, ax = plt.subplots(figsize=(13.5, 5.2))
 for grp, col, sz, alp in [
     ("Standard Active Document (n=196)", PALETTE["slate"], 32, 0.45),
     ("Mega-Order Outlier Z>=2.5 (n=6)", PALETTE["indigo"], 110, 0.95),
-    ("Reused DN Key DN/0120 (n=1)", PALETTE["amber"], 135, 0.98),
+    ("Reused DN Key SAL_DN_034 (n=1)", PALETTE["amber"], 135, 0.98),
     ("100% Reversed via Jul-26 CN (n=3)", PALETTE["crimson"], 110, 0.95),
 ]:
     sub = all_rev[all_rev["group"] == grp]
     ax.scatter(sub["dt"], sub["net_aed"], c=col, s=sz, alpha=alp, label=grp, edgecolors="white")
 ax.axhline(mu + 2.5 * sd, color=PALETTE["indigo"], ls="--", lw=1.2, label=f"Z = +2.5 Fence (AED {(mu+2.5*sd)/1e3:,.0f}k)")
 ax.yaxis.set_major_formatter(mtick.FuncFormatter(fmt_aed))
-ax.set_title("Figure 8: Revenue Document Anomaly Timeline — Mega-Orders (Z >= 2.5), Reused DN/0120 & Full Reversals", fontweight="bold")
+ax.set_title("Figure 8: Revenue Document Anomaly Timeline — Mega-Orders (Z >= 2.5), Reused SAL_DN_034 & Full Reversals", fontweight="bold")
 ax.legend(loc="upper left")
 plt.tight_layout()
 plt.show()
@@ -475,7 +475,7 @@ unusual_docs[["document_no", "document_type", "customer_party_id", "inv_date", "
 
     ("md", """### Business Meaning of Finding 6 (Working Capital & Unusual Transactions)
 1. **Half of Apparent Unpaid 2025 AR (`AED 949.4k` / `50.8%`) is a Bookkeeping Posting Backlog:** Updating `RECEIVED AMOUNT` for cleared `STATUS = 1` entries (`PARTY_028`, `PARTY_031`, `PARTY_024`) immediately cuts reported unpaid 2025 AR in half, isolating true credit follow-up onto **`PARTY_008` (`AED 418.2k` open)** and **`PARTY_005` (`AED 468.5k` PDCs)**.
-2. **Actionable Anomaly Controls:** Management should (a) enforce unique ERP auto-numbering on Delivery Notes to prevent sequence reuse like `PFGS/2026/DN/0120` (`AED 762.7k` across two dates), (b) convert all `37` Aug–Sep 2026 uninvoiced Delivery Notes (`AED 2.92M` net) into formal UAE VAT Tax Invoices, (c) investigate why April 2026 invoices `INV/045` & `INV/055` took 3 months to be reversed via July credit notes, and (d) review supplier quality specs with `PARTY_003` (`8.12%` purchase return rate)."""),
+2. **Actionable Anomaly Controls:** Management should (a) enforce unique ERP auto-numbering on Delivery Notes to prevent sequence reuse like `SAL_DN_034` (`AED 762.7k` across two dates), (b) convert all `37` Aug–Sep 2026 uninvoiced Delivery Notes (`AED 2.92M` net) into formal UAE VAT Tax Invoices, (c) investigate why two April 2026 invoices to `PARTY_037` took 3 months to be reversed via July credit notes (`SAL_CN_002` & `SAL_CN_003`), and (d) review supplier quality specs with `PARTY_003` (`8.12%` purchase return rate)."""),
 ]
 
 

@@ -674,10 +674,10 @@ def main() -> None:
     # ==================================================================
     # Combine all active revenue documents to compute Z-scores of invoice values over time
     all_rev_docs = pd.concat([
-        sal_docs[["document_no", "document_type", "customer_party_id", "inv_date", "doc_net_aed"]]
+        sal_docs[["document_no", "document_type", "customer_party_id", "inv_date", "doc_net_aed", "has_suspected_duplicate_key"]]
         .rename(columns={"doc_net_aed": "net_aed"}),
         exp_docs[["export_inv_no", "customer_party_id", "inv_date", "invoice_net_aed"]]
-        .assign(document_type="EXPORT_INVOICE")
+        .assign(document_type="EXPORT_INVOICE", has_suspected_duplicate_key=0)
         .rename(columns={"export_inv_no": "document_no", "invoice_net_aed": "net_aed"}),
     ], ignore_index=True)
     all_rev_docs["inv_date_dt"] = pd.to_datetime(all_rev_docs["inv_date"])
@@ -689,12 +689,12 @@ def main() -> None:
     all_rev_docs["anomaly_group"] = np.select(
         [
             all_rev_docs["document_no"].isin(reversed_invs),
-            all_rev_docs["document_no"] == "PFGS/2026/DN/0120",
+            all_rev_docs["has_suspected_duplicate_key"] == 1,
             all_rev_docs["z_score"] >= 2.5,
         ],
         [
             "100% Reversed via Jul-26 Credit Note (3 docs)",
-            "Suspected Reused DN Key (DN/0120: AED 762.7k across 2 dates)",
+            "Suspected Reused DN Key (SAL_DN_034: AED 762.7k across 2 dates)",
             "High-Value Mega-Order Outlier (Z >= 2.5, > AED 560k)",
         ],
         default="Standard Active Billing Document",
@@ -708,7 +708,7 @@ def main() -> None:
     style_map = {
         "Standard Active Billing Document": (PALETTE["slate"], 35, 0.45),
         "High-Value Mega-Order Outlier (Z >= 2.5, > AED 560k)": (PALETTE["indigo"], 115, 0.95),
-        "Suspected Reused DN Key (DN/0120: AED 762.7k across 2 dates)": (PALETTE["amber"], 140, 0.98),
+        "Suspected Reused DN Key (SAL_DN_034: AED 762.7k across 2 dates)": (PALETTE["amber"], 140, 0.98),
         "100% Reversed via Jul-26 Credit Note (3 docs)": (PALETTE["crimson"], 115, 0.95),
     }
     for grp, (col, sz, alp) in style_map.items():
@@ -717,16 +717,9 @@ def main() -> None:
 
     ax.axhline(mu + 2.5 * sd, color=PALETTE["indigo"], linestyle="--", linewidth=1.2,
                label=f"Z = +2.5 Outlier Threshold (AED {(mu + 2.5 * sd)/1e3:,.0f}k)")
-    custom_offsets = {
-        "PFGS/2026/INV/044": (0, 10),
-        "PFGS/2026/INV/060": (0, 10),
-        "PFGS/2026/INV/040": (42, 12),
-        "PFGS/2026/INV/006": (-48, 10),
-        "PFGS/2026/DN/0120": (-38, 18),
-        "PFGS/2026/DN/0111": (-55, -26),
-    }
-    for r in unusual_docs.head(6).itertuples():
-        dx, dy = custom_offsets.get(r.document_no, (0, 9))
+    rank_offsets = [(0, 10), (0, 10), (42, 12), (-48, 10), (-38, 18), (-55, -26)]
+    for idx_u, r in enumerate(unusual_docs.head(6).itertuples()):
+        dx, dy = rank_offsets[idx_u] if idx_u < len(rank_offsets) else (0, 9)
         ax.annotate(f"{r.document_no}\n({r.customer_party_id}: AED {r.net_aed/1e3:,.0f}k)",
                     xy=(r.inv_date_dt, r.net_aed),
                     xytext=(dx, dy), textcoords="offset points",

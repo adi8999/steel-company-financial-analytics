@@ -1,0 +1,8 @@
+relationship_check,child_rows_checked,orphan_rows_found,integrity_status
+domestic_sales_lines -> domestic_sales_documents,174,0,PASS (100% Linked)
+sales_credit_notes -> domestic_sales_documents,6,0,PASS (100% Linked)
+receivables_2025 -> domestic_sales_documents,41,0,PASS (100% Linked)
+purchase_credit_notes -> purchase_invoices,5,0,PASS (100% Linked)
+payables_2025 (PURCHASE) -> purchase_invoices,47,0,PASS (100% Linked)
+payables_2025 (Numbered SERVICES) -> service_invoices,48,0,PASS (100% Linked)
+import_payments -> import_contracts,36,0,PASS (100% Linked)

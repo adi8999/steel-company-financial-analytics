@@ -1,452 +1,452 @@
 sales_fact_id,txn_date,document_no,transaction_type,sales_channel,party_id,destination_country,destination_region,product_category,qty_pcs,qty_mt,net_revenue_aed,vat_aed,gross_revenue_aed,is_return_cn
-DOM_1,2025-05-27,PFGS/2025/INV/001,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Hot-Rolled (HR) Coil & Slit,,20.18,49441.0,2472.05,51913.05,0
-DOM_2,2025-05-28,PFGS/2025/INV/002,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Hot-Rolled (HR) Coil & Slit,,22.49,55100.5,2755.02,57855.52,0
-DOM_3,2025-06-04,PFGS/2025/INV/003,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Hot-Rolled (HR) Coil & Slit,,40.28,98686.0,4934.3,103620.3,0
-DOM_4,2025-06-26,PFGS/2025/INV/004,Domestic Tax Invoice,UAE Domestic,PARTY_014,UAE,Umm Al Quwain,Structural Beams & Angles,36.0,12.96,36936.0,1846.8,38782.8,0
-DOM_5,2025-06-26,PFGS/2025/INV/004,Domestic Tax Invoice,UAE Domestic,PARTY_014,UAE,Umm Al Quwain,Structural Beams & Angles,60.0,16.128,45960.0,2298.0,48258.0,0
-DOM_6,2025-07-01,PFGS/2025/INV/005,Domestic Tax Invoice,UAE Domestic,PARTY_014,UAE,Umm Al Quwain,Structural Beams & Angles,42.0,12.701,36204.0,1810.2,38014.2,0
-DOM_7,2025-07-01,PFGS/2025/INV/005,Domestic Tax Invoice,UAE Domestic,PARTY_014,UAE,Umm Al Quwain,Structural Beams & Angles,20.0,1.154,3300.0,165.0,3465.0,0
-DOM_8,2025-07-01,PFGS/2025/INV/005,Domestic Tax Invoice,UAE Domestic,PARTY_014,UAE,Umm Al Quwain,Structural Beams & Angles,21.0,1.211,3465.0,173.25,3638.25,0
-DOM_9,2025-07-01,PFGS/2025/INV/006,Domestic Tax Invoice,UAE Domestic,PARTY_014,UAE,Umm Al Quwain,Hot-Rolled Chequered Sheet,38.0,5.0,13110.0,655.5,13765.5,0
-DOM_10,2025-07-16,PFGS/2025/INV/007,Domestic Tax Invoice,UAE Domestic,PARTY_014,UAE,Umm Al Quwain,Hot-Rolled Chequered Sheet,85.0,34.3,91120.0,4556.0,95676.0,0
-DOM_11,2025-08-15,PFGS/2025/INV/008,Domestic Tax Invoice,UAE Domestic,PARTY_014,UAE,Umm Al Quwain,Structural Beams & Angles,22.0,5.914,17446.0,872.3,18318.3,0
-DOM_12,2025-09-25,PFGS/2025/INV/009,Domestic Tax Invoice,UAE Domestic,PARTY_023,UAE,Dubai,Tubes & Hollow Sections,15.0,22.174,57652.4,2882.62,60535.02,0
-DOM_13,2025-10-09,PFGS/2025/INV/010,Domestic Tax Invoice,UAE Domestic,PARTY_024,UAE,Abu Dhabi,Hot-Rolled Chequered Sheet,412.0,22.23,48906.0,2445.3,51351.3,0
-DOM_14,2025-10-16,PFGS/2025/INV/011,Domestic Tax Invoice,UAE Domestic,PARTY_025,UAE,Sharjah,Hot-Rolled (HR) Sheet,32.0,18.008,37792.0,1889.6,39681.6,0
-DOM_15,2025-10-17,PFGS/2025/INV/012,Domestic Tax Invoice,UAE Domestic,PARTY_026,UAE,Dubai,Hot-Rolled (HR) Sheet,72.0,39.76,83096.01,4154.8,87250.82,0
-DOM_16,2025-11-04,PFGS/2025/INV/013,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Hot-Rolled (HR) Coil & Slit,,70.74,175081.5,8754.08,183835.58,0
-DOM_17,2025-11-04,PFGS/2025/INV/014,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Transport & Handling Recharge,,,11549.86,577.49,12127.35,0
-DOM_18,2025-11-08,PFGS/2025/INV/015,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Hot-Rolled (HR) Coil & Slit,,27.45,67252.5,3362.62,70615.12,0
-DOM_19,2025-11-13,PFGS/2025/INV/016,Domestic Tax Invoice,UAE Domestic,PARTY_027,UAE,Sharjah,Hot-Rolled (HR) Sheet,53.0,11.905,24671.5,1233.58,25905.08,0
-DOM_20,2025-11-13,PFGS/2025/INV/016,Domestic Tax Invoice,UAE Domestic,PARTY_027,UAE,Sharjah,Hot-Rolled Chequered Sheet,217.0,17.854,40199.25,2009.96,42209.21,0
-DOM_21,2025-11-25,PFGS/2025/INV/017,Domestic Tax Invoice,UAE Domestic,PARTY_026,UAE,Dubai,Hot-Rolled (HR) Sheet,45.0,33.05,70231.25,3511.56,73742.81,0
-DOM_22,2025-11-26,PFGS/2025/INV/018,Domestic Tax Invoice,UAE Domestic,PARTY_028,UAE,Dubai,Hot-Rolled (HR) Sheet,39.0,29.023,61673.82,3083.69,64757.51,0
-DOM_23,2025-11-26,PFGS/2025/INV/018,Domestic Tax Invoice,UAE Domestic,PARTY_028,UAE,Dubai,Hot-Rolled Heavy Plate,13.0,30.615,66587.56,3329.38,69916.94,0
-DOM_24,2025-12-09,PFGS/2025/INV/019,Domestic Tax Invoice,UAE Domestic,PARTY_029,UAE,Sharjah,Hot-Rolled Chequered Sheet,162.0,13.321,27864.0,1393.2,29257.2,0
-DOM_25,2025-12-09,PFGS/2025/INV/020,Domestic Tax Invoice,UAE Domestic,PARTY_030,UAE,Dubai,Hot-Rolled Chequered Sheet,202.0,11.845,24874.5,1243.73,26118.22,0
-DOM_26,2025-12-09,PFGS/2025/INV/020,Domestic Tax Invoice,UAE Domestic,PARTY_030,UAE,Dubai,Hot-Rolled Heavy Plate,2.0,4.71,10244.25,512.21,10756.46,0
-DOM_27,2025-12-12,PFGS/2025/INV/021,Domestic Tax Invoice,UAE Domestic,PARTY_028,UAE,Dubai,Hot-Rolled (HR) Sheet,41.0,38.622,79175.1,3958.75,83133.85,0
-DOM_28,2025-12-12,PFGS/2025/INV/021,Domestic Tax Invoice,UAE Domestic,PARTY_028,UAE,Dubai,Hot-Rolled (HR) Sheet,7.0,13.188,28090.44,1404.52,29494.96,0
-DOM_29,2025-12-12,PFGS/2025/INV/021,Domestic Tax Invoice,UAE Domestic,PARTY_028,UAE,Dubai,Hot-Rolled (HR) Sheet,8.0,9.04,18384.0,919.2,19303.2,0
-DOM_30,2025-12-12,PFGS/2025/INV/022,Domestic Tax Invoice,UAE Domestic,PARTY_028,UAE,Dubai,Hot-Rolled (HR) Sheet,20.0,18.84,38622.0,1931.1,40553.1,0
-DOM_31,2025-12-12,PFGS/2025/INV/022,Domestic Tax Invoice,UAE Domestic,PARTY_028,UAE,Dubai,Hot-Rolled (HR) Sheet,38.0,21.47,44566.02,2228.3,46794.32,0
-DOM_32,2025-12-12,PFGS/2025/INV/022,Domestic Tax Invoice,UAE Domestic,PARTY_028,UAE,Dubai,Hot-Rolled (HR) Sheet,9.0,10.17,20682.0,1034.1,21716.1,0
-DOM_33,2025-12-12,PFGS/2025/INV/023,Domestic Tax Invoice,UAE Domestic,PARTY_028,UAE,Dubai,Hot-Rolled (HR) Sheet,63.0,35.595,73885.77,3694.29,77580.06,0
-DOM_34,2025-12-12,PFGS/2025/INV/023,Domestic Tax Invoice,UAE Domestic,PARTY_028,UAE,Dubai,Hot-Rolled (HR) Sheet,10.0,18.84,40129.2,2006.46,42135.66,0
-DOM_35,2025-12-12,PFGS/2025/INV/024,Domestic Tax Invoice,UAE Domestic,PARTY_026,UAE,Dubai,Hot-Rolled (HR) Sheet,76.0,57.485,117844.25,5892.21,123736.46,0
-DOM_36,2025-12-12,PFGS/2025/INV/025,Domestic Tax Invoice,UAE Domestic,PARTY_030,UAE,Dubai,Hot-Rolled (HR) Sheet,13.0,24.5,51450.0,2572.5,54022.5,0
-DOM_37,2025-12-12,PFGS/2025/INV/025,Domestic Tax Invoice,UAE Domestic,PARTY_030,UAE,Dubai,Hot-Rolled Heavy Plate,5.0,11.775,25610.62,1280.53,26891.16,0
-DOM_38,2025-12-15,PFGS/2025/INV/026,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Hot-Rolled Heavy Plate,15.0,35.325,79481.25,3974.06,83455.31,0
-DOM_39,2025-12-15,PFGS/2025/INV/026,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Hot-Rolled (HR) Sheet,17.0,19.21,39394.44,1969.72,41364.16,0
-DOM_40,2025-12-15,PFGS/2025/INV/026,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Hot-Rolled (HR) Sheet,6.0,9.077,18538.56,926.93,19465.49,0
-DOM_41,2025-12-15,PFGS/2025/INV/027,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Hot-Rolled (HR) Sheet,16.0,18.08,37077.12,1853.86,38930.98,0
-DOM_42,2025-12-15,PFGS/2025/INV/027,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Hot-Rolled (HR) Sheet,32.0,48.413,98872.32,4943.62,103815.94,0
-DOM_43,2025-12-15,PFGS/2025/INV/028,Domestic Tax Invoice,UAE Domestic,PARTY_029,UAE,Sharjah,Hot-Rolled Chequered Sheet,26.0,1.516,3172.0,158.6,3330.6,0
-DOM_44,2025-12-18,PFGS/2025/INV/029,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Hot-Rolled (HR) Sheet,28.0,32.0,67483.08,3374.15,70857.23,0
-DOM_45,2025-12-18,PFGS/2025/INV/029,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Hot-Rolled (HR) Sheet,17.0,16.836,34085.85,1704.29,35790.14,0
-DOM_46,2025-12-18,PFGS/2025/INV/029,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Hot-Rolled (HR) Sheet,37.0,8.288,16172.33,808.62,16980.95,0
-DOM_47,2025-12-18,PFGS/2025/INV/029,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Hot-Rolled Chequered Sheet,302.0,17.317,37901.0,1895.05,39796.05,0
-DOM_48,2025-12-18,PFGS/2025/INV/029,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Hot-Rolled Chequered Sheet,127.0,8.0,17213.58,860.68,18074.26,0
-DOM_49,2025-12-23,PFGS/2025/INV/030,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Galvanized (GI) Coil & Slit,1.0,7.54,18850.0,942.5,19792.5,0
-DOM_50,2025-12-23,PFGS/2025/INV/030,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Galvanized (GI) Coil & Slit,2.0,22.39,55975.0,2798.75,58773.75,0
-DOM_51,2025-12-24,PFGS/2025/INV/031,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Galvanized (GI) Coil & Slit,3.0,22.186,57683.6,2884.18,60567.78,0
-DOM_52,2025-12-24,PFGS/2025/INV/031,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Galvanized (GI) Coil & Slit,5.0,37.188,96688.8,4834.44,101523.24,0
-DOM_53,2025-12-24,PFGS/2025/INV/032,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Galvanized (GI) Coil & Slit,2.0,14.91,37275.0,1863.75,39138.75,0
-DOM_54,2025-12-24,PFGS/2025/INV/032,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Galvanized (GI) Coil & Slit,5.0,37.24,93100.0,4655.0,97755.0,0
-DOM_55,2025-12-24,PFGS/2025/INV/033,Domestic Tax Invoice,UAE Domestic,PARTY_031,UAE,Sharjah,Hot-Rolled (HR) Coil & Slit,5.0,147.03,319790.25,15989.51,335779.76,0
-DOM_56,2025-12-25,PFGS/2025/INV/034,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Galvanized (GI) Coil & Slit,2.0,14.905,38753.0,1937.65,40690.65,0
-DOM_57,2025-12-31,PFGS/2025/INV/035,Domestic Tax Invoice,UAE Domestic,PARTY_024,UAE,Abu Dhabi,Hot-Rolled Chequered Sheet,976.0,52.37,112595.5,5629.78,118225.27,0
-DOM_58,2026-01-05,PFGS/2026/INV/001,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Galvanized (GI) Coil & Slit,2.0,14.888,37220.0,1861.0,39081.0,0
-DOM_59,2026-01-05,PFGS/2026/INV/001,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Galvanized (GI) Coil & Slit,2.0,14.774,36935.0,1846.75,38781.75,0
-DOM_60,2026-01-14,PFGS/2026/INV/002,Domestic Tax Invoice,UAE Domestic,PARTY_032,UAE,Sharjah,Hot-Rolled (HR) Coil & Slit,2.0,25.21,57983.0,2899.15,60882.15,0
-DOM_61,2026-01-19,PFGS/2026/INV/003,Domestic Tax Invoice,UAE Domestic,PARTY_003,UAE,Dubai,Hot-Rolled (HR) Coil & Slit,8.0,78.94,161827.0,8091.35,169918.35,0
-DOM_62,2026-01-20,PFGS/2026/INV/004,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Hot-Rolled (HR) Sheet,68.0,4.105,8262.68,413.13,8675.81,0
-DOM_63,2026-01-20,PFGS/2026/INV/004,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Hot-Rolled (HR) Sheet,256.0,16.342,31705.6,1585.28,33290.88,0
-DOM_64,2026-01-20,PFGS/2026/INV/004,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Hot-Rolled (HR) Sheet,76.0,8.535,16694.16,834.71,17528.87,0
-DOM_65,2026-01-20,PFGS/2026/INV/004,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Hot-Rolled (HR) Sheet,88.0,11.569,23031.36,1151.57,24182.93,0
-DOM_66,2026-01-20,PFGS/2026/INV/004,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Hot-Rolled (HR) Sheet,98.0,17.404,34808.62,1740.43,36549.05,0
-DOM_67,2026-01-20,PFGS/2026/INV/004,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Hot-Rolled (HR) Sheet,91.0,20.565,40828.06,2041.4,42869.46,0
-DOM_68,2026-01-30,PFGS/2026/INV/005,Domestic Tax Invoice,UAE Domestic,PARTY_033,UAE,Sharjah,Tubes & Hollow Sections,365.0,2.875,6935.0,346.75,7281.75,0
-DOM_69,2026-01-30,PFGS/2026/INV/005,Domestic Tax Invoice,UAE Domestic,PARTY_033,UAE,Sharjah,Tubes & Hollow Sections,62.0,0.772,1860.0,93.0,1953.0,0
-DOM_70,2026-01-30,PFGS/2026/INV/005,Domestic Tax Invoice,UAE Domestic,PARTY_033,UAE,Sharjah,Tubes & Hollow Sections,76.0,3.51,10640.0,532.0,11172.0,0
-DOM_71,2026-02-16,PFGS/2026/INV/006,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Unspecified (Invoice Summary),,,896427.0,44821.35,941248.35,0
-DOM_72,2026-02-27,PFGS/2026/INV/008,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,113280.92,5664.05,118944.97,0
-DOM_73,2026-03-02,PFGS/2026/INV/009,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,59741.64,2987.08,62728.72,0
-DOM_74,2026-03-05,PFGS/2026/INV/010,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,111983.7,5599.19,117582.88,0
-DOM_75,2026-03-10,PFGS/2026/INV/011,Domestic Tax Invoice,UAE Domestic,PARTY_034,UAE,Sharjah,Unspecified (Invoice Summary),,,56469.0,2823.45,59292.45,0
-DOM_76,2026-03-13,PFGS/2026/INV/012,Domestic Tax Invoice,UAE Domestic,PARTY_035,UAE,Sharjah,Unspecified (Invoice Summary),,,100028.77,5001.44,105030.21,0
-DOM_77,2026-03-13,PFGS/2026/INV/013,Domestic Tax Invoice,UAE Domestic,PARTY_035,UAE,Sharjah,Unspecified (Invoice Summary),,,54047.15,2702.36,56749.51,0
-DOM_78,2026-03-13,PFGS/2026/INV/014,Domestic Tax Invoice,UAE Domestic,PARTY_035,UAE,Sharjah,Unspecified (Invoice Summary),,,259638.75,12981.94,272620.69,0
-DOM_79,2026-03-14,PFGS/2026/INV/015,Domestic Tax Invoice,UAE Domestic,PARTY_002,UAE,Dubai,Unspecified (Invoice Summary),,,396232.8,19811.64,416044.44,0
-DOM_80,2026-03-14,PFGS/2026/INV/024,Domestic Tax Invoice,UAE Domestic,PARTY_025,UAE,Sharjah,Unspecified (Invoice Summary),,,40240.0,2012.0,42252.0,0
-DOM_81,2026-03-14,PFGS/2026/INV/025,Domestic Tax Invoice,UAE Domestic,PARTY_025,UAE,Sharjah,Unspecified (Invoice Summary),,,36176.0,1808.8,37984.8,0
-DOM_82,2026-03-17,PFGS/2026/INV/026,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Galvanized (GI) Coil & Slit,2.0,11.196,29109.6,1455.48,30565.08,0
-DOM_83,2026-03-18,PFGS/2026/INV/027,Domestic Tax Invoice,UAE Domestic,PARTY_002,UAE,Dubai,Unspecified (Invoice Summary),,,122642.8,6132.14,128774.94,0
-DOM_84,2026-03-18,PFGS/2026/INV/028,Domestic Tax Invoice,UAE Domestic,PARTY_035,UAE,Sharjah,Unspecified (Invoice Summary),,,94171.0,4708.55,98879.55,0
-DOM_85,2026-03-18,PFGS/2026/INV/029,Domestic Tax Invoice,UAE Domestic,PARTY_036,UAE,Dubai,Unspecified (Invoice Summary),,,234528.6,11726.43,246255.03,0
-DOM_86,2026-03-18,PFGS/2026/INV/030,Domestic Tax Invoice,UAE Domestic,PARTY_035,UAE,Sharjah,Unspecified (Invoice Summary),,,61831.2,3091.56,64922.76,0
-DOM_87,2026-03-18,PFGS/2026/INV/031,Domestic Tax Invoice,UAE Domestic,PARTY_035,UAE,Sharjah,Unspecified (Invoice Summary),,,376736.4,18836.82,395573.22,0
-DOM_88,2026-03-18,PFGS/2026/INV/032,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Galvanized (GI) Coil & Slit,7.0,39.619,103009.4,5150.47,108159.87,0
-DOM_89,2026-03-24,PFGS/2026/INV/039,Domestic Tax Invoice,UAE Domestic,PARTY_024,UAE,Abu Dhabi,Unspecified (Invoice Summary),,,164611.92,8230.6,172842.52,0
-DOM_90,2026-03-30,PFGS/2026/INV/040,Domestic Tax Invoice,UAE Domestic,PARTY_009,UAE,Sharjah,Unspecified (Invoice Summary),,,937252.81,46862.64,984115.45,0
-DOM_91,2026-03-30,PFGS/2026/INV/041,Domestic Tax Invoice,UAE Domestic,PARTY_024,UAE,Abu Dhabi,Unspecified (Invoice Summary),,,59050.8,2952.54,62003.34,0
-DOM_92,2026-03-30,PFGS/2026/INV/042,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Galvanized (GI) Coil & Slit,,,61540.2,3077.01,64617.21,0
-DOM_93,2026-03-31,PFGS/2026/INV/043,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Unspecified (Invoice Summary),,,145300.45,7265.02,152565.47,0
-DOM_94,2026-03-31,PFGS/2026/INV/044,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Unspecified (Invoice Summary),,,1568160.7,78408.04,1646568.73,0
-DOM_95,2026-04-07,PFGS/2026/INV/045,Domestic Tax Invoice,UAE Domestic,PARTY_037,UAE,Dubai,Unspecified (Invoice Summary),,,37415.0,1870.75,39285.75,0
-DOM_96,2026-04-07,PFGS/2026/INV/046,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Unspecified (Invoice Summary),,,87.22,4.36,91.58,0
-DOM_97,2026-04-07,PFGS/2026/INV/047,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Unspecified (Invoice Summary),,,224.12,11.21,235.33,0
-DOM_98,2026-04-07,PFGS/2026/INV/048,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Unspecified (Invoice Summary),,,300.24,15.01,315.25,0
-DOM_99,2026-04-07,PFGS/2026/INV/049,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Unspecified (Invoice Summary),,,700.0,35.0,735.0,0
-DOM_100,2026-04-07,PFGS/2026/INV/050,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Unspecified (Invoice Summary),,,1131.35,56.57,1187.92,0
-DOM_101,2026-04-07,PFGS/2026/INV/051,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Unspecified (Invoice Summary),,,297.78,14.89,312.67,0
-DOM_102,2026-04-07,PFGS/2026/INV/052,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Unspecified (Invoice Summary),,,205.86,10.29,216.15,0
-DOM_103,2026-04-07,PFGS/2026/INV/053,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Unspecified (Invoice Summary),,,82.55,4.13,86.68,0
-DOM_104,2026-04-07,PFGS/2026/INV/054,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Unspecified (Invoice Summary),,,441.92,22.1,464.02,0
-DOM_105,2026-04-28,PFGS/2026/INV/055,Domestic Tax Invoice,UAE Domestic,PARTY_037,UAE,Dubai,Unspecified (Invoice Summary),,,24923.0,1246.15,26169.15,0
-DOM_106,2026-04-07,PFGS/2026/INV/056,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Unspecified (Invoice Summary),,,648.31,32.42,680.73,0
-DOM_107,2026-05-12,PFGS/2026/INV/057,Domestic Tax Invoice,UAE Domestic,PARTY_001,UAE,Dubai,Unspecified (Invoice Summary),,,29559.96,1478.0,31037.96,0
-DOM_108,2026-05-12,PFGS/2026/INV/058,Domestic Tax Invoice,UAE Domestic,PARTY_024,UAE,Abu Dhabi,Unspecified (Invoice Summary),,,103344.07,5167.2,108511.27,0
-DOM_109,2026-05-13,PFGS/2026/INV/059,Domestic Tax Invoice,UAE Domestic,PARTY_024,UAE,Abu Dhabi,Unspecified (Invoice Summary),,,138748.67,6937.43,145686.1,0
-DOM_110,2026-05-13,PFGS/2026/INV/060,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Unspecified (Invoice Summary),,,1096245.78,54812.29,1151058.07,0
-DOM_111,2026-05-15,PFGS/2026/INV/061,Domestic Tax Invoice,UAE Domestic,PARTY_038,UAE,Dubai,Unspecified (Invoice Summary),,,47759.4,2387.97,50147.37,0
-DOM_112,2026-05-15,PFGS/2026/INV/062,Domestic Tax Invoice,UAE Domestic,PARTY_039,UAE,Dubai,Unspecified (Invoice Summary),,,112684.0,5634.2,118318.2,0
-DOM_113,2026-05-17,PFGS/2026/INV/063,Domestic Tax Invoice,UAE Domestic,PARTY_024,UAE,Abu Dhabi,Unspecified (Invoice Summary),,,61042.62,3052.13,64094.75,0
-DOM_114,2026-05-20,PFGS/2026/INV/064,Domestic Tax Invoice,UAE Domestic,PARTY_038,UAE,Dubai,Unspecified (Invoice Summary),,,56821.44,2841.07,59662.51,0
-DOM_115,2026-05-26,PFGS/2026/INV/065,Domestic Tax Invoice,UAE Domestic,PARTY_038,UAE,Dubai,Unspecified (Invoice Summary),,,84497.4,4224.87,88722.27,0
-DOM_116,2026-05-26,PFGS/2026/INV/066,Domestic Tax Invoice,UAE Domestic,PARTY_038,UAE,Dubai,Unspecified (Invoice Summary),,,124909.2,6245.46,131154.66,0
-DOM_117,2026-06-03,PFGS/2026/INV/067,Domestic Tax Invoice,UAE Domestic,PARTY_040,UAE,Dubai,Unspecified (Invoice Summary),,,76025.9,3801.3,79827.19,0
-DOM_118,2026-06-03,PFGS/2026/INV/068,Domestic Tax Invoice,UAE Domestic,PARTY_038,UAE,Dubai,Unspecified (Invoice Summary),,,133726.32,6686.32,140412.64,0
-DOM_119,2026-06-03,PFGS/2026/INV/069,Domestic Tax Invoice,UAE Domestic,PARTY_038,UAE,Dubai,Unspecified (Invoice Summary),,,118051.44,5902.57,123954.01,0
-DOM_120,2026-06-03,PFGS/2026/INV/070,Domestic Tax Invoice,UAE Domestic,PARTY_038,UAE,Dubai,Unspecified (Invoice Summary),,,62209.68,3110.48,65320.16,0
-DOM_121,2026-06-10,PFGS/2026/INV/071,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,126097.5,6304.88,132402.38,0
-DOM_122,2026-06-10,PFGS/2026/INV/072,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,145302.5,7265.12,152567.62,0
-DOM_123,2026-06-11,PFGS/2026/INV/073,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,124484.25,6224.21,130708.46,0
-DOM_124,2026-06-11,PFGS/2026/INV/074,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,130837.5,6541.88,137379.38,0
-DOM_125,2026-06-11,PFGS/2026/INV/075,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,149586.0,7479.3,157065.3,0
-DOM_126,2026-06-11,PFGS/2026/INV/076,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,138210.24,6910.51,145120.75,0
-DOM_127,2026-06-11,PFGS/2026/INV/077,Domestic Tax Invoice,UAE Domestic,PARTY_041,UAE,Dubai,Unspecified (Invoice Summary),,,27546.75,1377.34,28924.09,0
-DOM_128,2026-07-02,PFGS/2026/INV/078,Domestic Tax Invoice,UAE Domestic,PARTY_001,UAE,Dubai,Unspecified (Invoice Summary),,,482852.12,24142.61,506994.73,0
-DOM_129,2026-07-13,PFGS/2026/INV/079,Domestic Tax Invoice,UAE Domestic,PARTY_042,UAE,Sharjah,Unspecified (Invoice Summary),,,42000.0,2100.0,44100.0,0
-DOM_130,2026-07-13,PFGS/2026/INV/080,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,56673.0,2833.65,59506.65,0
-DOM_131,2026-07-13,PFGS/2026/INV/081,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,12048.0,602.4,12650.4,0
-DOM_132,2026-07-21,PFGS/2026/INV/082,Domestic Tax Invoice,UAE Domestic,PARTY_038,UAE,Dubai,Unspecified (Invoice Summary),,,98500.0,4925.0,103425.0,0
-DOM_133,2026-07-28,PFGS/2026/INV/083,Domestic Tax Invoice,UAE Domestic,PARTY_043,UAE,Ajman,Unspecified (Invoice Summary),,,5970.0,298.5,6268.5,0
-DOM_134,2026-07-29,PFGS/2026/INV/084,Domestic Tax Invoice,UAE Domestic,PARTY_043,UAE,Ajman,Unspecified (Invoice Summary),,,500.0,25.0,525.0,0
-DOM_135,2026-07-30,PFGS/2026/INV/085,Domestic Tax Invoice,UAE Domestic,PARTY_044,UAE,Dubai,Unspecified (Invoice Summary),,,36028.0,1801.4,37829.4,0
-DOM_136,2026-07-30,PFGS/2026/INV/086,Domestic Tax Invoice,UAE Domestic,PARTY_045,UAE,Dubai,Unspecified (Invoice Summary),,,163400.0,8170.0,171570.0,0
-DOM_137,2026-08-04,PFGS/2026/DN/087,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_046,UAE,Sharjah,Unspecified (Invoice Summary),,,12000.0,600.0,12600.0,0
-DOM_138,2026-08-04,PFGS/2026/DN/088,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_047,UAE,Dubai,Unspecified (Invoice Summary),,,4900.0,245.0,5145.0,0
-DOM_139,2026-08-05,PFGS/2026/DN/089,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_048,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,10240.0,512.0,10752.0,0
-DOM_140,2026-08-05,PFGS/2026/DN/090,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_043,UAE,Ajman,Unspecified (Invoice Summary),,,1600.0,80.0,1680.0,0
-DOM_141,2026-08-05,PFGS/2026/DN/091,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_045,UAE,Fujairah,Unspecified (Invoice Summary),,,51600.0,2580.0,54180.0,0
-DOM_142,2026-08-05,PFGS/2026/DN/092,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_047,UAE,Dubai,Unspecified (Invoice Summary),,,216.0,10.8,226.8,0
-DOM_143,2026-08-07,PFGS/2026/DN/093,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_049,UAE,Sharjah,Unspecified (Invoice Summary),,,12900.0,645.0,13545.0,0
-DOM_144,2026-08-07,PFGS/2026/DN/094,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_050,UAE,Sharjah,Unspecified (Invoice Summary),,,7140.0,357.0,7497.0,0
-DOM_145,2026-08-08,PFGS/2026/DN/095,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_051,UAE,Sharjah,Unspecified (Invoice Summary),,,14268.0,713.4,14981.4,0
-DOM_146,2026-08-12,PFGS/2026/DN/096,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_052,UAE,Ajman,Unspecified (Invoice Summary),,,7245.0,362.25,7607.25,0
-DOM_147,2026-08-13,PFGS/2026/DN/097,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_053,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,525.0,26.25,551.25,0
-DOM_148,2026-08-13,PFGS/2026/DN/098,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_014,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,28900.0,1445.0,30345.0,0
-DOM_149,2026-08-15,PFGS/2026/DN/099,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_054,UAE,Sharjah,Unspecified (Invoice Summary),,,8500.0,425.0,8925.0,0
-DOM_150,2026-08-15,PFGS/2026/DN/0100,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_044,UAE,Dubai,Unspecified (Invoice Summary),,,5630.0,281.5,5911.5,0
-DOM_151,2026-08-15,PFGS/2026/DN/0101,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_045,UAE,Fujairah,Unspecified (Invoice Summary),,,28600.0,1430.0,30030.0,0
-DOM_152,2026-08-15,PFGS/2026/DN/0102,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_045,UAE,Fujairah,Unspecified (Invoice Summary),,,26400.0,1320.0,27720.0,0
-DOM_153,2026-08-15,PFGS/2026/DN/0103,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_048,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,12300.0,615.0,12915.0,0
-DOM_154,2026-08-17,PFGS/2026/DN/0104,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_043,UAE,Ajman,Unspecified (Invoice Summary),,,1510.0,75.5,1585.5,0
-DOM_155,2026-08-18,PFGS/2026/DN/0105,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_055,UAE,Ras Al Khaimah,Unspecified (Invoice Summary),,,9467.1,473.36,9940.45,0
-DOM_156,2026-08-19,PFGS/2026/DN/0106,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_045,UAE,Fujairah,Unspecified (Invoice Summary),,,55000.0,2750.0,57750.0,0
-DOM_157,2026-08-19,PFGS/2026/DN/0107,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_045,UAE,Fujairah,Unspecified (Invoice Summary),,,84360.0,4218.0,88578.0,0
-DOM_158,2026-08-20,PFGS/2026/DN/0108,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_052,UAE,Ajman,Unspecified (Invoice Summary),,,13041.0,652.05,13693.05,0
-DOM_159,2026-08-25,PFGS/2026/DN/0109,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_001,UAE,Dubai,Unspecified (Invoice Summary),,,208248.27,10412.41,218660.68,0
-DOM_160,2026-08-26,PFGS/2026/DN/0110,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_044,UAE,Dubai,Unspecified (Invoice Summary),,,14438.0,721.9,15159.9,0
-DOM_161,2026-08-26,PFGS/2026/DN/0111,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_055,UAE,Ras Al Khaimah,Unspecified (Invoice Summary),,,734442.01,36722.1,771164.11,0
-DOM_162,2026-08-31,PFGS/2026/DN/0112,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_056,UAE,Dubai,Unspecified (Invoice Summary),,,8100.0,405.0,8505.0,0
-DOM_163,2026-09-01,PFGS/2026/DN/0113,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_045,UAE,Fujairah,Unspecified (Invoice Summary),,,24750.0,1237.5,25987.5,0
-DOM_164,2026-09-01,PFGS/2026/DN/0114,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_045,UAE,Fujairah,Unspecified (Invoice Summary),,,24750.0,1237.5,25987.5,0
-DOM_165,2026-09-01,PFGS/2026/DN/0115,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_045,UAE,Fujairah,Unspecified (Invoice Summary),,,31500.0,1575.0,33075.0,0
-DOM_166,2026-09-01,PFGS/2026/DN/0116,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_045,UAE,Fujairah,Unspecified (Invoice Summary),,,33750.0,1687.5,35437.5,0
-DOM_167,2026-09-01,PFGS/2026/DN/0117,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_045,UAE,Fujairah,Unspecified (Invoice Summary),,,33750.0,1687.5,35437.5,0
-DOM_168,2026-09-02,PFGS/2026/DN/0118,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_057,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,2450.0,122.5,2572.5,0
-DOM_169,2026-09-03,PFGS/2026/DN/0119,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_043,UAE,Ajman,Unspecified (Invoice Summary),,,11680.0,584.0,12264.0,0
-DOM_170,2026-09-03,PFGS/2026/DN/0120,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_055,UAE,Ras Al Khaimah,Unspecified (Invoice Summary),,,183656.92,9182.85,192839.77,0
-DOM_171,2026-09-11,PFGS/2026/DN/0121,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_058,UAE,Sharjah,Unspecified (Invoice Summary),,,56105.24,2805.26,58910.5,0
-DOM_172,2026-09-11,PFGS/2026/DN/0120,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_055,UAE,Ras Al Khaimah,Unspecified (Invoice Summary),,,579000.0,28950.0,607950.0,0
-DOM_173,2026-09-11,PFGS/2026/DN/0122,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_055,UAE,Ras Al Khaimah,Unspecified (Invoice Summary),,,579000.0,28950.0,607950.0,0
-DOM_174,2026-09-15,PFGS/2026/DN/0123,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_057,UAE,Ras Al Khaimah,Unspecified (Invoice Summary),,,1350.0,67.5,1417.5,0
-SCN_1,2026-07-21,PFGS/2026/CN/001,Domestic Sales Credit Note (Return),UAE Domestic,PARTY_038,UAE,Dubai,Hot-Rolled (HR) Sheet,-100.0,,-98500.0,-4925.0,-103425.0,1
-SCN_2,2026-07-21,PFGS/2026/CN/002,Domestic Sales Credit Note (Return),UAE Domestic,PARTY_037,UAE,Dubai,Scaffolding & Painted Accessories,-700.0,,-37415.0,-1870.75,-39285.75,1
-SCN_3,2026-07-21,PFGS/2026/CN/003,Domestic Sales Credit Note (Return),UAE Domestic,PARTY_037,UAE,Dubai,Scaffolding & Painted Accessories,-100.0,,-3542.0,-177.1,-3719.1,1
-SCN_4,2026-07-21,PFGS/2026/CN/003,Domestic Sales Credit Note (Return),UAE Domestic,PARTY_037,UAE,Dubai,Scaffolding & Painted Accessories,-100.0,,-4365.0,-218.25,-4583.25,1
-SCN_5,2026-07-21,PFGS/2026/CN/003,Domestic Sales Credit Note (Return),UAE Domestic,PARTY_037,UAE,Dubai,Scaffolding & Painted Accessories,-200.0,,-10690.0,-534.5,-11224.5,1
-SCN_6,2026-07-21,PFGS/2026/CN/003,Domestic Sales Credit Note (Return),UAE Domestic,PARTY_037,UAE,Dubai,Scaffolding & Painted Accessories,-200.0,,-6326.0,-316.3,-6642.3,1
-EXP_1,2025-06-26,PFGS/INV/2025/002,Export Commercial Invoice (0% VAT),KSA Export,PARTY_059,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,55.0,9.752,23161.0,0.0,23161.0,0
-EXP_2,2025-06-26,PFGS/INV/2025/002,Export Commercial Invoice (0% VAT),KSA Export,PARTY_059,Saudi Arabia,Riyadh,Mild Steel (MS) Sheet,6.0,8.727,21162.98,0.0,21162.98,0
-EXP_3,2025-06-26,PFGS/INV/2025/002,Export Commercial Invoice (0% VAT),KSA Export,PARTY_059,Saudi Arabia,Riyadh,Hot-Rolled Chequered Sheet,55.0,4.753,11526.03,0.0,11526.03,0
-EXP_4,2025-06-26,PFGS/INV/2025/003,Export Commercial Invoice (0% VAT),KSA Export,PARTY_059,Saudi Arabia,Riyadh,Mild Steel (MS) Sheet,10.0,6.936,16819.8,0.0,16819.8,0
-EXP_5,2025-06-26,PFGS/INV/2025/003,Export Commercial Invoice (0% VAT),KSA Export,PARTY_059,Saudi Arabia,Riyadh,Mild Steel (MS) Sheet,9.0,7.82,18963.5,0.0,18963.5,0
-EXP_6,2025-06-26,PFGS/INV/2025/003,Export Commercial Invoice (0% VAT),KSA Export,PARTY_059,Saudi Arabia,Riyadh,Mild Steel (MS) Sheet,7.0,7.364,17857.7,0.0,17857.7,0
-EXP_7,2025-07-11,PFGS/INV/2025/004,Export Commercial Invoice (0% VAT),KSA Export,PARTY_059,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,51.0,11.545,27419.38,0.0,27419.38,0
-EXP_8,2025-07-11,PFGS/INV/2025/004,Export Commercial Invoice (0% VAT),KSA Export,PARTY_059,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,29.0,10.675,25353.13,0.0,25353.13,0
-EXP_9,2025-07-11,PFGS/INV/2025/005,Export Commercial Invoice (0% VAT),KSA Export,PARTY_059,Saudi Arabia,Riyadh,Mild Steel (MS) Sheet,12.0,11.305,27414.63,0.0,27414.63,0
-EXP_10,2025-07-11,PFGS/INV/2025/005,Export Commercial Invoice (0% VAT),KSA Export,PARTY_059,Saudi Arabia,Riyadh,Mild Steel (MS) Sheet,5.0,5.652,13706.1,0.0,13706.1,0
-EXP_11,2025-07-11,PFGS/INV/2025/005,Export Commercial Invoice (0% VAT),KSA Export,PARTY_059,Saudi Arabia,Riyadh,Mild Steel (MS) Sheet,5.0,7.703,18679.78,0.0,18679.78,0
-EXP_12,2025-09-18,PFGS/INV/2025/006,Export Commercial Invoice (0% VAT),KSA Export,PARTY_060,Saudi Arabia,Riyadh,Hot-Rolled Chequered Sheet,249.0,13.44,29568.0,0.0,29568.0,0
-EXP_13,2025-09-18,PFGS/INV/2025/006,Export Commercial Invoice (0% VAT),KSA Export,PARTY_060,Saudi Arabia,Riyadh,Hot-Rolled Chequered Sheet,229.0,13.43,29546.0,0.0,29546.0,0
-EXP_14,2025-09-18,PFGS/INV/2025/007,Export Commercial Invoice (0% VAT),KSA Export,PARTY_060,Saudi Arabia,Riyadh,Hot-Rolled Chequered Sheet,223.0,14.034,30874.8,0.0,30874.8,0
-EXP_15,2025-09-18,PFGS/INV/2025/007,Export Commercial Invoice (0% VAT),KSA Export,PARTY_060,Saudi Arabia,Riyadh,Hot-Rolled Chequered Sheet,163.0,13.413,29508.6,0.0,29508.6,0
-EXP_16,2025-10-09,PFGS/INV/2025/008,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,121.0,44.82,99322.24,0.0,99322.24,0
-EXP_17,2025-10-09,PFGS/INV/2025/008,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,24.0,46.18,102336.03,0.0,102336.03,0
-EXP_18,2025-10-09,PFGS/INV/2025/008,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,15.0,23.42,51899.31,0.0,51899.31,0
-EXP_19,2025-10-10,PFGS/INV/2025/009,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,30.0,22.23,49262.24,0.0,49262.24,0
-EXP_20,2025-10-10,PFGS/INV/2025/009,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,6.0,4.57,10127.23,0.0,10127.23,0
-EXP_21,2025-10-10,PFGS/INV/2025/009,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,10.0,19.03,42170.96,0.0,42170.96,0
-EXP_22,2025-10-10,PFGS/INV/2025/009,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,20.0,22.73,50370.25,0.0,50370.25,0
-EXP_23,2025-10-10,PFGS/INV/2025/010,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,9.04,20032.87,0.0,20032.87,0
-EXP_24,2025-10-10,PFGS/INV/2025/010,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,15.0,14.6,32353.97,0.0,32353.97,0
-EXP_25,2025-10-10,PFGS/INV/2025/010,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,25.0,24.19,53605.64,0.0,53605.64,0
-EXP_26,2025-10-10,PFGS/INV/2025/011,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,16.0,18.091,40090.11,0.0,40090.11,0
-EXP_27,2025-10-10,PFGS/INV/2025/011,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,3.0,5.709,12651.29,0.0,12651.29,0
-EXP_28,2025-10-10,PFGS/INV/2025/011,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,13.06,28941.29,0.0,28941.29,0
-EXP_29,2025-10-10,PFGS/INV/2025/011,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,9.04,20032.87,0.0,20032.87,0
-EXP_30,2025-10-16,PFGS/INV/2025/012,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled Heavy Plate,10.0,23.55,52187.39,0.0,52187.39,0
-EXP_31,2025-10-16,PFGS/INV/2025/012,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled Heavy Plate,10.0,23.55,52187.39,0.0,52187.39,0
-EXP_32,2025-10-16,PFGS/INV/2025/012,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled Heavy Plate,5.0,11.775,26093.69,0.0,26093.69,0
-EXP_33,2025-10-16,PFGS/INV/2025/012,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,11.616,25741.35,0.0,25741.35,0
-EXP_34,2025-10-17,PFGS/INV/2025/013,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,25.0,23.15,56717.5,0.0,56717.5,0
-EXP_35,2025-10-17,PFGS/INV/2025/013,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,10.0,9.284,22745.8,0.0,22745.8,0
-EXP_36,2025-10-17,PFGS/INV/2025/013,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,8.0,9.1,22295.0,0.0,22295.0,0
-EXP_37,2025-10-17,PFGS/INV/2025/013,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled Chequered Sheet,74.0,4.656,11174.4,0.0,11174.4,0
-EXP_38,2025-10-17,PFGS/INV/2025/014,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,21.0,23.71,58089.5,0.0,58089.5,0
-EXP_39,2025-10-17,PFGS/INV/2025/014,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,22.81,55884.5,0.0,55884.5,0
-EXP_40,2025-10-17,PFGS/INV/2025/014,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled Chequered Sheet,152.0,8.915,21396.0,0.0,21396.0,0
-EXP_41,2025-10-17,PFGS/INV/2025/014,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled Chequered Sheet,74.0,4.657,11176.8,0.0,11176.8,0
-EXP_42,2025-10-17,PFGS/INV/2025/014,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled Chequered Sheet,110.0,9.05,21720.0,0.0,21720.0,0
-EXP_43,2025-10-27,PFGS/INV/2025/015,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,11.0,12.436,23541.35,0.0,23541.35,0
-EXP_44,2025-10-27,PFGS/INV/2025/015,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,6.0,11.304,21398.47,0.0,21398.47,0
-EXP_45,2025-10-27,PFGS/INV/2025/015,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,21.0,23.74,44939.82,0.0,44939.82,0
-EXP_46,2025-10-27,PFGS/INV/2025/016,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,18.085,34234.91,0.0,34234.91,0
-EXP_47,2025-10-27,PFGS/INV/2025/016,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,3.0,5.652,10699.24,0.0,10699.24,0
-EXP_48,2025-10-27,PFGS/INV/2025/016,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,25.0,23.55,44580.15,0.0,44580.15,0
-EXP_49,2025-10-27,PFGS/INV/2025/017,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,25.0,23.55,44580.15,0.0,44580.15,0
-EXP_50,2025-10-27,PFGS/INV/2025/017,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,18.0,16.956,32097.71,0.0,32097.71,0
-EXP_51,2025-10-27,PFGS/INV/2025/017,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,6.0,6.79,12853.47,0.0,12853.47,0
-EXP_52,2025-10-27,PFGS/INV/2025/018,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,25.0,23.55,44580.15,0.0,44580.15,0
-EXP_53,2025-10-27,PFGS/INV/2025/018,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,14.0,13.19,24968.67,0.0,24968.67,0
-EXP_54,2025-10-27,PFGS/INV/2025/018,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,9.0,10.175,19261.28,0.0,19261.28,0
-EXP_55,2025-10-28,PFGS/INV/2025/019,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,23.0,21.666,41013.74,0.0,41013.74,0
-EXP_56,2025-10-28,PFGS/INV/2025/019,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,1.0,1.131,2140.98,0.0,2140.98,0
-EXP_57,2025-10-28,PFGS/INV/2025/019,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,20.0,18.84,35664.12,0.0,35664.12,0
-EXP_58,2025-10-28,PFGS/INV/2025/019,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,3.0,3.393,6422.95,0.0,6422.95,0
-EXP_59,2025-10-28,PFGS/INV/2025/020,Export Commercial Invoice (0% VAT),KSA Export,PARTY_060,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,6.0,5.652,10699.24,0.0,10699.24,0
-EXP_60,2025-10-28,PFGS/INV/2025/020,Export Commercial Invoice (0% VAT),KSA Export,PARTY_060,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,15.0,18.423,34874.74,0.0,34874.74,0
-EXP_61,2025-10-28,PFGS/INV/2025/020,Export Commercial Invoice (0% VAT),KSA Export,PARTY_060,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,15.0,22.62,42819.66,0.0,42819.66,0
-EXP_62,2025-10-28,PFGS/INV/2025/021,Export Commercial Invoice (0% VAT),KSA Export,PARTY_060,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,7.0,5.954,11270.92,0.0,11270.92,0
-EXP_63,2025-10-28,PFGS/INV/2025/021,Export Commercial Invoice (0% VAT),KSA Export,PARTY_060,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,16.0,16.588,31401.08,0.0,31401.08,0
-EXP_64,2025-10-28,PFGS/INV/2025/021,Export Commercial Invoice (0% VAT),KSA Export,PARTY_060,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,15.0,22.62,42819.66,0.0,42819.66,0
-EXP_65,2025-10-28,PFGS/INV/2025/022,Export Commercial Invoice (0% VAT),KSA Export,PARTY_060,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,15.0,23.337,44176.94,0.0,44176.94,0
-EXP_66,2025-10-31,PFGS/INV/2025/023,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,22.84,53674.0,0.0,53674.0,0
-EXP_67,2025-10-31,PFGS/INV/2025/023,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,3.0,5.679,13345.65,0.0,13345.65,0
-EXP_68,2025-10-31,PFGS/INV/2025/023,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled Chequered Sheet,296.0,18.629,43778.15,0.0,43778.15,0
-EXP_69,2025-11-15,PFGS/INV/2025/026,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,89.0,24.14,53494.84,0.0,53494.84,0
-EXP_70,2025-11-15,PFGS/INV/2025/026,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,90.0,24.42,54115.33,0.0,54115.33,0
-EXP_71,2025-11-15,PFGS/INV/2025/026,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,43.0,11.675,25872.09,0.0,25872.09,0
-EXP_72,2025-11-15,PFGS/INV/2025/026,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,31.0,11.285,25007.84,0.0,25007.84,0
-EXP_73,2025-11-15,PFGS/INV/2025/026,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,68.0,24.8,54957.42,0.0,54957.42,0
-EXP_74,2025-11-15,PFGS/INV/2025/026,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,67.0,24.38,54026.69,0.0,54026.69,0
-EXP_75,2025-11-29,PFGS/INV/2025/027,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,194.0,16.282,32156.95,0.0,32156.95,0
-EXP_76,2025-11-29,PFGS/INV/2025/027,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,34.0,3.669,7246.28,0.0,7246.28,0
-EXP_77,2025-11-29,PFGS/INV/2025/027,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,42.0,7.466,14745.35,0.0,14745.35,0
-EXP_78,2025-11-29,PFGS/INV/2025/027,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,30.0,3.237,6393.08,0.0,6393.08,0
-EXP_79,2025-11-29,PFGS/INV/2025/027,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,112.0,14.664,28961.4,0.0,28961.4,0
-EXP_80,2025-11-29,PFGS/INV/2025/027,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,32.0,7.19,14200.25,0.0,14200.25,0
-EXP_81,2025-11-29,PFGS/INV/2025/028,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,107.0,14.01,27669.75,0.0,27669.75,0
-EXP_82,2025-11-29,PFGS/INV/2025/028,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,21.0,3.733,7372.68,0.0,7372.68,0
-EXP_83,2025-11-29,PFGS/INV/2025/028,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,10.0,4.57,9025.75,0.0,9025.75,0
-EXP_84,2025-11-29,PFGS/INV/2025/028,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,7.0,4.035,7969.13,0.0,7969.13,0
-EXP_85,2025-11-29,PFGS/INV/2025/028,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,172.0,14.436,28511.1,0.0,28511.1,0
-EXP_86,2025-11-29,PFGS/INV/2025/028,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,34.0,3.67,7248.25,0.0,7248.25,0
-EXP_87,2025-11-29,PFGS/INV/2025/028,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,56.0,7.332,14480.7,0.0,14480.7,0
-EXP_88,2025-11-29,PFGS/INV/2025/028,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,43.0,3.609,7127.78,0.0,7127.78,0
-EXP_89,2025-11-29,PFGS/INV/2025/028,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,56.0,7.332,14480.7,0.0,14480.7,0
-EXP_90,2025-11-29,PFGS/INV/2025/028,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,31.0,6.965,13755.88,0.0,13755.88,0
-EXP_91,2025-11-29,PFGS/INV/2025/028,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,26.0,7.06,13943.5,0.0,13943.5,0
-EXP_92,2025-11-29,PFGS/INV/2025/029,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,72.0,27.39,53574.84,0.0,53574.84,0
-EXP_93,2025-11-29,PFGS/INV/2025/029,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,65.0,24.77,53574.84,0.0,53574.84,0
-EXP_94,2025-12-03,PFGS/INV/2025/030,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,2.0,3.445,7051.92,0.0,7051.92,0
-EXP_95,2025-12-03,PFGS/INV/2025/030,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,6.0,22.177,45396.32,0.0,45396.32,0
-EXP_96,2025-12-03,PFGS/INV/2025/030,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,1.0,1.504,3078.69,0.0,3078.69,0
-EXP_97,2025-12-03,PFGS/INV/2025/030,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,22.611,46284.72,0.0,46284.72,0
-EXP_98,2025-12-03,PFGS/INV/2025/031,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,1.0,1.142,2337.67,0.0,2337.67,0
-EXP_99,2025-12-03,PFGS/INV/2025/031,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,3.0,4.512,9236.06,0.0,9236.06,0
-EXP_100,2025-12-03,PFGS/INV/2025/031,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,6.0,18.084,37017.95,0.0,37017.95,0
-EXP_101,2025-12-03,PFGS/INV/2025/031,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,2.0,2.284,4675.35,0.0,4675.35,0
-EXP_102,2025-12-03,PFGS/INV/2025/031,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,6.0,22.585,46231.5,0.0,46231.5,0
-EXP_103,2025-12-03,PFGS/INV/2025/032,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,1.0,1.89,3868.83,0.0,3868.83,0
-EXP_104,2025-12-03,PFGS/INV/2025/032,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,8.0,18.152,37157.14,0.0,37157.14,0
-EXP_105,2025-12-03,PFGS/INV/2025/032,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,1.0,3.696,7565.71,0.0,7565.71,0
-EXP_106,2025-12-03,PFGS/INV/2025/032,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,16.0,24.115,49363.41,0.0,49363.41,0
-EXP_107,2025-12-03,PFGS/INV/2025/033,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,9.0,13.536,27708.19,0.0,27708.19,0
-EXP_108,2025-12-03,PFGS/INV/2025/033,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,3.0,11.333,23198.65,0.0,23198.65,0
-EXP_109,2025-12-03,PFGS/INV/2025/033,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,4.0,6.016,12314.75,0.0,12314.75,0
-EXP_110,2025-12-03,PFGS/INV/2025/033,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,5.0,18.853,38592.09,0.0,38592.09,0
-EXP_111,2025-12-03,PFGS/INV/2025/034,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,5.0,6.444,12726.9,0.0,12726.9,0
-EXP_112,2025-12-03,PFGS/INV/2025/034,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,102.0,10.27,20283.25,0.0,20283.25,0
-EXP_113,2025-12-03,PFGS/INV/2025/034,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,37.0,6.577,12989.58,0.0,12989.58,0
-EXP_114,2025-12-03,PFGS/INV/2025/034,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,67.0,6.577,12762.45,0.0,12762.45,0
-EXP_115,2025-12-03,PFGS/INV/2025/034,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,58.0,10.136,20018.6,0.0,20018.6,0
-EXP_116,2025-12-03,PFGS/INV/2025/034,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,16.0,3.601,7111.98,0.0,7111.98,0
-EXP_117,2025-12-03,PFGS/INV/2025/034,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,14.0,3.801,7506.98,0.0,7506.98,0
-EXP_118,2025-12-04,PFGS/INV/2025/036,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Mild Steel (MS) Sheet,55.0,25.149,55730.81,0.0,55730.81,0
-EXP_119,2025-12-04,PFGS/INV/2025/036,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Mild Steel (MS) Sheet,55.0,25.149,55730.81,0.0,55730.81,0
-EXP_120,2025-12-04,PFGS/INV/2025/036,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Mild Steel (MS) Sheet,44.0,25.252,55959.06,0.0,55959.06,0
-EXP_121,2025-12-04,PFGS/INV/2025/036,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Mild Steel (MS) Sheet,44.0,25.252,55959.06,0.0,55959.06,0
-EXP_122,2025-12-05,PFGS/INV/2025/037,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Mild Steel (MS) Sheet,35.0,16.004,35465.26,0.0,35465.26,0
-EXP_123,2025-12-05,PFGS/INV/2025/037,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Mild Steel (MS) Sheet,16.0,9.183,20349.76,0.0,20349.76,0
-EXP_124,2025-12-05,PFGS/INV/2025/037,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,55.0,25.905,57406.13,0.0,57406.13,0
-EXP_125,2025-12-06,PFGS/INV/2025/038,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,102.0,9.84,19434.0,0.0,19434.0,0
-EXP_126,2025-12-06,PFGS/INV/2025/038,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,48.0,10.787,21304.33,0.0,21304.33,0
-EXP_127,2025-12-06,PFGS/INV/2025/038,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,8.0,2.172,4289.7,0.0,4289.7,0
-EXP_128,2025-12-06,PFGS/INV/2025/038,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,34.0,3.28,6478.0,0.0,6478.0,0
-EXP_129,2025-12-06,PFGS/INV/2025/038,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,42.0,7.34,14496.5,0.0,14496.5,0
-EXP_130,2025-12-06,PFGS/INV/2025/038,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,48.0,10.787,21304.33,0.0,21304.33,0
-EXP_131,2025-12-06,PFGS/INV/2025/038,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,8.0,2.172,4289.7,0.0,4289.7,0
-EXP_132,2025-12-06,PFGS/INV/2025/039,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,99.0,10.579,20893.53,0.0,20893.53,0
-EXP_133,2025-12-06,PFGS/INV/2025/039,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,21.0,3.726,7358.85,0.0,7358.85,0
-EXP_134,2025-12-06,PFGS/INV/2025/039,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,50.0,11.236,22191.1,0.0,22191.1,0
-EXP_135,2025-12-06,PFGS/INV/2025/039,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,30.0,3.132,6185.7,0.0,6185.7,0
-EXP_136,2025-12-06,PFGS/INV/2025/039,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,24.0,3.138,6197.55,0.0,6197.55,0
-EXP_137,2025-12-06,PFGS/INV/2025/039,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,36.0,6.387,12614.33,0.0,12614.33,0
-EXP_138,2025-12-06,PFGS/INV/2025/039,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,16.0,3.563,7036.93,0.0,7036.93,0
-EXP_139,2025-12-06,PFGS/INV/2025/039,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,14.0,8.04,15879.0,0.0,15879.0,0
-EXP_140,2025-12-06,PFGS/INV/2025/040,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,20.0,22.844,46761.67,0.0,46761.67,0
-EXP_141,2025-12-06,PFGS/INV/2025/040,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,1.0,1.648,3373.46,0.0,3373.46,0
-EXP_142,2025-12-06,PFGS/INV/2025/040,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,14.0,15.99,32731.53,0.0,32731.53,0
-EXP_143,2025-12-06,PFGS/INV/2025/040,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,2.0,3.559,7285.27,0.0,7285.27,0
-EXP_144,2025-12-06,PFGS/INV/2025/040,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,2.0,4.566,9346.6,0.0,9346.6,0
-EXP_145,2025-12-06,PFGS/INV/2025/041,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,10.0,11.422,23380.83,0.0,23380.83,0
-EXP_146,2025-12-06,PFGS/INV/2025/041,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,1.0,1.504,3078.69,0.0,3078.69,0
-EXP_147,2025-12-06,PFGS/INV/2025/041,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,4.0,7.377,15100.72,0.0,15100.72,0
-EXP_148,2025-12-06,PFGS/INV/2025/041,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,2.0,4.566,9346.6,0.0,9346.6,0
-EXP_149,2025-12-06,PFGS/INV/2025/041,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,9.0,13.485,27603.8,0.0,27603.8,0
-EXP_150,2025-12-06,PFGS/INV/2025/041,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,4.0,11.384,23303.05,0.0,23303.05,0
-EXP_151,2025-12-06,PFGS/INV/2025/042,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,4.0,6.016,12314.75,0.0,12314.75,0
-EXP_152,2025-12-06,PFGS/INV/2025/042,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,4.0,7.469,15289.04,0.0,15289.04,0
-EXP_153,2025-12-06,PFGS/INV/2025/042,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,4.0,11.384,23303.05,0.0,23303.05,0
-EXP_154,2025-12-06,PFGS/INV/2025/042,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,10.0,19.176,39253.27,0.0,39253.27,0
-EXP_155,2025-12-06,PFGS/INV/2025/042,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,2.0,5.692,11651.52,0.0,11651.52,0
-EXP_156,2025-12-06,PFGS/INV/2025/043,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,13.706,28056.18,0.0,28056.18,0
-EXP_157,2025-12-06,PFGS/INV/2025/043,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,4.0,11.376,23286.67,0.0,23286.67,0
-EXP_158,2025-12-06,PFGS/INV/2025/043,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,16.0,18.276,37410.97,0.0,37410.97,0
-EXP_159,2025-12-06,PFGS/INV/2025/043,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,4.0,7.885,16140.6,0.0,16140.6,0
-EXP_160,2025-12-08,PFGS/INV/2025/044,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,11.0,16.105,32966.94,0.0,32966.94,0
-EXP_161,2025-12-08,PFGS/INV/2025/044,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,4.0,7.355,15055.69,0.0,15055.69,0
-EXP_162,2025-12-08,PFGS/INV/2025/044,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,2.0,4.568,9350.7,0.0,9350.7,0
-EXP_163,2025-12-08,PFGS/INV/2025/044,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,27.0,24.959,51091.07,0.0,51091.07,0
-EXP_164,2025-12-08,PFGS/INV/2025/044,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,5.0,4.622,9461.23,0.0,9461.23,0
-EXP_165,2025-12-08,PFGS/INV/2025/044,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,22.064,45165.01,0.0,45165.01,0
-EXP_166,2025-12-08,PFGS/INV/2025/045,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,123.0,10.363,20466.93,0.0,20466.93,0
-EXP_167,2025-12-08,PFGS/INV/2025/045,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,28.0,3.67,7248.25,0.0,7248.25,0
-EXP_168,2025-12-08,PFGS/INV/2025/045,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,28.0,10.246,20235.85,0.0,20235.85,0
-EXP_169,2025-12-08,PFGS/INV/2025/045,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,26.0,7.062,13947.45,0.0,13947.45,0
-EXP_170,2025-12-08,PFGS/INV/2025/045,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,40.0,18.324,36189.9,0.0,36189.9,0
-EXP_171,2025-12-08,PFGS/INV/2025/046,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,43.0,3.719,7345.03,0.0,7345.03,0
-EXP_172,2025-12-08,PFGS/INV/2025/046,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,23.0,6.248,12339.8,0.0,12339.8,0
-EXP_173,2025-12-08,PFGS/INV/2025/046,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,8.0,2.928,5782.8,0.0,5782.8,0
-EXP_174,2025-12-08,PFGS/INV/2025/046,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,25.0,11.453,22619.68,0.0,22619.68,0
-EXP_175,2025-12-08,PFGS/INV/2025/046,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,40.0,18.324,36189.9,0.0,36189.9,0
-EXP_176,2025-12-08,PFGS/INV/2025/046,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,14.0,8.055,15908.63,0.0,15908.63,0
-EXP_177,2025-12-08,PFGS/INV/2025/047,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,16.0,3.602,7113.95,0.0,7113.95,0
-EXP_178,2025-12-08,PFGS/INV/2025/047,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,14.0,3.803,7510.93,0.0,7510.93,0
-EXP_179,2025-12-08,PFGS/INV/2025/047,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,40.0,18.324,36189.9,0.0,36189.9,0
-EXP_180,2025-12-08,PFGS/INV/2025/047,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,26.0,7.062,13947.45,0.0,13947.45,0
-EXP_181,2025-12-08,PFGS/INV/2025/047,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,40.0,14.636,28906.1,0.0,28906.1,0
-EXP_182,2025-12-08,PFGS/INV/2025/048,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,30.0,10.977,21679.58,0.0,21679.58,0
-EXP_183,2025-12-08,PFGS/INV/2025/048,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,30.0,13.743,27142.43,0.0,27142.43,0
-EXP_184,2025-12-08,PFGS/INV/2025/048,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,13.0,3.531,6973.73,0.0,6973.73,0
-EXP_185,2025-12-08,PFGS/INV/2025/048,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,29.0,10.612,20958.7,0.0,20958.7,0
-EXP_186,2025-12-08,PFGS/INV/2025/048,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,20.0,9.16,18091.0,0.0,18091.0,0
-EXP_187,2025-12-08,PFGS/INV/2025/049,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,21.0,3.752,7410.2,0.0,7410.2,0
-EXP_188,2025-12-08,PFGS/INV/2025/049,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,10.0,3.659,7226.53,0.0,7226.53,0
-EXP_189,2025-12-08,PFGS/INV/2025/049,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,40.0,18.324,36189.9,0.0,36189.9,0
-EXP_190,2025-12-11,PFGS/INV/2025/050,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,50.0,22.909,45245.28,0.0,45245.28,0
-EXP_191,2025-12-11,PFGS/INV/2025/050,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,48.0,10.786,21302.35,0.0,21302.35,0
-EXP_192,2025-12-11,PFGS/INV/2025/050,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,63.0,11.258,22234.55,0.0,22234.55,0
-EXP_193,2025-12-12,PFGS/INV/2025/051,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,215.0,18.59,36715.25,0.0,36715.25,0
-EXP_194,2025-12-12,PFGS/INV/2025/051,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,62.0,9.961,19672.98,0.0,19672.98,0
-EXP_195,2025-12-12,PFGS/INV/2025/051,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,59.0,13.288,26243.8,0.0,26243.8,0
-EXP_196,2025-12-12,PFGS/INV/2025/051,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,11.0,2.979,5883.53,0.0,5883.53,0
-EXP_197,2025-12-12,PFGS/INV/2025/051,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,10.0,3.659,7226.53,0.0,7226.53,0
-EXP_198,2025-12-12,PFGS/INV/2025/051,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,20.0,9.164,18098.9,0.0,18098.9,0
-EXP_199,2025-12-12,PFGS/INV/2025/052,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,120.0,21.445,42353.88,0.0,42353.88,0
-EXP_200,2025-12-12,PFGS/INV/2025/052,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,16.0,3.602,7113.95,0.0,7113.95,0
-EXP_201,2025-12-12,PFGS/INV/2025/052,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,99.0,17.692,34941.7,0.0,34941.7,0
-EXP_202,2025-12-12,PFGS/INV/2025/052,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,28.0,7.605,15019.88,0.0,15019.88,0
-EXP_203,2025-12-12,PFGS/INV/2025/053,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,21.0,3.752,7410.2,0.0,7410.2,0
-EXP_204,2025-12-12,PFGS/INV/2025/053,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,40.0,10.865,21458.38,0.0,21458.38,0
-EXP_205,2025-12-12,PFGS/INV/2025/053,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,20.0,7.323,14462.93,0.0,14462.93,0
-EXP_206,2025-12-12,PFGS/INV/2025/053,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,21.0,3.752,7410.2,0.0,7410.2,0
-EXP_207,2025-12-12,PFGS/INV/2025/053,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,95.0,21.573,42606.68,0.0,42606.68,0
-EXP_208,2026-01-01,PFGS/INV/2026/001,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,33.0,18.835,39530.71,0.0,39530.71,0
-EXP_209,2026-01-01,PFGS/INV/2026/001,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,3.0,5.7,11963.1,0.0,11963.1,0
-EXP_210,2026-01-01,PFGS/INV/2026/001,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,36.0,20.478,42979.02,0.0,42979.02,0
-EXP_211,2026-01-01,PFGS/INV/2026/001,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,2.0,3.8,7975.4,0.0,7975.4,0
-EXP_212,2026-01-01,PFGS/INV/2026/002,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,32.0,18.21,38218.97,0.0,38218.97,0
-EXP_213,2026-01-01,PFGS/INV/2026/002,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,3.0,5.7,11963.1,0.0,11963.1,0
-EXP_214,2026-01-01,PFGS/INV/2026/002,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,6.826,14326.34,0.0,14326.34,0
-EXP_215,2026-01-01,PFGS/INV/2026/002,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,16.0,12.168,25538.08,0.0,25538.08,0
-EXP_216,2026-01-01,PFGS/INV/2026/002,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,3.0,5.7,11963.1,0.0,11963.1,0
-EXP_217,2026-01-01,PFGS/INV/2026/003,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,13.0,24.7,51840.11,0.0,51840.11,0
-EXP_218,2026-01-01,PFGS/INV/2026/003,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,9.0,6.822,14317.95,0.0,14317.95,0
-EXP_219,2026-01-01,PFGS/INV/2026/003,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,13.628,28602.31,0.0,28602.31,0
-EXP_220,2026-01-01,PFGS/INV/2026/003,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,2.0,3.8,7975.4,0.0,7975.4,0
-EXP_221,2026-01-01,PFGS/INV/2026/004,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,36.0,20.442,42903.47,0.0,42903.47,0
-EXP_222,2026-01-01,PFGS/INV/2026/004,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,9.0,6.834,14343.13,0.0,14343.13,0
-EXP_223,2026-01-01,PFGS/INV/2026/004,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,46.0,26.162,54908.54,0.0,54908.54,0
-EXP_224,2026-01-01,PFGS/INV/2026/005,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,36.0,27.314,57326.35,0.0,57326.35,0
-EXP_225,2026-01-01,PFGS/INV/2026/005,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,6.834,14343.13,0.0,14343.13,0
-EXP_226,2026-01-01,PFGS/INV/2026/005,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,8.0,13.664,28677.87,0.0,28677.87,0
-EXP_227,2026-01-01,PFGS/INV/2026/005,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,16.0,6.818,14309.55,0.0,14309.55,0
-EXP_228,2026-01-01,PFGS/INV/2026/006,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,36.0,20.426,42869.88,0.0,42869.88,0
-EXP_229,2026-01-01,PFGS/INV/2026/006,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,9.0,6.824,14322.14,0.0,14322.14,0
-EXP_230,2026-01-01,PFGS/INV/2026/006,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,23.0,13.046,27380.81,0.0,27380.81,0
-EXP_231,2026-01-01,PFGS/INV/2026/006,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,17.0,12.914,27103.77,0.0,27103.77,0
-EXP_232,2026-01-01,PFGS/INV/2026/007,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,46.0,23.103,48488.35,0.0,48488.35,0
-EXP_233,2026-01-01,PFGS/INV/2026/007,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,6.812,14296.96,0.0,14296.96,0
-EXP_234,2026-01-01,PFGS/INV/2026/007,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,23.0,17.446,36615.49,0.0,36615.49,0
-EXP_235,2026-01-01,PFGS/INV/2026/007,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,2.0,2.27,4764.25,0.0,4764.25,0
-EXP_236,2026-01-01,PFGS/INV/2026/008,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,24.0,27.286,57267.58,0.0,57267.58,0
-EXP_237,2026-01-01,PFGS/INV/2026/008,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,14.0,13.204,27712.42,0.0,27712.42,0
-EXP_238,2026-01-01,PFGS/INV/2026/008,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,13.655,28658.98,0.0,28658.98,0
-EXP_239,2026-01-01,PFGS/INV/2026/009,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,9.0,6.83,14334.74,0.0,14334.74,0
-EXP_240,2026-01-01,PFGS/INV/2026/009,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,6.0,6.82,14313.75,0.0,14313.75,0
-EXP_241,2026-01-01,PFGS/INV/2026/009,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,7.0,13.28,27871.93,0.0,27871.93,0
-EXP_242,2026-01-01,PFGS/INV/2026/009,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,8.0,6.017,12628.42,0.0,12628.42,0
-EXP_243,2026-01-01,PFGS/INV/2026/009,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,14.0,15.91,33391.75,0.0,33391.75,0
-EXP_244,2026-01-01,PFGS/INV/2026/009,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,5.0,5.69,11942.12,0.0,11942.12,0
-EXP_245,2026-01-01,PFGS/INV/2026/009,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,16.0,12.136,25470.92,0.0,25470.92,0
-EXP_246,2026-01-01,PFGS/INV/2026/009,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,13.622,28589.72,0.0,28589.72,0
-EXP_247,2026-01-01,PFGS/INV/2026/010,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,22.0,26.353,55309.41,0.0,55309.41,0
-EXP_248,2026-01-01,PFGS/INV/2026/010,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,36.0,20.044,42068.15,0.0,42068.15,0
-EXP_249,2026-01-01,PFGS/INV/2026/010,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,3.0,7.19,15090.3,0.0,15090.3,0
-EXP_250,2026-01-01,PFGS/INV/2026/011,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,6.81,14292.76,0.0,14292.76,0
-EXP_251,2026-01-01,PFGS/INV/2026/011,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,15.0,11.326,23770.9,0.0,23770.9,0
-EXP_252,2026-01-01,PFGS/INV/2026/011,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,7.0,6.612,13877.2,0.0,13877.2,0
-EXP_253,2026-01-01,PFGS/INV/2026/011,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,22.0,17.4,36518.95,0.0,36518.95,0
-EXP_254,2026-01-01,PFGS/INV/2026/011,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,7.0,6.612,13877.2,0.0,13877.2,0
-EXP_255,2026-01-01,PFGS/INV/2026/012,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,15.0,11.326,23770.9,0.0,23770.9,0
-EXP_256,2026-01-01,PFGS/INV/2026/012,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,14.0,13.652,28652.68,0.0,28652.68,0
-EXP_257,2026-01-01,PFGS/INV/2026/012,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,25.0,18.926,39721.7,0.0,39721.7,0
-EXP_258,2026-01-01,PFGS/INV/2026/012,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,5.0,5.65,11858.16,0.0,11858.16,0
-EXP_259,2026-01-20,PFGS/INV/2026/013,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Seamless & Line Pipe,72.0,4.635,11395.52,0.0,11395.52,0
-EXP_260,2026-01-20,PFGS/INV/2026/013,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Seamless & Line Pipe,133.0,12.166,29911.08,0.0,29911.08,0
-EXP_261,2026-01-20,PFGS/INV/2026/013,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Seamless & Line Pipe,28.0,3.386,8324.75,0.0,8324.75,0
-EXP_262,2026-01-20,PFGS/INV/2026/013,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Seamless & Line Pipe,10.0,1.606,3948.48,0.0,3948.48,0
-EXP_263,2026-01-20,PFGS/INV/2026/013,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Seamless & Line Pipe,7.0,1.692,4159.92,0.0,4159.92,0
-EXP_264,2026-01-20,PFGS/INV/2026/013,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Seamless & Line Pipe,70.0,11.242,27639.36,0.0,27639.36,0
-EXP_265,2026-01-20,PFGS/INV/2026/013,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Seamless & Line Pipe,47.0,11.393,28010.6,0.0,28010.6,0
-EXP_266,2026-01-20,PFGS/INV/2026/014,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Seamless & Line Pipe,366.0,11.436,28116.32,0.0,28116.32,0
-EXP_267,2026-01-20,PFGS/INV/2026/014,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Seamless & Line Pipe,222.0,11.268,27703.28,0.0,27703.28,0
-EXP_268,2026-01-20,PFGS/INV/2026/014,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Seamless & Line Pipe,14.0,3.384,8319.83,0.0,8319.83,0
-EXP_269,2026-01-20,PFGS/INV/2026/014,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Seamless & Line Pipe,635.0,8.975,22065.76,0.0,22065.76,0
-EXP_270,2026-01-20,PFGS/INV/2026/014,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Seamless & Line Pipe,461.0,9.208,22638.6,0.0,22638.6,0
-EXP_271,2026-01-20,PFGS/INV/2026/014,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Seamless & Line Pipe,366.0,8.52,20947.1,0.0,20947.1,0
+DOM_1,2025-05-27,SAL_INV_001,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Hot-Rolled (HR) Coil & Slit,,20.18,49441.0,2472.05,51913.05,0
+DOM_2,2025-05-28,SAL_INV_002,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Hot-Rolled (HR) Coil & Slit,,22.49,55100.5,2755.02,57855.52,0
+DOM_3,2025-06-04,SAL_INV_003,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Hot-Rolled (HR) Coil & Slit,,40.28,98686.0,4934.3,103620.3,0
+DOM_4,2025-06-26,SAL_INV_004,Domestic Tax Invoice,UAE Domestic,PARTY_014,UAE,Umm Al Quwain,Structural Beams & Angles,36.0,12.96,36936.0,1846.8,38782.8,0
+DOM_5,2025-06-26,SAL_INV_004,Domestic Tax Invoice,UAE Domestic,PARTY_014,UAE,Umm Al Quwain,Structural Beams & Angles,60.0,16.128,45960.0,2298.0,48258.0,0
+DOM_6,2025-07-01,SAL_INV_005,Domestic Tax Invoice,UAE Domestic,PARTY_014,UAE,Umm Al Quwain,Structural Beams & Angles,42.0,12.701,36204.0,1810.2,38014.2,0
+DOM_7,2025-07-01,SAL_INV_005,Domestic Tax Invoice,UAE Domestic,PARTY_014,UAE,Umm Al Quwain,Structural Beams & Angles,20.0,1.154,3300.0,165.0,3465.0,0
+DOM_8,2025-07-01,SAL_INV_005,Domestic Tax Invoice,UAE Domestic,PARTY_014,UAE,Umm Al Quwain,Structural Beams & Angles,21.0,1.211,3465.0,173.25,3638.25,0
+DOM_9,2025-07-01,SAL_INV_006,Domestic Tax Invoice,UAE Domestic,PARTY_014,UAE,Umm Al Quwain,Hot-Rolled Chequered Sheet,38.0,5.0,13110.0,655.5,13765.5,0
+DOM_10,2025-07-16,SAL_INV_007,Domestic Tax Invoice,UAE Domestic,PARTY_014,UAE,Umm Al Quwain,Hot-Rolled Chequered Sheet,85.0,34.3,91120.0,4556.0,95676.0,0
+DOM_11,2025-08-15,SAL_INV_008,Domestic Tax Invoice,UAE Domestic,PARTY_014,UAE,Umm Al Quwain,Structural Beams & Angles,22.0,5.914,17446.0,872.3,18318.3,0
+DOM_12,2025-09-25,SAL_INV_009,Domestic Tax Invoice,UAE Domestic,PARTY_023,UAE,Dubai,Tubes & Hollow Sections,15.0,22.174,57652.4,2882.62,60535.02,0
+DOM_13,2025-10-09,SAL_INV_010,Domestic Tax Invoice,UAE Domestic,PARTY_024,UAE,Abu Dhabi,Hot-Rolled Chequered Sheet,412.0,22.23,48906.0,2445.3,51351.3,0
+DOM_14,2025-10-16,SAL_INV_011,Domestic Tax Invoice,UAE Domestic,PARTY_025,UAE,Sharjah,Hot-Rolled (HR) Sheet,32.0,18.008,37792.0,1889.6,39681.6,0
+DOM_15,2025-10-17,SAL_INV_012,Domestic Tax Invoice,UAE Domestic,PARTY_026,UAE,Dubai,Hot-Rolled (HR) Sheet,72.0,39.76,83096.01,4154.8,87250.82,0
+DOM_16,2025-11-04,SAL_INV_013,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Hot-Rolled (HR) Coil & Slit,,70.74,175081.5,8754.08,183835.58,0
+DOM_17,2025-11-04,SAL_INV_014,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Transport & Handling Recharge,,,11549.86,577.49,12127.35,0
+DOM_18,2025-11-08,SAL_INV_015,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Hot-Rolled (HR) Coil & Slit,,27.45,67252.5,3362.62,70615.12,0
+DOM_19,2025-11-13,SAL_INV_016,Domestic Tax Invoice,UAE Domestic,PARTY_027,UAE,Sharjah,Hot-Rolled (HR) Sheet,53.0,11.905,24671.5,1233.58,25905.08,0
+DOM_20,2025-11-13,SAL_INV_016,Domestic Tax Invoice,UAE Domestic,PARTY_027,UAE,Sharjah,Hot-Rolled Chequered Sheet,217.0,17.854,40199.25,2009.96,42209.21,0
+DOM_21,2025-11-25,SAL_INV_017,Domestic Tax Invoice,UAE Domestic,PARTY_026,UAE,Dubai,Hot-Rolled (HR) Sheet,45.0,33.05,70231.25,3511.56,73742.81,0
+DOM_22,2025-11-26,SAL_INV_018,Domestic Tax Invoice,UAE Domestic,PARTY_028,UAE,Dubai,Hot-Rolled (HR) Sheet,39.0,29.023,61673.82,3083.69,64757.51,0
+DOM_23,2025-11-26,SAL_INV_018,Domestic Tax Invoice,UAE Domestic,PARTY_028,UAE,Dubai,Hot-Rolled Heavy Plate,13.0,30.615,66587.56,3329.38,69916.94,0
+DOM_24,2025-12-09,SAL_INV_019,Domestic Tax Invoice,UAE Domestic,PARTY_029,UAE,Sharjah,Hot-Rolled Chequered Sheet,162.0,13.321,27864.0,1393.2,29257.2,0
+DOM_25,2025-12-09,SAL_INV_020,Domestic Tax Invoice,UAE Domestic,PARTY_030,UAE,Dubai,Hot-Rolled Chequered Sheet,202.0,11.845,24874.5,1243.73,26118.22,0
+DOM_26,2025-12-09,SAL_INV_020,Domestic Tax Invoice,UAE Domestic,PARTY_030,UAE,Dubai,Hot-Rolled Heavy Plate,2.0,4.71,10244.25,512.21,10756.46,0
+DOM_27,2025-12-12,SAL_INV_021,Domestic Tax Invoice,UAE Domestic,PARTY_028,UAE,Dubai,Hot-Rolled (HR) Sheet,41.0,38.622,79175.1,3958.75,83133.85,0
+DOM_28,2025-12-12,SAL_INV_021,Domestic Tax Invoice,UAE Domestic,PARTY_028,UAE,Dubai,Hot-Rolled (HR) Sheet,7.0,13.188,28090.44,1404.52,29494.96,0
+DOM_29,2025-12-12,SAL_INV_021,Domestic Tax Invoice,UAE Domestic,PARTY_028,UAE,Dubai,Hot-Rolled (HR) Sheet,8.0,9.04,18384.0,919.2,19303.2,0
+DOM_30,2025-12-12,SAL_INV_022,Domestic Tax Invoice,UAE Domestic,PARTY_028,UAE,Dubai,Hot-Rolled (HR) Sheet,20.0,18.84,38622.0,1931.1,40553.1,0
+DOM_31,2025-12-12,SAL_INV_022,Domestic Tax Invoice,UAE Domestic,PARTY_028,UAE,Dubai,Hot-Rolled (HR) Sheet,38.0,21.47,44566.02,2228.3,46794.32,0
+DOM_32,2025-12-12,SAL_INV_022,Domestic Tax Invoice,UAE Domestic,PARTY_028,UAE,Dubai,Hot-Rolled (HR) Sheet,9.0,10.17,20682.0,1034.1,21716.1,0
+DOM_33,2025-12-12,SAL_INV_023,Domestic Tax Invoice,UAE Domestic,PARTY_028,UAE,Dubai,Hot-Rolled (HR) Sheet,63.0,35.595,73885.77,3694.29,77580.06,0
+DOM_34,2025-12-12,SAL_INV_023,Domestic Tax Invoice,UAE Domestic,PARTY_028,UAE,Dubai,Hot-Rolled (HR) Sheet,10.0,18.84,40129.2,2006.46,42135.66,0
+DOM_35,2025-12-12,SAL_INV_024,Domestic Tax Invoice,UAE Domestic,PARTY_026,UAE,Dubai,Hot-Rolled (HR) Sheet,76.0,57.485,117844.25,5892.21,123736.46,0
+DOM_36,2025-12-12,SAL_INV_025,Domestic Tax Invoice,UAE Domestic,PARTY_030,UAE,Dubai,Hot-Rolled (HR) Sheet,13.0,24.5,51450.0,2572.5,54022.5,0
+DOM_37,2025-12-12,SAL_INV_025,Domestic Tax Invoice,UAE Domestic,PARTY_030,UAE,Dubai,Hot-Rolled Heavy Plate,5.0,11.775,25610.62,1280.53,26891.16,0
+DOM_38,2025-12-15,SAL_INV_026,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Hot-Rolled Heavy Plate,15.0,35.325,79481.25,3974.06,83455.31,0
+DOM_39,2025-12-15,SAL_INV_026,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Hot-Rolled (HR) Sheet,17.0,19.21,39394.44,1969.72,41364.16,0
+DOM_40,2025-12-15,SAL_INV_026,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Hot-Rolled (HR) Sheet,6.0,9.077,18538.56,926.93,19465.49,0
+DOM_41,2025-12-15,SAL_INV_027,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Hot-Rolled (HR) Sheet,16.0,18.08,37077.12,1853.86,38930.98,0
+DOM_42,2025-12-15,SAL_INV_027,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Hot-Rolled (HR) Sheet,32.0,48.413,98872.32,4943.62,103815.94,0
+DOM_43,2025-12-15,SAL_INV_028,Domestic Tax Invoice,UAE Domestic,PARTY_029,UAE,Sharjah,Hot-Rolled Chequered Sheet,26.0,1.516,3172.0,158.6,3330.6,0
+DOM_44,2025-12-18,SAL_INV_029,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Hot-Rolled (HR) Sheet,28.0,32.0,67483.08,3374.15,70857.23,0
+DOM_45,2025-12-18,SAL_INV_029,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Hot-Rolled (HR) Sheet,17.0,16.836,34085.85,1704.29,35790.14,0
+DOM_46,2025-12-18,SAL_INV_029,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Hot-Rolled (HR) Sheet,37.0,8.288,16172.33,808.62,16980.95,0
+DOM_47,2025-12-18,SAL_INV_029,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Hot-Rolled Chequered Sheet,302.0,17.317,37901.0,1895.05,39796.05,0
+DOM_48,2025-12-18,SAL_INV_029,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Hot-Rolled Chequered Sheet,127.0,8.0,17213.58,860.68,18074.26,0
+DOM_49,2025-12-23,SAL_INV_030,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Galvanized (GI) Coil & Slit,1.0,7.54,18850.0,942.5,19792.5,0
+DOM_50,2025-12-23,SAL_INV_030,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Galvanized (GI) Coil & Slit,2.0,22.39,55975.0,2798.75,58773.75,0
+DOM_51,2025-12-24,SAL_INV_031,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Galvanized (GI) Coil & Slit,3.0,22.186,57683.6,2884.18,60567.78,0
+DOM_52,2025-12-24,SAL_INV_031,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Galvanized (GI) Coil & Slit,5.0,37.188,96688.8,4834.44,101523.24,0
+DOM_53,2025-12-24,SAL_INV_032,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Galvanized (GI) Coil & Slit,2.0,14.91,37275.0,1863.75,39138.75,0
+DOM_54,2025-12-24,SAL_INV_032,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Galvanized (GI) Coil & Slit,5.0,37.24,93100.0,4655.0,97755.0,0
+DOM_55,2025-12-24,SAL_INV_033,Domestic Tax Invoice,UAE Domestic,PARTY_031,UAE,Sharjah,Hot-Rolled (HR) Coil & Slit,5.0,147.03,319790.25,15989.51,335779.76,0
+DOM_56,2025-12-25,SAL_INV_034,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Galvanized (GI) Coil & Slit,2.0,14.905,38753.0,1937.65,40690.65,0
+DOM_57,2025-12-31,SAL_INV_035,Domestic Tax Invoice,UAE Domestic,PARTY_024,UAE,Abu Dhabi,Hot-Rolled Chequered Sheet,976.0,52.37,112595.5,5629.78,118225.27,0
+DOM_58,2026-01-05,SAL_INV_036,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Galvanized (GI) Coil & Slit,2.0,14.888,37220.0,1861.0,39081.0,0
+DOM_59,2026-01-05,SAL_INV_036,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Galvanized (GI) Coil & Slit,2.0,14.774,36935.0,1846.75,38781.75,0
+DOM_60,2026-01-14,SAL_INV_037,Domestic Tax Invoice,UAE Domestic,PARTY_032,UAE,Sharjah,Hot-Rolled (HR) Coil & Slit,2.0,25.21,57983.0,2899.15,60882.15,0
+DOM_61,2026-01-19,SAL_INV_038,Domestic Tax Invoice,UAE Domestic,PARTY_003,UAE,Dubai,Hot-Rolled (HR) Coil & Slit,8.0,78.94,161827.0,8091.35,169918.35,0
+DOM_62,2026-01-20,SAL_INV_039,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Hot-Rolled (HR) Sheet,68.0,4.105,8262.68,413.13,8675.81,0
+DOM_63,2026-01-20,SAL_INV_039,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Hot-Rolled (HR) Sheet,256.0,16.342,31705.6,1585.28,33290.88,0
+DOM_64,2026-01-20,SAL_INV_039,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Hot-Rolled (HR) Sheet,76.0,8.535,16694.16,834.71,17528.87,0
+DOM_65,2026-01-20,SAL_INV_039,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Hot-Rolled (HR) Sheet,88.0,11.569,23031.36,1151.57,24182.93,0
+DOM_66,2026-01-20,SAL_INV_039,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Hot-Rolled (HR) Sheet,98.0,17.404,34808.62,1740.43,36549.05,0
+DOM_67,2026-01-20,SAL_INV_039,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Hot-Rolled (HR) Sheet,91.0,20.565,40828.06,2041.4,42869.46,0
+DOM_68,2026-01-30,SAL_INV_040,Domestic Tax Invoice,UAE Domestic,PARTY_033,UAE,Sharjah,Tubes & Hollow Sections,365.0,2.875,6935.0,346.75,7281.75,0
+DOM_69,2026-01-30,SAL_INV_040,Domestic Tax Invoice,UAE Domestic,PARTY_033,UAE,Sharjah,Tubes & Hollow Sections,62.0,0.772,1860.0,93.0,1953.0,0
+DOM_70,2026-01-30,SAL_INV_040,Domestic Tax Invoice,UAE Domestic,PARTY_033,UAE,Sharjah,Tubes & Hollow Sections,76.0,3.51,10640.0,532.0,11172.0,0
+DOM_71,2026-02-16,SAL_INV_041,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Unspecified (Invoice Summary),,,896427.0,44821.35,941248.35,0
+DOM_72,2026-02-27,SAL_INV_042,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,113280.92,5664.05,118944.97,0
+DOM_73,2026-03-02,SAL_INV_043,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,59741.64,2987.08,62728.72,0
+DOM_74,2026-03-05,SAL_INV_044,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,111983.7,5599.19,117582.88,0
+DOM_75,2026-03-10,SAL_INV_045,Domestic Tax Invoice,UAE Domestic,PARTY_034,UAE,Sharjah,Unspecified (Invoice Summary),,,56469.0,2823.45,59292.45,0
+DOM_76,2026-03-13,SAL_INV_046,Domestic Tax Invoice,UAE Domestic,PARTY_035,UAE,Sharjah,Unspecified (Invoice Summary),,,100028.77,5001.44,105030.21,0
+DOM_77,2026-03-13,SAL_INV_047,Domestic Tax Invoice,UAE Domestic,PARTY_035,UAE,Sharjah,Unspecified (Invoice Summary),,,54047.15,2702.36,56749.51,0
+DOM_78,2026-03-13,SAL_INV_048,Domestic Tax Invoice,UAE Domestic,PARTY_035,UAE,Sharjah,Unspecified (Invoice Summary),,,259638.75,12981.94,272620.69,0
+DOM_79,2026-03-14,SAL_INV_049,Domestic Tax Invoice,UAE Domestic,PARTY_002,UAE,Dubai,Unspecified (Invoice Summary),,,396232.8,19811.64,416044.44,0
+DOM_80,2026-03-14,SAL_INV_050,Domestic Tax Invoice,UAE Domestic,PARTY_025,UAE,Sharjah,Unspecified (Invoice Summary),,,40240.0,2012.0,42252.0,0
+DOM_81,2026-03-14,SAL_INV_051,Domestic Tax Invoice,UAE Domestic,PARTY_025,UAE,Sharjah,Unspecified (Invoice Summary),,,36176.0,1808.8,37984.8,0
+DOM_82,2026-03-17,SAL_INV_052,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Galvanized (GI) Coil & Slit,2.0,11.196,29109.6,1455.48,30565.08,0
+DOM_83,2026-03-18,SAL_INV_053,Domestic Tax Invoice,UAE Domestic,PARTY_002,UAE,Dubai,Unspecified (Invoice Summary),,,122642.8,6132.14,128774.94,0
+DOM_84,2026-03-18,SAL_INV_054,Domestic Tax Invoice,UAE Domestic,PARTY_035,UAE,Sharjah,Unspecified (Invoice Summary),,,94171.0,4708.55,98879.55,0
+DOM_85,2026-03-18,SAL_INV_055,Domestic Tax Invoice,UAE Domestic,PARTY_036,UAE,Dubai,Unspecified (Invoice Summary),,,234528.6,11726.43,246255.03,0
+DOM_86,2026-03-18,SAL_INV_056,Domestic Tax Invoice,UAE Domestic,PARTY_035,UAE,Sharjah,Unspecified (Invoice Summary),,,61831.2,3091.56,64922.76,0
+DOM_87,2026-03-18,SAL_INV_057,Domestic Tax Invoice,UAE Domestic,PARTY_035,UAE,Sharjah,Unspecified (Invoice Summary),,,376736.4,18836.82,395573.22,0
+DOM_88,2026-03-18,SAL_INV_058,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Galvanized (GI) Coil & Slit,7.0,39.619,103009.4,5150.47,108159.87,0
+DOM_89,2026-03-24,SAL_INV_059,Domestic Tax Invoice,UAE Domestic,PARTY_024,UAE,Abu Dhabi,Unspecified (Invoice Summary),,,164611.92,8230.6,172842.52,0
+DOM_90,2026-03-30,SAL_INV_060,Domestic Tax Invoice,UAE Domestic,PARTY_009,UAE,Sharjah,Unspecified (Invoice Summary),,,937252.81,46862.64,984115.45,0
+DOM_91,2026-03-30,SAL_INV_061,Domestic Tax Invoice,UAE Domestic,PARTY_024,UAE,Abu Dhabi,Unspecified (Invoice Summary),,,59050.8,2952.54,62003.34,0
+DOM_92,2026-03-30,SAL_INV_062,Domestic Tax Invoice,UAE Domestic,PARTY_008,UAE,Abu Dhabi,Galvanized (GI) Coil & Slit,,,61540.2,3077.01,64617.21,0
+DOM_93,2026-03-31,SAL_INV_063,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Unspecified (Invoice Summary),,,145300.45,7265.02,152565.47,0
+DOM_94,2026-03-31,SAL_INV_064,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Unspecified (Invoice Summary),,,1568160.7,78408.04,1646568.73,0
+DOM_95,2026-04-07,SAL_INV_065,Domestic Tax Invoice,UAE Domestic,PARTY_037,UAE,Dubai,Unspecified (Invoice Summary),,,37415.0,1870.75,39285.75,0
+DOM_96,2026-04-07,SAL_INV_066,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Unspecified (Invoice Summary),,,87.22,4.36,91.58,0
+DOM_97,2026-04-07,SAL_INV_067,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Unspecified (Invoice Summary),,,224.12,11.21,235.33,0
+DOM_98,2026-04-07,SAL_INV_068,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Unspecified (Invoice Summary),,,300.24,15.01,315.25,0
+DOM_99,2026-04-07,SAL_INV_069,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Unspecified (Invoice Summary),,,700.0,35.0,735.0,0
+DOM_100,2026-04-07,SAL_INV_070,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Unspecified (Invoice Summary),,,1131.35,56.57,1187.92,0
+DOM_101,2026-04-07,SAL_INV_071,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Unspecified (Invoice Summary),,,297.78,14.89,312.67,0
+DOM_102,2026-04-07,SAL_INV_072,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Unspecified (Invoice Summary),,,205.86,10.29,216.15,0
+DOM_103,2026-04-07,SAL_INV_073,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Unspecified (Invoice Summary),,,82.55,4.13,86.68,0
+DOM_104,2026-04-07,SAL_INV_074,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Unspecified (Invoice Summary),,,441.92,22.1,464.02,0
+DOM_105,2026-04-28,SAL_INV_075,Domestic Tax Invoice,UAE Domestic,PARTY_037,UAE,Dubai,Unspecified (Invoice Summary),,,24923.0,1246.15,26169.15,0
+DOM_106,2026-04-07,SAL_INV_076,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Unspecified (Invoice Summary),,,648.31,32.42,680.73,0
+DOM_107,2026-05-12,SAL_INV_077,Domestic Tax Invoice,UAE Domestic,PARTY_001,UAE,Dubai,Unspecified (Invoice Summary),,,29559.96,1478.0,31037.96,0
+DOM_108,2026-05-12,SAL_INV_078,Domestic Tax Invoice,UAE Domestic,PARTY_024,UAE,Abu Dhabi,Unspecified (Invoice Summary),,,103344.07,5167.2,108511.27,0
+DOM_109,2026-05-13,SAL_INV_079,Domestic Tax Invoice,UAE Domestic,PARTY_024,UAE,Abu Dhabi,Unspecified (Invoice Summary),,,138748.67,6937.43,145686.1,0
+DOM_110,2026-05-13,SAL_INV_080,Domestic Tax Invoice,UAE Domestic,PARTY_006,UAE,Dubai,Unspecified (Invoice Summary),,,1096245.78,54812.29,1151058.07,0
+DOM_111,2026-05-15,SAL_INV_081,Domestic Tax Invoice,UAE Domestic,PARTY_038,UAE,Dubai,Unspecified (Invoice Summary),,,47759.4,2387.97,50147.37,0
+DOM_112,2026-05-15,SAL_INV_082,Domestic Tax Invoice,UAE Domestic,PARTY_039,UAE,Dubai,Unspecified (Invoice Summary),,,112684.0,5634.2,118318.2,0
+DOM_113,2026-05-17,SAL_INV_083,Domestic Tax Invoice,UAE Domestic,PARTY_024,UAE,Abu Dhabi,Unspecified (Invoice Summary),,,61042.62,3052.13,64094.75,0
+DOM_114,2026-05-20,SAL_INV_084,Domestic Tax Invoice,UAE Domestic,PARTY_038,UAE,Dubai,Unspecified (Invoice Summary),,,56821.44,2841.07,59662.51,0
+DOM_115,2026-05-26,SAL_INV_085,Domestic Tax Invoice,UAE Domestic,PARTY_038,UAE,Dubai,Unspecified (Invoice Summary),,,84497.4,4224.87,88722.27,0
+DOM_116,2026-05-26,SAL_INV_086,Domestic Tax Invoice,UAE Domestic,PARTY_038,UAE,Dubai,Unspecified (Invoice Summary),,,124909.2,6245.46,131154.66,0
+DOM_117,2026-06-03,SAL_INV_087,Domestic Tax Invoice,UAE Domestic,PARTY_040,UAE,Dubai,Unspecified (Invoice Summary),,,76025.9,3801.3,79827.19,0
+DOM_118,2026-06-03,SAL_INV_088,Domestic Tax Invoice,UAE Domestic,PARTY_038,UAE,Dubai,Unspecified (Invoice Summary),,,133726.32,6686.32,140412.64,0
+DOM_119,2026-06-03,SAL_INV_089,Domestic Tax Invoice,UAE Domestic,PARTY_038,UAE,Dubai,Unspecified (Invoice Summary),,,118051.44,5902.57,123954.01,0
+DOM_120,2026-06-03,SAL_INV_090,Domestic Tax Invoice,UAE Domestic,PARTY_038,UAE,Dubai,Unspecified (Invoice Summary),,,62209.68,3110.48,65320.16,0
+DOM_121,2026-06-10,SAL_INV_091,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,126097.5,6304.88,132402.38,0
+DOM_122,2026-06-10,SAL_INV_092,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,145302.5,7265.12,152567.62,0
+DOM_123,2026-06-11,SAL_INV_093,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,124484.25,6224.21,130708.46,0
+DOM_124,2026-06-11,SAL_INV_094,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,130837.5,6541.88,137379.38,0
+DOM_125,2026-06-11,SAL_INV_095,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,149586.0,7479.3,157065.3,0
+DOM_126,2026-06-11,SAL_INV_096,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,138210.24,6910.51,145120.75,0
+DOM_127,2026-06-11,SAL_INV_097,Domestic Tax Invoice,UAE Domestic,PARTY_041,UAE,Dubai,Unspecified (Invoice Summary),,,27546.75,1377.34,28924.09,0
+DOM_128,2026-07-02,SAL_INV_098,Domestic Tax Invoice,UAE Domestic,PARTY_001,UAE,Dubai,Unspecified (Invoice Summary),,,482852.12,24142.61,506994.73,0
+DOM_129,2026-07-13,SAL_INV_099,Domestic Tax Invoice,UAE Domestic,PARTY_042,UAE,Sharjah,Unspecified (Invoice Summary),,,42000.0,2100.0,44100.0,0
+DOM_130,2026-07-13,SAL_INV_100,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,56673.0,2833.65,59506.65,0
+DOM_131,2026-07-13,SAL_INV_101,Domestic Tax Invoice,UAE Domestic,PARTY_005,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,12048.0,602.4,12650.4,0
+DOM_132,2026-07-21,SAL_INV_102,Domestic Tax Invoice,UAE Domestic,PARTY_038,UAE,Dubai,Unspecified (Invoice Summary),,,98500.0,4925.0,103425.0,0
+DOM_133,2026-07-28,SAL_INV_103,Domestic Tax Invoice,UAE Domestic,PARTY_043,UAE,Ajman,Unspecified (Invoice Summary),,,5970.0,298.5,6268.5,0
+DOM_134,2026-07-29,SAL_INV_104,Domestic Tax Invoice,UAE Domestic,PARTY_043,UAE,Ajman,Unspecified (Invoice Summary),,,500.0,25.0,525.0,0
+DOM_135,2026-07-30,SAL_INV_105,Domestic Tax Invoice,UAE Domestic,PARTY_044,UAE,Dubai,Unspecified (Invoice Summary),,,36028.0,1801.4,37829.4,0
+DOM_136,2026-07-30,SAL_INV_106,Domestic Tax Invoice,UAE Domestic,PARTY_045,UAE,Dubai,Unspecified (Invoice Summary),,,163400.0,8170.0,171570.0,0
+DOM_137,2026-08-04,SAL_DN_001,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_046,UAE,Sharjah,Unspecified (Invoice Summary),,,12000.0,600.0,12600.0,0
+DOM_138,2026-08-04,SAL_DN_002,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_047,UAE,Dubai,Unspecified (Invoice Summary),,,4900.0,245.0,5145.0,0
+DOM_139,2026-08-05,SAL_DN_003,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_048,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,10240.0,512.0,10752.0,0
+DOM_140,2026-08-05,SAL_DN_004,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_043,UAE,Ajman,Unspecified (Invoice Summary),,,1600.0,80.0,1680.0,0
+DOM_141,2026-08-05,SAL_DN_005,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_045,UAE,Fujairah,Unspecified (Invoice Summary),,,51600.0,2580.0,54180.0,0
+DOM_142,2026-08-05,SAL_DN_006,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_047,UAE,Dubai,Unspecified (Invoice Summary),,,216.0,10.8,226.8,0
+DOM_143,2026-08-07,SAL_DN_007,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_049,UAE,Sharjah,Unspecified (Invoice Summary),,,12900.0,645.0,13545.0,0
+DOM_144,2026-08-07,SAL_DN_008,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_050,UAE,Sharjah,Unspecified (Invoice Summary),,,7140.0,357.0,7497.0,0
+DOM_145,2026-08-08,SAL_DN_009,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_051,UAE,Sharjah,Unspecified (Invoice Summary),,,14268.0,713.4,14981.4,0
+DOM_146,2026-08-12,SAL_DN_010,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_052,UAE,Ajman,Unspecified (Invoice Summary),,,7245.0,362.25,7607.25,0
+DOM_147,2026-08-13,SAL_DN_011,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_053,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,525.0,26.25,551.25,0
+DOM_148,2026-08-13,SAL_DN_012,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_014,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,28900.0,1445.0,30345.0,0
+DOM_149,2026-08-15,SAL_DN_013,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_054,UAE,Sharjah,Unspecified (Invoice Summary),,,8500.0,425.0,8925.0,0
+DOM_150,2026-08-15,SAL_DN_014,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_044,UAE,Dubai,Unspecified (Invoice Summary),,,5630.0,281.5,5911.5,0
+DOM_151,2026-08-15,SAL_DN_015,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_045,UAE,Fujairah,Unspecified (Invoice Summary),,,28600.0,1430.0,30030.0,0
+DOM_152,2026-08-15,SAL_DN_016,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_045,UAE,Fujairah,Unspecified (Invoice Summary),,,26400.0,1320.0,27720.0,0
+DOM_153,2026-08-15,SAL_DN_017,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_048,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,12300.0,615.0,12915.0,0
+DOM_154,2026-08-17,SAL_DN_018,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_043,UAE,Ajman,Unspecified (Invoice Summary),,,1510.0,75.5,1585.5,0
+DOM_155,2026-08-18,SAL_DN_019,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_055,UAE,Ras Al Khaimah,Unspecified (Invoice Summary),,,9467.1,473.36,9940.45,0
+DOM_156,2026-08-19,SAL_DN_020,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_045,UAE,Fujairah,Unspecified (Invoice Summary),,,55000.0,2750.0,57750.0,0
+DOM_157,2026-08-19,SAL_DN_021,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_045,UAE,Fujairah,Unspecified (Invoice Summary),,,84360.0,4218.0,88578.0,0
+DOM_158,2026-08-20,SAL_DN_022,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_052,UAE,Ajman,Unspecified (Invoice Summary),,,13041.0,652.05,13693.05,0
+DOM_159,2026-08-25,SAL_DN_023,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_001,UAE,Dubai,Unspecified (Invoice Summary),,,208248.27,10412.41,218660.68,0
+DOM_160,2026-08-26,SAL_DN_024,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_044,UAE,Dubai,Unspecified (Invoice Summary),,,14438.0,721.9,15159.9,0
+DOM_161,2026-08-26,SAL_DN_025,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_055,UAE,Ras Al Khaimah,Unspecified (Invoice Summary),,,734442.01,36722.1,771164.11,0
+DOM_162,2026-08-31,SAL_DN_026,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_056,UAE,Dubai,Unspecified (Invoice Summary),,,8100.0,405.0,8505.0,0
+DOM_163,2026-09-01,SAL_DN_027,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_045,UAE,Fujairah,Unspecified (Invoice Summary),,,24750.0,1237.5,25987.5,0
+DOM_164,2026-09-01,SAL_DN_028,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_045,UAE,Fujairah,Unspecified (Invoice Summary),,,24750.0,1237.5,25987.5,0
+DOM_165,2026-09-01,SAL_DN_029,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_045,UAE,Fujairah,Unspecified (Invoice Summary),,,31500.0,1575.0,33075.0,0
+DOM_166,2026-09-01,SAL_DN_030,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_045,UAE,Fujairah,Unspecified (Invoice Summary),,,33750.0,1687.5,35437.5,0
+DOM_167,2026-09-01,SAL_DN_031,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_045,UAE,Fujairah,Unspecified (Invoice Summary),,,33750.0,1687.5,35437.5,0
+DOM_168,2026-09-02,SAL_DN_032,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_057,UAE,Umm Al Quwain,Unspecified (Invoice Summary),,,2450.0,122.5,2572.5,0
+DOM_169,2026-09-03,SAL_DN_033,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_043,UAE,Ajman,Unspecified (Invoice Summary),,,11680.0,584.0,12264.0,0
+DOM_170,2026-09-03,SAL_DN_034,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_055,UAE,Ras Al Khaimah,Unspecified (Invoice Summary),,,183656.92,9182.85,192839.77,0
+DOM_171,2026-09-11,SAL_DN_035,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_058,UAE,Sharjah,Unspecified (Invoice Summary),,,56105.24,2805.26,58910.5,0
+DOM_172,2026-09-11,SAL_DN_034,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_055,UAE,Ras Al Khaimah,Unspecified (Invoice Summary),,,579000.0,28950.0,607950.0,0
+DOM_173,2026-09-11,SAL_DN_036,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_055,UAE,Ras Al Khaimah,Unspecified (Invoice Summary),,,579000.0,28950.0,607950.0,0
+DOM_174,2026-09-15,SAL_DN_037,Domestic Delivery Note (Uninvoiced),UAE Domestic,PARTY_057,UAE,Ras Al Khaimah,Unspecified (Invoice Summary),,,1350.0,67.5,1417.5,0
+SCN_1,2026-07-21,SAL_CN_001,Domestic Sales Credit Note (Return),UAE Domestic,PARTY_038,UAE,Dubai,Hot-Rolled (HR) Sheet,-100.0,,-98500.0,-4925.0,-103425.0,1
+SCN_2,2026-07-21,SAL_CN_002,Domestic Sales Credit Note (Return),UAE Domestic,PARTY_037,UAE,Dubai,Scaffolding & Painted Accessories,-700.0,,-37415.0,-1870.75,-39285.75,1
+SCN_3,2026-07-21,SAL_CN_003,Domestic Sales Credit Note (Return),UAE Domestic,PARTY_037,UAE,Dubai,Scaffolding & Painted Accessories,-100.0,,-3542.0,-177.1,-3719.1,1
+SCN_4,2026-07-21,SAL_CN_003,Domestic Sales Credit Note (Return),UAE Domestic,PARTY_037,UAE,Dubai,Scaffolding & Painted Accessories,-100.0,,-4365.0,-218.25,-4583.25,1
+SCN_5,2026-07-21,SAL_CN_003,Domestic Sales Credit Note (Return),UAE Domestic,PARTY_037,UAE,Dubai,Scaffolding & Painted Accessories,-200.0,,-10690.0,-534.5,-11224.5,1
+SCN_6,2026-07-21,SAL_CN_003,Domestic Sales Credit Note (Return),UAE Domestic,PARTY_037,UAE,Dubai,Scaffolding & Painted Accessories,-200.0,,-6326.0,-316.3,-6642.3,1
+EXP_1,2025-06-26,EXP_INV_001,Export Commercial Invoice (0% VAT),KSA Export,PARTY_059,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,55.0,9.752,23161.0,0.0,23161.0,0
+EXP_2,2025-06-26,EXP_INV_001,Export Commercial Invoice (0% VAT),KSA Export,PARTY_059,Saudi Arabia,Riyadh,Mild Steel (MS) Sheet,6.0,8.727,21162.98,0.0,21162.98,0
+EXP_3,2025-06-26,EXP_INV_001,Export Commercial Invoice (0% VAT),KSA Export,PARTY_059,Saudi Arabia,Riyadh,Hot-Rolled Chequered Sheet,55.0,4.753,11526.03,0.0,11526.03,0
+EXP_4,2025-06-26,EXP_INV_002,Export Commercial Invoice (0% VAT),KSA Export,PARTY_059,Saudi Arabia,Riyadh,Mild Steel (MS) Sheet,10.0,6.936,16819.8,0.0,16819.8,0
+EXP_5,2025-06-26,EXP_INV_002,Export Commercial Invoice (0% VAT),KSA Export,PARTY_059,Saudi Arabia,Riyadh,Mild Steel (MS) Sheet,9.0,7.82,18963.5,0.0,18963.5,0
+EXP_6,2025-06-26,EXP_INV_002,Export Commercial Invoice (0% VAT),KSA Export,PARTY_059,Saudi Arabia,Riyadh,Mild Steel (MS) Sheet,7.0,7.364,17857.7,0.0,17857.7,0
+EXP_7,2025-07-11,EXP_INV_003,Export Commercial Invoice (0% VAT),KSA Export,PARTY_059,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,51.0,11.545,27419.38,0.0,27419.38,0
+EXP_8,2025-07-11,EXP_INV_003,Export Commercial Invoice (0% VAT),KSA Export,PARTY_059,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,29.0,10.675,25353.13,0.0,25353.13,0
+EXP_9,2025-07-11,EXP_INV_004,Export Commercial Invoice (0% VAT),KSA Export,PARTY_059,Saudi Arabia,Riyadh,Mild Steel (MS) Sheet,12.0,11.305,27414.63,0.0,27414.63,0
+EXP_10,2025-07-11,EXP_INV_004,Export Commercial Invoice (0% VAT),KSA Export,PARTY_059,Saudi Arabia,Riyadh,Mild Steel (MS) Sheet,5.0,5.652,13706.1,0.0,13706.1,0
+EXP_11,2025-07-11,EXP_INV_004,Export Commercial Invoice (0% VAT),KSA Export,PARTY_059,Saudi Arabia,Riyadh,Mild Steel (MS) Sheet,5.0,7.703,18679.78,0.0,18679.78,0
+EXP_12,2025-09-18,EXP_INV_005,Export Commercial Invoice (0% VAT),KSA Export,PARTY_060,Saudi Arabia,Riyadh,Hot-Rolled Chequered Sheet,249.0,13.44,29568.0,0.0,29568.0,0
+EXP_13,2025-09-18,EXP_INV_005,Export Commercial Invoice (0% VAT),KSA Export,PARTY_060,Saudi Arabia,Riyadh,Hot-Rolled Chequered Sheet,229.0,13.43,29546.0,0.0,29546.0,0
+EXP_14,2025-09-18,EXP_INV_006,Export Commercial Invoice (0% VAT),KSA Export,PARTY_060,Saudi Arabia,Riyadh,Hot-Rolled Chequered Sheet,223.0,14.034,30874.8,0.0,30874.8,0
+EXP_15,2025-09-18,EXP_INV_006,Export Commercial Invoice (0% VAT),KSA Export,PARTY_060,Saudi Arabia,Riyadh,Hot-Rolled Chequered Sheet,163.0,13.413,29508.6,0.0,29508.6,0
+EXP_16,2025-10-09,EXP_INV_007,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,121.0,44.82,99322.24,0.0,99322.24,0
+EXP_17,2025-10-09,EXP_INV_007,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,24.0,46.18,102336.03,0.0,102336.03,0
+EXP_18,2025-10-09,EXP_INV_007,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,15.0,23.42,51899.31,0.0,51899.31,0
+EXP_19,2025-10-10,EXP_INV_008,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,30.0,22.23,49262.24,0.0,49262.24,0
+EXP_20,2025-10-10,EXP_INV_008,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,6.0,4.57,10127.23,0.0,10127.23,0
+EXP_21,2025-10-10,EXP_INV_008,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,10.0,19.03,42170.96,0.0,42170.96,0
+EXP_22,2025-10-10,EXP_INV_008,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,20.0,22.73,50370.25,0.0,50370.25,0
+EXP_23,2025-10-10,EXP_INV_009,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,9.04,20032.87,0.0,20032.87,0
+EXP_24,2025-10-10,EXP_INV_009,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,15.0,14.6,32353.97,0.0,32353.97,0
+EXP_25,2025-10-10,EXP_INV_009,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,25.0,24.19,53605.64,0.0,53605.64,0
+EXP_26,2025-10-10,EXP_INV_010,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,16.0,18.091,40090.11,0.0,40090.11,0
+EXP_27,2025-10-10,EXP_INV_010,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,3.0,5.709,12651.29,0.0,12651.29,0
+EXP_28,2025-10-10,EXP_INV_010,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,13.06,28941.29,0.0,28941.29,0
+EXP_29,2025-10-10,EXP_INV_010,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,9.04,20032.87,0.0,20032.87,0
+EXP_30,2025-10-16,EXP_INV_011,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled Heavy Plate,10.0,23.55,52187.39,0.0,52187.39,0
+EXP_31,2025-10-16,EXP_INV_011,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled Heavy Plate,10.0,23.55,52187.39,0.0,52187.39,0
+EXP_32,2025-10-16,EXP_INV_011,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled Heavy Plate,5.0,11.775,26093.69,0.0,26093.69,0
+EXP_33,2025-10-16,EXP_INV_011,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,11.616,25741.35,0.0,25741.35,0
+EXP_34,2025-10-17,EXP_INV_012,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,25.0,23.15,56717.5,0.0,56717.5,0
+EXP_35,2025-10-17,EXP_INV_012,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,10.0,9.284,22745.8,0.0,22745.8,0
+EXP_36,2025-10-17,EXP_INV_012,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,8.0,9.1,22295.0,0.0,22295.0,0
+EXP_37,2025-10-17,EXP_INV_012,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled Chequered Sheet,74.0,4.656,11174.4,0.0,11174.4,0
+EXP_38,2025-10-17,EXP_INV_013,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,21.0,23.71,58089.5,0.0,58089.5,0
+EXP_39,2025-10-17,EXP_INV_013,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,22.81,55884.5,0.0,55884.5,0
+EXP_40,2025-10-17,EXP_INV_013,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled Chequered Sheet,152.0,8.915,21396.0,0.0,21396.0,0
+EXP_41,2025-10-17,EXP_INV_013,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled Chequered Sheet,74.0,4.657,11176.8,0.0,11176.8,0
+EXP_42,2025-10-17,EXP_INV_013,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled Chequered Sheet,110.0,9.05,21720.0,0.0,21720.0,0
+EXP_43,2025-10-27,EXP_INV_014,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,11.0,12.436,23541.35,0.0,23541.35,0
+EXP_44,2025-10-27,EXP_INV_014,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,6.0,11.304,21398.47,0.0,21398.47,0
+EXP_45,2025-10-27,EXP_INV_014,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,21.0,23.74,44939.82,0.0,44939.82,0
+EXP_46,2025-10-27,EXP_INV_015,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,18.085,34234.91,0.0,34234.91,0
+EXP_47,2025-10-27,EXP_INV_015,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,3.0,5.652,10699.24,0.0,10699.24,0
+EXP_48,2025-10-27,EXP_INV_015,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,25.0,23.55,44580.15,0.0,44580.15,0
+EXP_49,2025-10-27,EXP_INV_016,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,25.0,23.55,44580.15,0.0,44580.15,0
+EXP_50,2025-10-27,EXP_INV_016,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,18.0,16.956,32097.71,0.0,32097.71,0
+EXP_51,2025-10-27,EXP_INV_016,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,6.0,6.79,12853.47,0.0,12853.47,0
+EXP_52,2025-10-27,EXP_INV_017,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,25.0,23.55,44580.15,0.0,44580.15,0
+EXP_53,2025-10-27,EXP_INV_017,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,14.0,13.19,24968.67,0.0,24968.67,0
+EXP_54,2025-10-27,EXP_INV_017,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,9.0,10.175,19261.28,0.0,19261.28,0
+EXP_55,2025-10-28,EXP_INV_018,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,23.0,21.666,41013.74,0.0,41013.74,0
+EXP_56,2025-10-28,EXP_INV_018,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,1.0,1.131,2140.98,0.0,2140.98,0
+EXP_57,2025-10-28,EXP_INV_018,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,20.0,18.84,35664.12,0.0,35664.12,0
+EXP_58,2025-10-28,EXP_INV_018,Export Commercial Invoice (0% VAT),KSA Export,PARTY_062,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,3.0,3.393,6422.95,0.0,6422.95,0
+EXP_59,2025-10-28,EXP_INV_019,Export Commercial Invoice (0% VAT),KSA Export,PARTY_060,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,6.0,5.652,10699.24,0.0,10699.24,0
+EXP_60,2025-10-28,EXP_INV_019,Export Commercial Invoice (0% VAT),KSA Export,PARTY_060,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,15.0,18.423,34874.74,0.0,34874.74,0
+EXP_61,2025-10-28,EXP_INV_019,Export Commercial Invoice (0% VAT),KSA Export,PARTY_060,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,15.0,22.62,42819.66,0.0,42819.66,0
+EXP_62,2025-10-28,EXP_INV_020,Export Commercial Invoice (0% VAT),KSA Export,PARTY_060,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,7.0,5.954,11270.92,0.0,11270.92,0
+EXP_63,2025-10-28,EXP_INV_020,Export Commercial Invoice (0% VAT),KSA Export,PARTY_060,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,16.0,16.588,31401.08,0.0,31401.08,0
+EXP_64,2025-10-28,EXP_INV_020,Export Commercial Invoice (0% VAT),KSA Export,PARTY_060,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,15.0,22.62,42819.66,0.0,42819.66,0
+EXP_65,2025-10-28,EXP_INV_021,Export Commercial Invoice (0% VAT),KSA Export,PARTY_060,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,15.0,23.337,44176.94,0.0,44176.94,0
+EXP_66,2025-10-31,EXP_INV_022,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,22.84,53674.0,0.0,53674.0,0
+EXP_67,2025-10-31,EXP_INV_022,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,3.0,5.679,13345.65,0.0,13345.65,0
+EXP_68,2025-10-31,EXP_INV_022,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled Chequered Sheet,296.0,18.629,43778.15,0.0,43778.15,0
+EXP_69,2025-11-15,EXP_INV_023,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,89.0,24.14,53494.84,0.0,53494.84,0
+EXP_70,2025-11-15,EXP_INV_023,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,90.0,24.42,54115.33,0.0,54115.33,0
+EXP_71,2025-11-15,EXP_INV_023,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,43.0,11.675,25872.09,0.0,25872.09,0
+EXP_72,2025-11-15,EXP_INV_023,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,31.0,11.285,25007.84,0.0,25007.84,0
+EXP_73,2025-11-15,EXP_INV_023,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,68.0,24.8,54957.42,0.0,54957.42,0
+EXP_74,2025-11-15,EXP_INV_023,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,67.0,24.38,54026.69,0.0,54026.69,0
+EXP_75,2025-11-29,EXP_INV_024,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,194.0,16.282,32156.95,0.0,32156.95,0
+EXP_76,2025-11-29,EXP_INV_024,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,34.0,3.669,7246.28,0.0,7246.28,0
+EXP_77,2025-11-29,EXP_INV_024,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,42.0,7.466,14745.35,0.0,14745.35,0
+EXP_78,2025-11-29,EXP_INV_024,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,30.0,3.237,6393.08,0.0,6393.08,0
+EXP_79,2025-11-29,EXP_INV_024,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,112.0,14.664,28961.4,0.0,28961.4,0
+EXP_80,2025-11-29,EXP_INV_024,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,32.0,7.19,14200.25,0.0,14200.25,0
+EXP_81,2025-11-29,EXP_INV_025,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,107.0,14.01,27669.75,0.0,27669.75,0
+EXP_82,2025-11-29,EXP_INV_025,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,21.0,3.733,7372.68,0.0,7372.68,0
+EXP_83,2025-11-29,EXP_INV_025,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,10.0,4.57,9025.75,0.0,9025.75,0
+EXP_84,2025-11-29,EXP_INV_025,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,7.0,4.035,7969.13,0.0,7969.13,0
+EXP_85,2025-11-29,EXP_INV_025,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,172.0,14.436,28511.1,0.0,28511.1,0
+EXP_86,2025-11-29,EXP_INV_025,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,34.0,3.67,7248.25,0.0,7248.25,0
+EXP_87,2025-11-29,EXP_INV_025,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,56.0,7.332,14480.7,0.0,14480.7,0
+EXP_88,2025-11-29,EXP_INV_025,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,43.0,3.609,7127.78,0.0,7127.78,0
+EXP_89,2025-11-29,EXP_INV_025,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,56.0,7.332,14480.7,0.0,14480.7,0
+EXP_90,2025-11-29,EXP_INV_025,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,31.0,6.965,13755.88,0.0,13755.88,0
+EXP_91,2025-11-29,EXP_INV_025,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,26.0,7.06,13943.5,0.0,13943.5,0
+EXP_92,2025-11-29,EXP_INV_026,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,72.0,27.39,53574.84,0.0,53574.84,0
+EXP_93,2025-11-29,EXP_INV_026,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,65.0,24.77,53574.84,0.0,53574.84,0
+EXP_94,2025-12-03,EXP_INV_027,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,2.0,3.445,7051.92,0.0,7051.92,0
+EXP_95,2025-12-03,EXP_INV_027,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,6.0,22.177,45396.32,0.0,45396.32,0
+EXP_96,2025-12-03,EXP_INV_027,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,1.0,1.504,3078.69,0.0,3078.69,0
+EXP_97,2025-12-03,EXP_INV_027,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,22.611,46284.72,0.0,46284.72,0
+EXP_98,2025-12-03,EXP_INV_028,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,1.0,1.142,2337.67,0.0,2337.67,0
+EXP_99,2025-12-03,EXP_INV_028,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,3.0,4.512,9236.06,0.0,9236.06,0
+EXP_100,2025-12-03,EXP_INV_028,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,6.0,18.084,37017.95,0.0,37017.95,0
+EXP_101,2025-12-03,EXP_INV_028,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,2.0,2.284,4675.35,0.0,4675.35,0
+EXP_102,2025-12-03,EXP_INV_028,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,6.0,22.585,46231.5,0.0,46231.5,0
+EXP_103,2025-12-03,EXP_INV_029,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,1.0,1.89,3868.83,0.0,3868.83,0
+EXP_104,2025-12-03,EXP_INV_029,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,8.0,18.152,37157.14,0.0,37157.14,0
+EXP_105,2025-12-03,EXP_INV_029,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,1.0,3.696,7565.71,0.0,7565.71,0
+EXP_106,2025-12-03,EXP_INV_029,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,16.0,24.115,49363.41,0.0,49363.41,0
+EXP_107,2025-12-03,EXP_INV_030,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,9.0,13.536,27708.19,0.0,27708.19,0
+EXP_108,2025-12-03,EXP_INV_030,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,3.0,11.333,23198.65,0.0,23198.65,0
+EXP_109,2025-12-03,EXP_INV_030,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,4.0,6.016,12314.75,0.0,12314.75,0
+EXP_110,2025-12-03,EXP_INV_030,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,5.0,18.853,38592.09,0.0,38592.09,0
+EXP_111,2025-12-03,EXP_INV_031,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,5.0,6.444,12726.9,0.0,12726.9,0
+EXP_112,2025-12-03,EXP_INV_031,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,102.0,10.27,20283.25,0.0,20283.25,0
+EXP_113,2025-12-03,EXP_INV_031,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,37.0,6.577,12989.58,0.0,12989.58,0
+EXP_114,2025-12-03,EXP_INV_031,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,67.0,6.577,12762.45,0.0,12762.45,0
+EXP_115,2025-12-03,EXP_INV_031,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,58.0,10.136,20018.6,0.0,20018.6,0
+EXP_116,2025-12-03,EXP_INV_031,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,16.0,3.601,7111.98,0.0,7111.98,0
+EXP_117,2025-12-03,EXP_INV_031,Export Commercial Invoice (0% VAT),KSA Export,PARTY_063,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,14.0,3.801,7506.98,0.0,7506.98,0
+EXP_118,2025-12-04,EXP_INV_032,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Mild Steel (MS) Sheet,55.0,25.149,55730.81,0.0,55730.81,0
+EXP_119,2025-12-04,EXP_INV_032,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Mild Steel (MS) Sheet,55.0,25.149,55730.81,0.0,55730.81,0
+EXP_120,2025-12-04,EXP_INV_032,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Mild Steel (MS) Sheet,44.0,25.252,55959.06,0.0,55959.06,0
+EXP_121,2025-12-04,EXP_INV_032,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Mild Steel (MS) Sheet,44.0,25.252,55959.06,0.0,55959.06,0
+EXP_122,2025-12-05,EXP_INV_033,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Mild Steel (MS) Sheet,35.0,16.004,35465.26,0.0,35465.26,0
+EXP_123,2025-12-05,EXP_INV_033,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Mild Steel (MS) Sheet,16.0,9.183,20349.76,0.0,20349.76,0
+EXP_124,2025-12-05,EXP_INV_033,Export Commercial Invoice (0% VAT),KSA Export,PARTY_061,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,55.0,25.905,57406.13,0.0,57406.13,0
+EXP_125,2025-12-06,EXP_INV_034,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,102.0,9.84,19434.0,0.0,19434.0,0
+EXP_126,2025-12-06,EXP_INV_034,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,48.0,10.787,21304.33,0.0,21304.33,0
+EXP_127,2025-12-06,EXP_INV_034,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,8.0,2.172,4289.7,0.0,4289.7,0
+EXP_128,2025-12-06,EXP_INV_034,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,34.0,3.28,6478.0,0.0,6478.0,0
+EXP_129,2025-12-06,EXP_INV_034,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,42.0,7.34,14496.5,0.0,14496.5,0
+EXP_130,2025-12-06,EXP_INV_034,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,48.0,10.787,21304.33,0.0,21304.33,0
+EXP_131,2025-12-06,EXP_INV_034,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,8.0,2.172,4289.7,0.0,4289.7,0
+EXP_132,2025-12-06,EXP_INV_035,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,99.0,10.579,20893.53,0.0,20893.53,0
+EXP_133,2025-12-06,EXP_INV_035,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,21.0,3.726,7358.85,0.0,7358.85,0
+EXP_134,2025-12-06,EXP_INV_035,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,50.0,11.236,22191.1,0.0,22191.1,0
+EXP_135,2025-12-06,EXP_INV_035,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,30.0,3.132,6185.7,0.0,6185.7,0
+EXP_136,2025-12-06,EXP_INV_035,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,24.0,3.138,6197.55,0.0,6197.55,0
+EXP_137,2025-12-06,EXP_INV_035,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,36.0,6.387,12614.33,0.0,12614.33,0
+EXP_138,2025-12-06,EXP_INV_035,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,16.0,3.563,7036.93,0.0,7036.93,0
+EXP_139,2025-12-06,EXP_INV_035,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,14.0,8.04,15879.0,0.0,15879.0,0
+EXP_140,2025-12-06,EXP_INV_036,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,20.0,22.844,46761.67,0.0,46761.67,0
+EXP_141,2025-12-06,EXP_INV_036,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,1.0,1.648,3373.46,0.0,3373.46,0
+EXP_142,2025-12-06,EXP_INV_036,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,14.0,15.99,32731.53,0.0,32731.53,0
+EXP_143,2025-12-06,EXP_INV_036,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,2.0,3.559,7285.27,0.0,7285.27,0
+EXP_144,2025-12-06,EXP_INV_036,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,2.0,4.566,9346.6,0.0,9346.6,0
+EXP_145,2025-12-06,EXP_INV_037,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,10.0,11.422,23380.83,0.0,23380.83,0
+EXP_146,2025-12-06,EXP_INV_037,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,1.0,1.504,3078.69,0.0,3078.69,0
+EXP_147,2025-12-06,EXP_INV_037,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,4.0,7.377,15100.72,0.0,15100.72,0
+EXP_148,2025-12-06,EXP_INV_037,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,2.0,4.566,9346.6,0.0,9346.6,0
+EXP_149,2025-12-06,EXP_INV_037,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,9.0,13.485,27603.8,0.0,27603.8,0
+EXP_150,2025-12-06,EXP_INV_037,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,4.0,11.384,23303.05,0.0,23303.05,0
+EXP_151,2025-12-06,EXP_INV_038,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,4.0,6.016,12314.75,0.0,12314.75,0
+EXP_152,2025-12-06,EXP_INV_038,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,4.0,7.469,15289.04,0.0,15289.04,0
+EXP_153,2025-12-06,EXP_INV_038,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,4.0,11.384,23303.05,0.0,23303.05,0
+EXP_154,2025-12-06,EXP_INV_038,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,10.0,19.176,39253.27,0.0,39253.27,0
+EXP_155,2025-12-06,EXP_INV_038,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,2.0,5.692,11651.52,0.0,11651.52,0
+EXP_156,2025-12-06,EXP_INV_039,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,13.706,28056.18,0.0,28056.18,0
+EXP_157,2025-12-06,EXP_INV_039,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,4.0,11.376,23286.67,0.0,23286.67,0
+EXP_158,2025-12-06,EXP_INV_039,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,16.0,18.276,37410.97,0.0,37410.97,0
+EXP_159,2025-12-06,EXP_INV_039,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,4.0,7.885,16140.6,0.0,16140.6,0
+EXP_160,2025-12-08,EXP_INV_040,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,11.0,16.105,32966.94,0.0,32966.94,0
+EXP_161,2025-12-08,EXP_INV_040,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,4.0,7.355,15055.69,0.0,15055.69,0
+EXP_162,2025-12-08,EXP_INV_040,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,2.0,4.568,9350.7,0.0,9350.7,0
+EXP_163,2025-12-08,EXP_INV_040,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,27.0,24.959,51091.07,0.0,51091.07,0
+EXP_164,2025-12-08,EXP_INV_040,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,5.0,4.622,9461.23,0.0,9461.23,0
+EXP_165,2025-12-08,EXP_INV_040,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,22.064,45165.01,0.0,45165.01,0
+EXP_166,2025-12-08,EXP_INV_041,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,123.0,10.363,20466.93,0.0,20466.93,0
+EXP_167,2025-12-08,EXP_INV_041,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,28.0,3.67,7248.25,0.0,7248.25,0
+EXP_168,2025-12-08,EXP_INV_041,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,28.0,10.246,20235.85,0.0,20235.85,0
+EXP_169,2025-12-08,EXP_INV_041,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,26.0,7.062,13947.45,0.0,13947.45,0
+EXP_170,2025-12-08,EXP_INV_041,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,40.0,18.324,36189.9,0.0,36189.9,0
+EXP_171,2025-12-08,EXP_INV_042,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,43.0,3.719,7345.03,0.0,7345.03,0
+EXP_172,2025-12-08,EXP_INV_042,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,23.0,6.248,12339.8,0.0,12339.8,0
+EXP_173,2025-12-08,EXP_INV_042,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,8.0,2.928,5782.8,0.0,5782.8,0
+EXP_174,2025-12-08,EXP_INV_042,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,25.0,11.453,22619.68,0.0,22619.68,0
+EXP_175,2025-12-08,EXP_INV_042,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,40.0,18.324,36189.9,0.0,36189.9,0
+EXP_176,2025-12-08,EXP_INV_042,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,14.0,8.055,15908.63,0.0,15908.63,0
+EXP_177,2025-12-08,EXP_INV_043,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,16.0,3.602,7113.95,0.0,7113.95,0
+EXP_178,2025-12-08,EXP_INV_043,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,14.0,3.803,7510.93,0.0,7510.93,0
+EXP_179,2025-12-08,EXP_INV_043,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,40.0,18.324,36189.9,0.0,36189.9,0
+EXP_180,2025-12-08,EXP_INV_043,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,26.0,7.062,13947.45,0.0,13947.45,0
+EXP_181,2025-12-08,EXP_INV_043,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,40.0,14.636,28906.1,0.0,28906.1,0
+EXP_182,2025-12-08,EXP_INV_044,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,30.0,10.977,21679.58,0.0,21679.58,0
+EXP_183,2025-12-08,EXP_INV_044,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,30.0,13.743,27142.43,0.0,27142.43,0
+EXP_184,2025-12-08,EXP_INV_044,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,13.0,3.531,6973.73,0.0,6973.73,0
+EXP_185,2025-12-08,EXP_INV_044,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,29.0,10.612,20958.7,0.0,20958.7,0
+EXP_186,2025-12-08,EXP_INV_044,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,20.0,9.16,18091.0,0.0,18091.0,0
+EXP_187,2025-12-08,EXP_INV_045,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,21.0,3.752,7410.2,0.0,7410.2,0
+EXP_188,2025-12-08,EXP_INV_045,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,10.0,3.659,7226.53,0.0,7226.53,0
+EXP_189,2025-12-08,EXP_INV_045,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,40.0,18.324,36189.9,0.0,36189.9,0
+EXP_190,2025-12-11,EXP_INV_046,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,50.0,22.909,45245.28,0.0,45245.28,0
+EXP_191,2025-12-11,EXP_INV_046,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,48.0,10.786,21302.35,0.0,21302.35,0
+EXP_192,2025-12-11,EXP_INV_046,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,63.0,11.258,22234.55,0.0,22234.55,0
+EXP_193,2025-12-12,EXP_INV_047,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,215.0,18.59,36715.25,0.0,36715.25,0
+EXP_194,2025-12-12,EXP_INV_047,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,62.0,9.961,19672.98,0.0,19672.98,0
+EXP_195,2025-12-12,EXP_INV_047,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,59.0,13.288,26243.8,0.0,26243.8,0
+EXP_196,2025-12-12,EXP_INV_047,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,11.0,2.979,5883.53,0.0,5883.53,0
+EXP_197,2025-12-12,EXP_INV_047,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,10.0,3.659,7226.53,0.0,7226.53,0
+EXP_198,2025-12-12,EXP_INV_047,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,20.0,9.164,18098.9,0.0,18098.9,0
+EXP_199,2025-12-12,EXP_INV_048,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,120.0,21.445,42353.88,0.0,42353.88,0
+EXP_200,2025-12-12,EXP_INV_048,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,16.0,3.602,7113.95,0.0,7113.95,0
+EXP_201,2025-12-12,EXP_INV_048,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,99.0,17.692,34941.7,0.0,34941.7,0
+EXP_202,2025-12-12,EXP_INV_048,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,28.0,7.605,15019.88,0.0,15019.88,0
+EXP_203,2025-12-12,EXP_INV_049,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,21.0,3.752,7410.2,0.0,7410.2,0
+EXP_204,2025-12-12,EXP_INV_049,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,40.0,10.865,21458.38,0.0,21458.38,0
+EXP_205,2025-12-12,EXP_INV_049,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,20.0,7.323,14462.93,0.0,14462.93,0
+EXP_206,2025-12-12,EXP_INV_049,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,21.0,3.752,7410.2,0.0,7410.2,0
+EXP_207,2025-12-12,EXP_INV_049,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,95.0,21.573,42606.68,0.0,42606.68,0
+EXP_208,2026-01-01,EXP_INV_050,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,33.0,18.835,39530.71,0.0,39530.71,0
+EXP_209,2026-01-01,EXP_INV_050,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,3.0,5.7,11963.1,0.0,11963.1,0
+EXP_210,2026-01-01,EXP_INV_050,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,36.0,20.478,42979.02,0.0,42979.02,0
+EXP_211,2026-01-01,EXP_INV_050,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,2.0,3.8,7975.4,0.0,7975.4,0
+EXP_212,2026-01-01,EXP_INV_051,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,32.0,18.21,38218.97,0.0,38218.97,0
+EXP_213,2026-01-01,EXP_INV_051,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,3.0,5.7,11963.1,0.0,11963.1,0
+EXP_214,2026-01-01,EXP_INV_051,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,6.826,14326.34,0.0,14326.34,0
+EXP_215,2026-01-01,EXP_INV_051,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,16.0,12.168,25538.08,0.0,25538.08,0
+EXP_216,2026-01-01,EXP_INV_051,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,3.0,5.7,11963.1,0.0,11963.1,0
+EXP_217,2026-01-01,EXP_INV_052,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,13.0,24.7,51840.11,0.0,51840.11,0
+EXP_218,2026-01-01,EXP_INV_052,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,9.0,6.822,14317.95,0.0,14317.95,0
+EXP_219,2026-01-01,EXP_INV_052,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,13.628,28602.31,0.0,28602.31,0
+EXP_220,2026-01-01,EXP_INV_052,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,2.0,3.8,7975.4,0.0,7975.4,0
+EXP_221,2026-01-01,EXP_INV_053,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,36.0,20.442,42903.47,0.0,42903.47,0
+EXP_222,2026-01-01,EXP_INV_053,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,9.0,6.834,14343.13,0.0,14343.13,0
+EXP_223,2026-01-01,EXP_INV_053,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,46.0,26.162,54908.54,0.0,54908.54,0
+EXP_224,2026-01-01,EXP_INV_054,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,36.0,27.314,57326.35,0.0,57326.35,0
+EXP_225,2026-01-01,EXP_INV_054,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,6.834,14343.13,0.0,14343.13,0
+EXP_226,2026-01-01,EXP_INV_054,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,8.0,13.664,28677.87,0.0,28677.87,0
+EXP_227,2026-01-01,EXP_INV_054,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,16.0,6.818,14309.55,0.0,14309.55,0
+EXP_228,2026-01-01,EXP_INV_055,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,36.0,20.426,42869.88,0.0,42869.88,0
+EXP_229,2026-01-01,EXP_INV_055,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,9.0,6.824,14322.14,0.0,14322.14,0
+EXP_230,2026-01-01,EXP_INV_055,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,23.0,13.046,27380.81,0.0,27380.81,0
+EXP_231,2026-01-01,EXP_INV_055,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,17.0,12.914,27103.77,0.0,27103.77,0
+EXP_232,2026-01-01,EXP_INV_056,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,46.0,23.103,48488.35,0.0,48488.35,0
+EXP_233,2026-01-01,EXP_INV_056,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,6.812,14296.96,0.0,14296.96,0
+EXP_234,2026-01-01,EXP_INV_056,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,23.0,17.446,36615.49,0.0,36615.49,0
+EXP_235,2026-01-01,EXP_INV_056,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,2.0,2.27,4764.25,0.0,4764.25,0
+EXP_236,2026-01-01,EXP_INV_057,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,24.0,27.286,57267.58,0.0,57267.58,0
+EXP_237,2026-01-01,EXP_INV_057,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,14.0,13.204,27712.42,0.0,27712.42,0
+EXP_238,2026-01-01,EXP_INV_057,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,13.655,28658.98,0.0,28658.98,0
+EXP_239,2026-01-01,EXP_INV_058,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,9.0,6.83,14334.74,0.0,14334.74,0
+EXP_240,2026-01-01,EXP_INV_058,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,6.0,6.82,14313.75,0.0,14313.75,0
+EXP_241,2026-01-01,EXP_INV_058,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,7.0,13.28,27871.93,0.0,27871.93,0
+EXP_242,2026-01-01,EXP_INV_058,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,8.0,6.017,12628.42,0.0,12628.42,0
+EXP_243,2026-01-01,EXP_INV_058,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,14.0,15.91,33391.75,0.0,33391.75,0
+EXP_244,2026-01-01,EXP_INV_058,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,5.0,5.69,11942.12,0.0,11942.12,0
+EXP_245,2026-01-01,EXP_INV_058,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,16.0,12.136,25470.92,0.0,25470.92,0
+EXP_246,2026-01-01,EXP_INV_058,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,13.622,28589.72,0.0,28589.72,0
+EXP_247,2026-01-01,EXP_INV_059,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,22.0,26.353,55309.41,0.0,55309.41,0
+EXP_248,2026-01-01,EXP_INV_059,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,36.0,20.044,42068.15,0.0,42068.15,0
+EXP_249,2026-01-01,EXP_INV_059,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,3.0,7.19,15090.3,0.0,15090.3,0
+EXP_250,2026-01-01,EXP_INV_060,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,12.0,6.81,14292.76,0.0,14292.76,0
+EXP_251,2026-01-01,EXP_INV_060,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,15.0,11.326,23770.9,0.0,23770.9,0
+EXP_252,2026-01-01,EXP_INV_060,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,7.0,6.612,13877.2,0.0,13877.2,0
+EXP_253,2026-01-01,EXP_INV_060,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,22.0,17.4,36518.95,0.0,36518.95,0
+EXP_254,2026-01-01,EXP_INV_060,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,7.0,6.612,13877.2,0.0,13877.2,0
+EXP_255,2026-01-01,EXP_INV_061,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,15.0,11.326,23770.9,0.0,23770.9,0
+EXP_256,2026-01-01,EXP_INV_061,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,14.0,13.652,28652.68,0.0,28652.68,0
+EXP_257,2026-01-01,EXP_INV_061,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,25.0,18.926,39721.7,0.0,39721.7,0
+EXP_258,2026-01-01,EXP_INV_061,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Hot-Rolled (HR) Sheet,5.0,5.65,11858.16,0.0,11858.16,0
+EXP_259,2026-01-20,EXP_INV_062,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Seamless & Line Pipe,72.0,4.635,11395.52,0.0,11395.52,0
+EXP_260,2026-01-20,EXP_INV_062,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Seamless & Line Pipe,133.0,12.166,29911.08,0.0,29911.08,0
+EXP_261,2026-01-20,EXP_INV_062,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Seamless & Line Pipe,28.0,3.386,8324.75,0.0,8324.75,0
+EXP_262,2026-01-20,EXP_INV_062,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Seamless & Line Pipe,10.0,1.606,3948.48,0.0,3948.48,0
+EXP_263,2026-01-20,EXP_INV_062,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Seamless & Line Pipe,7.0,1.692,4159.92,0.0,4159.92,0
+EXP_264,2026-01-20,EXP_INV_062,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Seamless & Line Pipe,70.0,11.242,27639.36,0.0,27639.36,0
+EXP_265,2026-01-20,EXP_INV_062,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Seamless & Line Pipe,47.0,11.393,28010.6,0.0,28010.6,0
+EXP_266,2026-01-20,EXP_INV_063,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Seamless & Line Pipe,366.0,11.436,28116.32,0.0,28116.32,0
+EXP_267,2026-01-20,EXP_INV_063,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Seamless & Line Pipe,222.0,11.268,27703.28,0.0,27703.28,0
+EXP_268,2026-01-20,EXP_INV_063,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Seamless & Line Pipe,14.0,3.384,8319.83,0.0,8319.83,0
+EXP_269,2026-01-20,EXP_INV_063,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Seamless & Line Pipe,635.0,8.975,22065.76,0.0,22065.76,0
+EXP_270,2026-01-20,EXP_INV_063,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Seamless & Line Pipe,461.0,9.208,22638.6,0.0,22638.6,0
+EXP_271,2026-01-20,EXP_INV_063,Export Commercial Invoice (0% VAT),KSA Export,PARTY_064,Saudi Arabia,Riyadh,Seamless & Line Pipe,366.0,8.52,20947.1,0.0,20947.1,0

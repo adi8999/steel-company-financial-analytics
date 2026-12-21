@@ -66,10 +66,10 @@
 
 ## 6. Forensic Catalog of Unusual Transactions
 
-1. **Mega-Order Outliers (`Z >= +2.5`, `> AED 561k`):** `6` documents (`INV/044` at `AED 1.57M`, `INV/060` at `AED 1.10M`, `INV/040` at `AED 937k`, `INV/006` at `AED 896k`, `DN/0111` at `AED 734k`, `DN/0122` at `AED 579k`), concentrated in `PARTY_006`, `PARTY_009`, and `PARTY_055`.
-2. **Reused Delivery Note Sequence Number (`PFGS/2026/DN/0120`):** Used on two distinct dates for `PARTY_055` (`AED 183,656.92` on `2026-09-03` and `AED 579,000.00` on `2026-09-11`, combined `AED 762,656.92`).
+1. **Mega-Order Outliers (`Z >= +2.5`, `> AED 561k`):** `6` documents (`INV/044` at `AED 1.57M`, `INV/060` at `AED 1.10M`, `INV/040` at `AED 937k`, `SAL_INV_006` at `AED 896k`, `DN/0111` at `AED 734k`, `SAL_DN_036` at `AED 579k`), concentrated in `PARTY_006`, `PARTY_009`, and `PARTY_055`.
+2. **Reused Delivery Note Sequence Number (`SAL_DN_034`):** Used on two distinct dates for `PARTY_055` (`AED 183,656.92` on `2026-09-03` and `AED 579,000.00` on `2026-09-11`, combined `AED 762,656.92`).
 3. **Delayed 100% Credit Note Reversals (`CN PRIME`):** `INV/045` (`2026-04-07`, `AED 37,415`) and `INV/055` (`2026-04-28`, `AED 24,923`) billed to `PARTY_037` were reversed 100% three months later in July 2026 alongside `INV/082` (`AED 98,500`).
-4. **Zero-Margin Pass-Through Accommodation Sale (`PFGS/2026/INV/005`):** `3` `Tubes & Hollow Sections` lines (`AED 19,435.00`) bought and resold on `2026-01-30` at **`0.00%` markup**.
+4. **Zero-Margin Pass-Through Accommodation Sale (`SAL_INV_040`):** `3` `Tubes & Hollow Sections` lines (`AED 19,435.00`) bought and resold on `2026-01-30` at **`0.00%` markup**.
 5. **High Return-Rate Domestic Supplier (`PARTY_003`):** **`8.12%` purchase credit-note return rate** (`AED 72,359.40` returned out of `AED 891,659.50`) vs. `< 0.8%` on all other suppliers.
 6. **2025 AR Posting Backlog (`AED 949,390.75`):** `50.8%` of apparent uncollected 2025 AR is already flagged `STATUS = 1` collected/cheque-received without a posted cash figure.
 7. **Cash-Basis Payroll Double-Hit (`Feb 2026 = AED 63,000`, `Apr 2026 = AED 0`):** Two monthly payroll runs landed in Feb 2026 and zero in Apr 2026 due to payment-date recording.

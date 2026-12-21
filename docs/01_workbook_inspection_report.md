@@ -7,7 +7,7 @@
 
 ## 1. Executive Summary of the Workbook
 
-The workbook tracks the commercial, logistics, and cash-settlement operations of a **UAE-based steel trading and processing company** (invoice prefix `PFGS`, operating across Dubai, Abu Dhabi, Sharjah, Umm Al Quwain, Ajman, Fujairah, and Ras Al Khaimah, importing bulk steel primarily from China and India in **USD**, processing coils/sheets via third-party service centers in Jebel Ali, and selling both domestically across the UAE in **AED** with 5% VAT and via zero-rated exports to Riyadh, Saudi Arabia in **AED**).
+The workbook tracks the commercial, logistics, and cash-settlement operations of a **UAE-based steel trading and processing company** (invoice prefix `CORP_PREFIX`, operating across Dubai, Abu Dhabi, Sharjah, Umm Al Quwain, Ajman, Fujairah, and Ras Al Khaimah, importing bulk steel primarily from China and India in **USD**, processing coils/sheets via third-party service centers in Jebel Ali, and selling both domestically across the UAE in **AED** with 5% VAT and via zero-rated exports to Riyadh, Saudi Arabia in **AED**).
 
 The active transaction timeline spans **March 2025 through September 2026** (predominantly **May 2025 – September 2026**).
 
@@ -42,23 +42,23 @@ Because the workbook was maintained manually as an accounting ledger rather than
 - **Zero-VAT Purchases (`3` rows):** Rows `51` (`145,017.00`), `95` (`683,262.00`), and `96` (`196,244.10`) explicitly calculate `VAT = M * 0/100 = 0` (e.g., Free Zone / designated-zone transfers).
 
 ### 2.2 `CN PRIME` — Customer Tax Credit Notes (Sales Returns / Cancellations)
-- **Business Purpose:** Records Tax Credit Notes (`PFGS/2026/CN/001` to `003`) issued by the company ("Prime") to local customers in July 2026 to reverse previously billed local sales invoices (`INV/045`, `INV/055`, `INV/082`), totaling **AED `160,838.00` net** (`AED 168,879.90` gross).
+- **Business Purpose:** Records Tax Credit Notes (`SAL_CN_001` to `003`) issued by the company ("Prime") to local customers in July 2026 to reverse previously billed local sales invoices (`INV/045`, `INV/055`, `INV/082`), totaling **AED `160,838.00` net** (`AED 168,879.90` gross).
 - **Findings:**
   - All `3` credit notes represent **100% full reversals** of their referenced `SALSE` invoices (`INV/082 = 98,500.00`, `INV/045 = 37,415.00`, `INV/055 = 24,923.00` across 4 scaffolding items).
   - Header typos: `BUTYERS NAME`, `ITEM NAM`, `GARDE`, `TOAL AMOUNT`.
-  - Key formatting mismatch: Row 2 `INV REF.` omits slashes (`PFGS2026INV082` instead of `PFGS/2026/INV/082`).
+  - Key formatting mismatch: Row 2 `INV REF.` omits slashes (`SAL_INV_106 (missing-slash raw ref)` instead of `SAL_INV_106`).
   - Subtotal formula bug: Cell `K18` has `=SUM(K4:K17)`, omitting `K2:K3` (harmless only because `QTY MT` is blank on all 6 rows).
 
 ### 2.3 `SALSE` *(sic)* — Domestic Sales & Delivery Note Ledger
 - **Business Purpose:** Records domestic UAE steel sales and transport recharges in **AED** across **May 2025 – September 2026**.
 - **Three Distinct Record Types Mixed in One Sheet:**
-  1. **Tax Invoices (`PFGS/2025/INV/001`–`035` and `PFGS/2026/INV/001`–`086`):** `138` active line/invoice rows.
-  2. **Cancelled Invoices (`CUSTOMER NAME = 'INV-CANCELLED'`):** `15` rows (`INV/007`, `INV/016`–`023`, `INV/033`–`038` in Feb–Mar 2026) with `0` amounts and blank `STATE`/`INV.DATE`.
-  3. **Delivery Notes (`PFGS/2026/DN/087`–`0123`):** `37` rows in Aug–Sep 2026 (highlighted green in Excel) where the document numbering continues sequentially from `INV/086` to `DN/087`, indicating uninvoiced/provisional dispatches billed with 5% VAT.
+  1. **Tax Invoices (`SAL_INV_001`–`035` and `SAL_INV_036`–`086`):** `138` active line/invoice rows.
+  2. **Cancelled Invoices (`CUSTOMER NAME = 'INV-CANCELLED'`):** `15` rows (`SAL_INV_007`, `SAL_INV_016`–`023`, `INV/033`–`038` in Feb–Mar 2026) with `0` amounts and blank `STATE`/`INV.DATE`.
+  3. **Delivery Notes (`SAL_DN_001`–`0123`):** `37` rows in Aug–Sep 2026 (highlighted green in Excel) where the document numbering continues sequentially from `INV/086` to `DN/087`, indicating uninvoiced/provisional dispatches billed with 5% VAT.
 - **Granularity Shift & Non-Steel Recharges:**
   - Like `PURCHASE`, rows `2–73` (May 2025 – Jan 2026) contain line-item product detail, while rows `75–198` (Feb – Sep 2026) omit `ITEM NAME`, `QTY PCS`, `QTY MT`, and `PRICE` on almost every row (except 3 `GI COIL` rows in Mar 2026).
   - Row `20` (`INV/014`, `11,549.86`) is a **transport & handling recharge** rather than steel tonnage, and rows `115–123` & `125` (`INV/046`–`054`, `056` on `7-Apr-26` for tiny amounts `AED 82.55`–`1,131.35`) exact-match service-center charges from `Services` (pass-through service recharges to a trading partner).
-- **Critical Formula Omission (Row `80`):** On `PFGS/2026/INV/011` (`NET = 56,469.00`, `VAT = 2,823.45`), cell `M80` (`TOTAL AMOUNT`) contains a **single space `' '`** instead of `=L80+K80` (`59,292.45`), causing the block subtotal `M128` (`6,396,809.96`) to **understate gross revenue by AED `59,292.45`** (`6,148,668.96 + 307,433.45 = 6,456,102.41`)!
+- **Critical Formula Omission (Row `80`):** On `SAL_INV_045` (`NET = 56,469.00`, `VAT = 2,823.45`), cell `M80` (`TOTAL AMOUNT`) contains a **single space `' '`** instead of `=L80+K80` (`59,292.45`), causing the block subtotal `M128` (`6,396,809.96`) to **understate gross revenue by AED `59,292.45`** (`6,148,668.96 + 307,433.45 = 6,456,102.41`)!
 - **Unnamed Notes Columns (`N` and `O`):** Cell `N185` holds an ad-hoc supplier/item note (`'[SUPPLIER_04] 400X200XTUBE'`) and `11` rows in `O133:O154` hold an internal batch/lot tag (`'88 [SUPPLIER_07]'` — linking those May–Jul 2026 sales to Purchase Invoice `#88`).
 
 ### 2.4 `CN PARTY` — Supplier Credit Notes (Purchase Returns / Adjustments)
@@ -82,7 +82,7 @@ Because the workbook was maintained manually as an accounting ledger rather than
 - **Duplicate Header:** Columns `G` and `H` are both titled `REMARKS` (`G` holds payment mode/status/cheque/TT ref; `H` holds `'COMMISION'` / `'COMMISION PAID '`).
 
 ### 2.7 `Export` — Cross-Border Export Sales Ledger (Riyadh, KSA)
-- **Business Purpose:** Line-item register of `271` zero-rated export dispatches (`PFGS/INV/2025/002`–`053` and `PFGS/INV/2026/001`–`014`, **Jun 2025 – Jan 2026**) across `63` distinct export invoices to `5` commercial customers in **Riyadh, Saudi Arabia**, totaling **`3,248.97 MT`** and **AED `6,813,092.81`** (no VAT column because GCC exports are zero-rated; unit prices match AED/MT levels of ~AED 1,892–2,458/MT).
+- **Business Purpose:** Line-item register of `271` zero-rated export dispatches (`EXP_INV_001`–`053` and `EXP_INV_050`–`014`, **Jun 2025 – Jan 2026**) across `63` distinct export invoices to `5` commercial customers in **Riyadh, Saudi Arabia**, totaling **`3,248.97 MT`** and **AED `6,813,092.81`** (no VAT column because GCC exports are zero-rated; unit prices match AED/MT levels of ~AED 1,892–2,458/MT).
 - **CRITICAL 100% Double-Counting Bug (Cell `K346`):**
   - The sheet contains section subtotals at rows `13` (`222,064.03`), `71` (`1,941,940.22`), `275` (`4,649,088.56`), and `339` (`0.00`).
   - The grand-total cell `K346` uses `=SUM(K2:K345)` = **`13,626,185.63`**, which sums every transaction **plus** every section subtotal (`2 × 6,813,092.81 = 13,626,185.62`)!
@@ -102,15 +102,15 @@ Because the workbook was maintained manually as an accounting ledger rather than
   - `SR. NO` sequence at the bottom runs `9, 11, 10, 11` (`11` duplicated on rows `45` and `58`).
 
 ### 2.9 `PAYMENT RECEIVABLE` — Accounts Receivable (AR) Sub-Ledger
-- **Business Purpose:** Tracks customer payment terms, due dates, collections, and outstanding balances for **2025 local sales invoices only** (`PFGS/2025/INV/001` through `PFGS/2025/INV/035` — `35` invoices across `41` rows in `Table1` `A1:L55`). **No 2026 local sales (`PFGS/2026/...`) or Export sales are tracked in this sheet.**
+- **Business Purpose:** Tracks customer payment terms, due dates, collections, and outstanding balances for **2025 local sales invoices only** (`SAL_INV_001` through `SAL_INV_035` — `35` invoices across `41` rows in `Table1` `A1:L55`). **No 2026 local sales (`CORP_PREFIX/2026/...`) or Export sales are tracked in this sheet.**
 - **Critical Bugs & Anomalies:**
-  1. **Installment Balance Formula Bug (`H18` & `H56`):** `INV/013` (`AED 183,835.58`) was paid in two equal instalments of `91,917.79` (rows `17` and `18`). Row `17` leaves `H17 = 91,917.79`, and row `18` repeats `H18 = F17 - G18 = 91,917.79`! Summing column `H` in `H56` (`AED 2,052,586.30`) **overstates unpaid 2025 receivables by AED `183,835.58`** compared to `F56 - G56` (`AED 1,868,750.72`).
+  1. **Installment Balance Formula Bug (`H18` & `H56`):** `SAL_INV_013` (`AED 183,835.58`) was paid in two equal instalments of `91,917.79` (rows `17` and `18`). Row `17` leaves `H17 = 91,917.79`, and row `18` repeats `H18 = F17 - G18 = 91,917.79`! Summing column `H` in `H56` (`AED 2,052,586.30`) **overstates unpaid 2025 receivables by AED `183,835.58`** compared to `F56 - G56` (`AED 1,868,750.72`).
   2. **Status / Receipt Contradictions:**
      - Rows `25, 28, 29, 30, 40, 42` have `STATUS = 1`, a cheque number or `'RECEIVED'` in `DATE`, yet **`RECEIVING AMOUNT` (`Col G`) is blank**, leaving `AED 949,390.75` counted as unpaid in `DEFERENCE`!
      - Conversely, row `20` (`INV/015`, `70,615.13`) has full `RECEIVING AMOUNT`, a payment date (`28-Feb-26`), and a cheque number, yet `STATUS = 0`.
-     - Row `24` (`INV/017`, `73,742.81`) and rows `21–23` (`INV/016`, `68,114.29`) have full `RECEIVING AMOUNT` populated even though `DATE` says `'PENDING'` (and on rows `21–23`, **dates `8-Jan-26`, `11-Jan-26`, `14-Jan-26` were typed into the `CHEQ NO/TT` column `J`!**).
+     - Row `24` (`INV/017`, `73,742.81`) and rows `21–23` (`SAL_INV_016`, `68,114.29`) have full `RECEIVING AMOUNT` populated even though `DATE` says `'PENDING'` (and on rows `21–23`, **dates `8-Jan-26`, `11-Jan-26`, `14-Jan-26` were typed into the `CHEQ NO/TT` column `J`!**).
      - Rows `25, 28, 29, 30` show receipt date **`15-Jan-25`** (`2025-01-15`) for invoices issued in **Nov–Dec 2025** — a classic New-Year typing error for **`15-Jan-26`** (`2026-01-15`).
-  3. **Duplicate Copy-Paste Block Below `Table1` (Rows `58–120`):** Row `58` repeats the header, row `59` duplicates `PFGS/2025/INV/001` (`AED 51,913.05`), rows `60–61` hold stray `1`s, and row `120` holds a second `SUM`.
+  3. **Duplicate Copy-Paste Block Below `Table1` (Rows `58–120`):** Row `58` repeats the header, row `59` duplicates `SAL_INV_001` (`AED 51,913.05`), rows `60–61` hold stray `1`s, and row `120` holds a second `SUM`.
 
 ### 2.10 `PAYMENT PAYBLE` *(sic)* — Accounts Payable (AP) & PDC Register
 - **Business Purpose:** Tracks supplier credit days (`PDC`), due dates, cheque numbers, cheque dates, and settlement balances for **May–December 2025 `PURCHASE` (`40` invoices) and `Services` (`48` entries, including `1` unnumbered supplier row `84`)**. Like `PAYMENT RECEIVABLE`, **2026 purchases and services are not yet entered**.
@@ -132,9 +132,9 @@ Because the workbook was maintained manually as an accounting ledger rather than
 
 ### 3.1 Duplicate Records
 1. **Exact Duplicate Transaction Rows (`9` pairs = `18` rows inside main tables, plus `1` duplicate block row):**
-   - `SALSE` rows **`194` & `196`**: Identical Delivery Note `PFGS/2026/DN/0121` (`11-Sep-26`, `AED 56,105.24` net / `58,910.50` gross). Also note `DN/0120` is reused on two *different* rows (`193` on `3-Sep-26` for `183,656.92` and `195` on `11-Sep-26` for `579,000.00`), while `DN/0122` (row `197`) is also `11-Sep-26` for `579,000.00` to the same buyer!
-   - `Export` (`8` pairs = `16` exact duplicate rows): Rows `32 & 33` (`INV/2025/012`), `90 & 92` (`INV/2025/028`), `121 & 122` and `123 & 124` (`INV/2025/036`), `129 & 133` and `130 & 134` (`INV/2025/038`), `216 & 219` (`INV/2026/002`), and `255 & 257` (`INV/2026/011`). **Domain note:** In steel shipping, two identical rows on the same export packing list/invoice often represent **two physical bundles/coils/truckloads of identical weight**! In fact, cross-checking `Export` rows `121–124` (`2 × 25.149 MT` and `2 × 25.252 MT` on `4-Dec-25`) against `PURCHASE` rows `57–58` (`=25.149+25.149 = 50.298 MT` and `=25.252+25.252 = 50.504 MT` on `4-Dec-25`) **proves mathematically that `Export` rows `121–124` are genuine separate bundles, NOT accidental duplicates!** Conversely, `SALSE` rows `194 & 196` share the exact same unique Delivery Note ID `DN/0121` and require deduplication investigation in Phase 3.
-   - `PAYMENT RECEIVABLE` row **`59`**: Exact duplicate of row `2` (`PFGS/2025/INV/001`) in the stray block below `Table1`.
+   - `SALSE` rows **`194` & `196`**: Identical Delivery Note `SAL_DN_035` (`11-Sep-26`, `AED 56,105.24` net / `58,910.50` gross). Also note `SAL_DN_034` is reused on two *different* rows (`193` on `3-Sep-26` for `183,656.92` and `195` on `11-Sep-26` for `579,000.00`), while `SAL_DN_036` (row `197`) is also `11-Sep-26` for `579,000.00` to the same buyer!
+   - `Export` (`8` pairs = `16` exact duplicate rows): Rows `32 & 33` (`INV/2025/012`), `90 & 92` (`INV/2025/028`), `121 & 122` and `123 & 124` (`INV/2025/036`), `129 & 133` and `130 & 134` (`INV/2025/038`), `216 & 219` (`INV/2026/002`), and `255 & 257` (`INV/2026/011`). **Domain note:** In steel shipping, two identical rows on the same export packing list/invoice often represent **two physical bundles/coils/truckloads of identical weight**! In fact, cross-checking `Export` rows `121–124` (`2 × 25.149 MT` and `2 × 25.252 MT` on `4-Dec-25`) against `PURCHASE` rows `57–58` (`=25.149+25.149 = 50.298 MT` and `=25.252+25.252 = 50.504 MT` on `4-Dec-25`) **proves mathematically that `Export` rows `121–124` are genuine separate bundles, NOT accidental duplicates!** Conversely, `SALSE` rows `194 & 196` share the exact same unique Delivery Note ID `SAL_DN_035` and require deduplication investigation in Phase 3.
+   - `PAYMENT RECEIVABLE` row **`59`**: Exact duplicate of row `2` (`SAL_INV_001`) in the stray block below `Table1`.
 2. **Duplicate Business Keys Requiring Investigation:**
    - `Expenses` rows **`20` & `21`**: Same typing-center invoice number on `29-Sep-25` and `30-Sep-25` (`AED 313.00` each).
    - `Expenses` rows **`58` & `63`**: Same accounting invoice `IN26016` (`AED 1,000.00`) booked on `17-Apr-26` (`PENDING`) and again on `15-May-26` (`CASH DEPOSIT`) — likely the pending accrual and its subsequent cash settlement entered twice!
@@ -166,12 +166,12 @@ erDiagram
 
 | Parent Sheet | Child Sheet | Join Key(s) | Verification Result | Important Caveats |
 |---|---|---|---|---|
-| `SALSE` | `PAYMENT RECEIVABLE` | `SALSE.[INV NO]` = `AR.[LOCAL SALES  INV NO]` | **35 / 35 (`100%`)** of AR invoices match `SALSE` (`PFGS/2025/INV/001`–`035`) with exact gross totals | Only **2025** local invoices are in AR (`108` active 2026 `INV`/`DN` documents are absent from AR). One invoice (`INV/004`) has a `16,561.20` overpayment offset against `INV/005` (`3,795.70`) and `INV/006` (`13,765.50` — within `1,000` difference). |
-| `SALSE` | `CN PRIME` | `SALSE.[INV NO]` = `CN PRIME.[INV REF.]` | **3 / 3 (`100%`)** match after stripping `/` and `\t` | `PFGS2026INV082` in `CN PRIME` omits slashes vs `PFGS/2026/INV/082` in `SALSE`. |
+| `SALSE` | `PAYMENT RECEIVABLE` | `SALSE.[INV NO]` = `AR.[LOCAL SALES  INV NO]` | **35 / 35 (`100%`)** of AR invoices match `SALSE` (`SAL_INV_001`–`035`) with exact gross totals | Only **2025** local invoices are in AR (`108` active 2026 `INV`/`DN` documents are absent from AR). One invoice (`SAL_INV_004`) has a `16,561.20` overpayment offset against `SAL_INV_005` (`3,795.70`) and `SAL_INV_006` (`13,765.50` — within `1,000` difference). |
+| `SALSE` | `CN PRIME` | `SALSE.[INV NO]` = `CN PRIME.[INV REF.]` | **3 / 3 (`100%`)** match after stripping `/` and `\t` | `SAL_INV_106 (missing-slash raw ref)` in `CN PRIME` omits slashes vs `SAL_INV_106` in `SALSE`. |
 | `PURCHASE` | `CN PARTY` | `SUPPLIER NAME` + `INV.NO` = `INV REF.` | **3 / 4** exact (`239`, `[SUPPLIER_03]-7779-2025`, `[SUPPLIER_03]-7940-2025`); **1 / 4** manual prefix (`[PREFIX]2026/005` → `PURCHASE` `INV.NO = 5`) | Supplier invoice numbers are **not globally unique** without `SUPPLIER NAME` (e.g., small integers `5`, `151`, `239`), so composite key `(supplier_id, inv_no)` is required. |
 | `PURCHASE` | `PAYMENT PAYBLE` | `MODE='PURCHASE'` + `SUPPLIER NAME` + `INV.NO` | **40 / 40 (`100%`)** of 2025 purchase invoices in AP match `PURCHASE` | Covers **May–Dec 2025** only; 3 invoices in AP are stored net of `CN PARTY` credit notes. |
 | `Services` | `PAYMENT PAYBLE` | `MODE='SERVICES'` + `SUPPLIER NAME` + `INV.NO` | **47 / 48 (`97.9%`)** match `Services` | Row `84` in AP (`5,530.00`, `15-Nov-25`) has blank `INV NO` and a vendor not present in `Services`; row `66` in AP mistypes `Services` Inv `40046` as `40082`; row `70` records only VAT + commission (`9,915.54`) vs full clearing base (`154,932.54`). |
-| `PURCHASE` / `SALSE` / `Export` / `Import` | `Services` | `Services.[ REF NO]` & `[REMARKS]` | **Partial (`28` non-null `REF NO` rows)** | Free-text column mixes single keys (`PFGS/2025/INV/001`), slash-concatenated multi-keys (`PFGS/2025/INV/005/PFGS/2025/INV/006`), PO numbers, Delivery Notes, and Import invoice IDs. Cannot be enforced as a strict SQL foreign key without a parsed bridge table. |
+| `PURCHASE` / `SALSE` / `Export` / `Import` | `Services` | `Services.[ REF NO]` & `[REMARKS]` | **Partial (`28` non-null `REF NO` rows)** | Free-text column mixes single keys (`SAL_INV_001`), slash-concatenated multi-keys (`SAL_INV_xxx/SAL_INV_xxx`), PO numbers, Delivery Notes, and Import invoice IDs. Cannot be enforced as a strict SQL foreign key without a parsed bridge table. |
 | **Dual-Role Counterparties** | Across `PURCHASE`, `SALSE`, `Expenses` | Canonical Party Name | **`9` companies** trade as **both Supplier and Customer** (or commission recipient) | Requires a unified `dim_counterparty` table (or separate `customer_id`/`supplier_id` linked to a master `party_id`) in MySQL. |
 
 ---
@@ -186,5 +186,5 @@ Per project governance rules, the following sensitive attributes exist in the ra
 | **Tier 1 — Critical PII / HR & Banking** | **Individual Commission Recipients & Author Metadata** | `Expenses.[PAID TO]` (2 named individuals), Excel cell comment author on `PAYMENT PAYBLE!H59` | Map individuals to `COMMISSION_AGENT_01`, `COMMISSION_AGENT_02`; strip Excel metadata/comments. |
 | **Tier 1 — Critical PII / HR & Banking** | **Bank Wire (TT) & Cheque Numbers** | `Expenses.[REMARKS]` (bank name + TT reference + cheque numbers), `PAYMENT RECEIVABLE.[CHEQ NO/TT]` (`13` cheque refs), `PAYMENT PAYBLE.[CHEQUE NO]` (`71` cheque refs formatted with leading comma) | Redact raw cheque/TT numbers to `PAYMENT_METHOD` (`Cheque`, `Bank_TT`, `WPS`, `Cash`) + synthetic token `CHQ_xxx` if needed for grouping multi-invoice cheques. |
 | **Tier 2 — Restricted Tax & Legal IDs** | **Tax Registration Numbers (TRN / Saudi VAT / Commercial Reg.)** | `Export.[TRN]` (`74` rows containing 15-digit `VAT-...` and 10-digit `N.NO-...` identifiers) | Drop raw TRN values; retain only boolean `has_tax_id` or masked token `TAX_ID_01`..`04`. |
-| **Tier 2 — Restricted Commercial Identity** | **Company Legal Name & License Renewal** | `Expenses.[PAID TO]` row 55 (reveals company name), invoice prefixes `PFGS/...`, `Import` contract codes | Refer to focal business generically as **"UAE Steel Trading Co."** and anonymize document prefix if desired. |
+| **Tier 2 — Restricted Commercial Identity** | **Company Legal Name & License Renewal** | `Expenses.[PAID TO]` row 55 (reveals company name), invoice prefixes `SAL_INV_xxx`, `Import` contract codes | Refer to focal business generically as **"UAE Steel Trading Co."** and anonymize document prefix if desired. |
 | **Tier 3 — Commercial Counterparty PII** | **Customer, Supplier & Service Vendor Names** | `SUPPLIER NAME`, `CUSTOMER NAME`, `BUTYERS NAME`, `BUYER NAME`, `PAID TO`, plus shorthand tags in `SALSE` Cols `N, O` and `PAYMENT RECEIVABLE.[Column1]` / `PAYMENT PAYBLE` Col `M` | Canonicalize spelling variants first, then map deterministically to `PARTY_001`..`PARTY_085` (keeping role labels like `Customer`, `Supplier`, `Logistics Vendor`, `Overseas Mill` and UAE Emirate / Country intact for geographic analysis). |

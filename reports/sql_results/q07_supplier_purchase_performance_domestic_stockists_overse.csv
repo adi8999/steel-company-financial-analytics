@@ -2,7 +2,7 @@ overall_supplier_rank,channel_rank,party_id,supplier_channel,origin_region,dual_
 1,1,PARTY_067,Overseas Direct Import,China,NO,8,3300.117,6336383.9,0.0,6336383.9,792047.99,0.0,21.92,
 2,2,PARTY_070,Overseas Direct Import,China,NO,2,2210.06,4759749.02,0.0,4759749.02,2379874.51,0.0,16.47,
 3,1,PARTY_006,Domestic Stockist (UAE),Dubai,YES,8,0.0,4375000.59,0.0,4375000.59,546875.07,0.0,15.14,
-4,3,PARTY_065,Overseas Direct Import,China,NO,4,1580.211,3513047.98,0.0,3513047.98,878261.99,0.0,12.15,
+4,3,PARTY_065,Overseas Direct Import,China,NO,4,1580.211,3513047.98,0.0,3513047.98,878262.0,0.0,12.15,
 5,2,PARTY_001,Domestic Stockist (UAE),Dubai,YES,33,1434.904,3175594.18,22487.15,3153107.03,95548.7,0.71,10.91,25.1
 6,3,PARTY_014,Domestic Stockist (UAE),Umm Al Quwain,YES,13,0.0,1830718.92,0.0,1830718.92,140824.53,0.0,6.33,
 7,4,PARTY_010,Domestic Stockist (UAE),Dubai,NO,3,0.0,1143995.8,0.0,1143995.8,381331.93,0.0,3.96,

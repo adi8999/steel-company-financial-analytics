@@ -18,10 +18,10 @@ Every insight in this report is derived exclusively from the verified transactio
 
 | # | Insight Domain | Core Quantified Finding | Primary Financial / Operational Impact | Priority |
 | :-: | :--- | :--- | :--- | :---: |
-| **1** | **Billing & VAT Control** | `AED 2.92M` net (`37` Aug–Sep 2026 DNs) uninvoiced + reused key `DN/0120` (`AED 762.7k`) | `AED 146.2k` unbilled 5% Output VAT cutoff risk & weakened AR legal enforceability | **Immediate (P0)** |
+| **1** | **Billing & VAT Control** | `AED 2.92M` net (`37` Aug–Sep 2026 DNs) uninvoiced + reused key `SAL_DN_034` (`AED 762.7k`) | `AED 146.2k` unbilled 5% Output VAT cutoff risk & weakened AR legal enforceability | **Immediate (P0)** |
 | **2** | **Working Capital & AR** | `50.80%` (`AED 949.4k`) of apparent unpaid 2025 AR is an unposted `STATUS=1` backlog; `2026` AR untracked | False `4.15×` overstatement of 2025 open AR risk (`AED 1.87M` vs. `AED 450.8k` true open) | **Immediate (P0)** |
 | **3** | **Bilateral Counterparties** | `8` dual-role UAE traders drive `39.64%` of sales (`AED 9.22M`) & `76.43%` of net local steel buys (`AED 10.50M`) | **`AED 10.72M` (`54.36%`)** of gross two-way cheque float can be eliminated via contra-netting | **High (P1)** |
-| **4** | **Physical Unit Margins** | Slitted HR Coil earns **`+13.79%` (`+AED 340/MT`)** vs. **`1.42%–3.67%`** on commodity sheet/GI turns & `0%` on `INV/005` | `51.0%` of matched gross trading spread came from `27.0%` of tonnage (processed HR Coil/Slit) | **High (P1)** |
+| **4** | **Physical Unit Margins** | Slitted HR Coil earns **`+13.79%` (`+AED 340/MT`)** vs. **`1.42%–3.67%`** on commodity sheet/GI turns & `0%` on `SAL_INV_005` | `51.0%` of matched gross trading spread came from `27.0%` of tonnage (processed HR Coil/Slit) | **High (P1)** |
 | **5** | **Inventory & Mill Payables** | `75.10%` (`AED 11.60M` / `5,424.4 MT`) of imports tagged unsold/open; `\$685.7k` (`AED 2.52M`) mill wires due | High USD wire outflow concentration on `PARTY_070` paired with static post-Jan stock tags | **High (P1)** |
 | **6** | **Market & Channel Pivot** | KSA Exports fell from `62.91%` of 2025 sales (`AED 5.22M`) to `AED 0` in Feb–Sep 2026; UAE domestic surged `4.34×` | Shift from `0%` VAT standardized 2-trailer export lots to `5%` VAT credit-heavy local sales | **Strategic (P2)** |
 | **7** | **Concentration & Returns** | Top 12 buyers = `79.21%` sales; `PARTY_003` has **`8.12%`** purchase return rate; `PARTY_037` CNs delayed 84–105d | High revenue/supply concentration + cross-quarter VAT distortion (`Q2 -> Q3`) on delayed CNs | **Operational (P2)** |
@@ -36,16 +36,16 @@ Every insight in this report is derived exclusively from the verified transactio
 ### Insight 1: Uninvoiced Delivery Note Accumulation (`AED 2.92M` Net) & Document Sequence Collision
 
 - **What Happened:**
-  Formal UAE Tax Invoice issuance (`PFGS/2026/INV/...`) stopped after **`2026-07-30`**. Across August 2026 and September 1–15, 2026, **100% of domestic dispatches (`37` unique Delivery Notes across `38` active rows)** were recorded only on Delivery Notes (`PFGS/2026/DN/...`). In addition, manual sequence numbering allowed **`PFGS/2026/DN/0120`** to be assigned to two completely separate dispatches to `PARTY_055` eight days apart (`AED 183,656.92` on `2026-09-03` and `AED 579,000.00` on `2026-09-11`), and produced an exact duplicate entry on `PFGS/2026/DN/0121` (`AED 56,105.24`, removed during cleaning).
+  Formal UAE Tax Invoice issuance (`SAL_INV_xxx`) stopped after **`2026-07-30`**. Across August 2026 and September 1–15, 2026, **100% of domestic dispatches (`37` unique Delivery Notes across `38` active rows)** were recorded only on Delivery Notes (`SAL_DN_xxx`). In addition, manual sequence numbering allowed **`SAL_DN_034`** to be assigned to two completely separate dispatches to `PARTY_055` eight days apart (`AED 183,656.92` on `2026-09-03` and `AED 579,000.00` on `2026-09-11`), and produced an exact duplicate entry on `SAL_DN_035` (`AED 56,105.24`, removed during cleaning).
 - **Supporting Calculation:**
   $$\text{Uninvoiced DN Net Revenue} = \text{AED } 1,361,570.38 \text{ (Aug, 26 DNs)} + \text{AED } 1,561,742.16 \text{ (Sep 1–15, 11 DNs)} = \text{AED } 2,923,312.54$$
   - **Associated 5% UAE Output VAT:** `AED 146,165.63` (**Gross Receivable Exposure = `AED 3,069,478.16`**).
   - **Share of Domestic Business:** `2,923,312.54 / 16,442,522.70 = 17.78%` of lifetime net domestic revenue, and **`21.87%`** of 2026 YTD net domestic revenue (`AED 13,365,535.72`).
 - **Why It Matters:**
   1. **UAE VAT Compliance Risk:** Under UAE Federal Tax Authority (FTA) rules, a valid Tax Invoice must be issued within statutory timelines (typically 14 days of date of supply). Carrying 6+ weeks of dispatches (`AED 146.2k` VAT) on provisional Delivery Notes creates VAT audit exposure.
-  2. **AR Collection & Dispute Risk:** Institutional B2B steel buyers frequently delay cheque issuance until a formal Tax Invoice is stamped and logged; meanwhile, reused document IDs (`DN/0120` = `AED 762,656.92` combined) risk one of the two shipments being omitted from customer statements.
+  2. **AR Collection & Dispute Risk:** Institutional B2B steel buyers frequently delay cheque issuance until a formal Tax Invoice is stamped and logged; meanwhile, reused document IDs (`SAL_DN_034` = `AED 762,656.92` combined) risk one of the two shipments being omitted from customer statements.
 - **Practical Business Recommendation:**
-  1. **Immediate Backlog Conversion:** Issue formal UAE Tax Invoices for all `37` Aug–Sep 2026 Delivery Notes (`AED 3.07M` gross), splitting `PFGS/2026/DN/0120` into two distinct invoice numbers.
+  1. **Immediate Backlog Conversion:** Issue formal UAE Tax Invoices for all `37` Aug–Sep 2026 Delivery Notes (`AED 3.07M` gross), splitting `SAL_DN_034` into two distinct invoice numbers.
   2. **7-Day DN-to-Invoice SLA & Sequence Lock:** Enforce an operational rule that no Delivery Note remains uninvoiced past **7 calendar days** (and always before month-end cutoff), backed by an automated `UNIQUE` database key constraint on `document_no`.
 
 ---
@@ -61,7 +61,7 @@ Every insight in this report is derived exclusively from the verified transactio
   - **Post-Dated Cheques (`PDC`) Physically in Hand (`25.07%`):**
     `PARTY_005` (`3` cheques on `STATUS = 0`) = **`AED 468,530.50`**.
   - **Cross-Invoice Lump-Sum Netting (`PARTY_014` = `AED 0.00`):**
-    `INV/004` (`-AED 17,561.20` overpayment) + `INV/005` (`+AED 3,795.70`) + `INV/006` (`+AED 13,765.50` `OPEN_UNPAID`) = **`AED 0.00`** (`AED 145,923.75` billed vs. `AED 145,923.75` collected).
+    `SAL_INV_004` (`-AED 17,561.20` overpayment) + `SAL_INV_005` (`+AED 3,795.70`) + `SAL_INV_006` (`+AED 13,765.50` `OPEN_UNPAID`) = **`AED 0.00`** (`AED 145,923.75` billed vs. `AED 145,923.75` collected).
   - **Genuinely Open Unpaid 2025 AR (`24.12%` of unposted / `13.95%` of total 2025 gross billed):**
     `PARTY_008` (`AED 418,241.67` across 4 Dec-2025 invoices on ~86-day terms) + `PARTY_029` (`AED 32,587.80`) = **`AED 450,829.47`**.
 - **Why It Matters:**
@@ -100,12 +100,12 @@ Every insight in this report is derived exclusively from the verified transactio
   - **HR Chequered Sheet (`99.670 MT`) & Structural Beams (`50.068 MT`):** **`+8.78%` (`+AED 206.18/MT`)** and **`+7.80%` (`+AED 223.25/MT`)**.
   - **Unprocessed GI Coil Wholesale Turns (`8` lots, `171.247 MT`):** Buy `AED 2,450.00/MT` -> Sell `AED 2,543.38/MT` = **`+AED 93.38/MT` (`+3.67%`)**.
   - **Unprocessed HR Sheet Turns (`7` lots, `86.808 MT`):** Buy `AED 1,947.53/MT` -> Sell `AED 1,975.66/MT` = **`+AED 28.13/MT` (`+1.42%`)** (including 1 bundle line at `-0.51%`).
-  - **Tubes & Hollow Sections (`PFGS/2026/INV/005`, `3` lines, `7.157 MT`):** Bought and sold at `AED 19,435.00` = **`0.00%` markup (`AED 0.00` spread)**.
+  - **Tubes & Hollow Sections (`SAL_INV_040`, `3` lines, `7.157 MT`):** Bought and sold at `AED 19,435.00` = **`0.00%` markup (`AED 0.00` spread)**.
 - **Why It Matters:**
   A `1.4%–3.7%` gross spread leaves little room for local delivery, commissions, and overhead. It also carries the same 30–90 day credit risk per dirham of revenue as a `13.8%` slitted coil order.
 - **Practical Business Recommendation:**
   1. **Shift Product Mix Toward Service-Center Slitting:** Prioritize importing master HR and GI coils for custom-width slitting at Jebel Ali service centers rather than reselling full unprocessed local stockist sheets at `<3.5%` gross spreads.
-  2. **Minimum Margin Floor Governance:** Institute a **`5.0%` minimum gross-spread threshold** (after freight/processing) on standard credit sales, requiring executive sign-off for zero-margin accommodation trades (`INV/005`).
+  2. **Minimum Margin Floor Governance:** Institute a **`5.0%` minimum gross-spread threshold** (after freight/processing) on standard credit sales, requiring executive sign-off for zero-margin accommodation trades (`SAL_INV_005`).
 
 ---
 
@@ -122,7 +122,7 @@ Every insight in this report is derived exclusively from the verified transactio
   Mill CIF values ranged from `AED 1,763` to `AED 2,429/MT`, against a local stockist purchase median of `AED 2,075/MT`. A true landed-cost comparison still needs duty, clearing, and port freight allocated per lot, so no cost-advantage percentage is claimed here. Imports also require **USD advance and balance wires** (`USD 3.52M` / `AED 12.93M` already wired), while UAE customers pay in AED on 30–90 day credit or post-dated cheques.
 - **Practical Business Recommendation:**
   1. **Physical Lot-to-Dispatch Stock Audit:** Reconcile physical Jebel Ali / warehouse coil tags against the `9` `IN STOCK JAN-26` shipments (`3,214.39 MT`) and `2` arriving `PARTY_070` lots (`2,210.06 MT`) to establish true September 2026 closing inventory and unlock accurate quarterly Gross Profit reporting.
-  2. **Pre-Sell Allocation Against the `\$685.7k` Open Mill Balance:** Ring-fence incoming collections or pre-booked domestic customer orders against `FGQXE260307HK-PFGST-600` (`\$346.5k` due) and `-1500` (`\$339.2k` due) prior to vessel arrival/customs VAT assessment.
+  2. **Pre-Sell Allocation Against the `\$685.7k` Open Mill Balance:** Ring-fence incoming collections or pre-booked domestic customer orders against `IMP_CNT_11` (`\$346.5k` due) and `-1500` (`\$339.2k` due) prior to vessel arrival/customs VAT assessment.
 
 ---
 
@@ -145,7 +145,7 @@ Every insight in this report is derived exclusively from the verified transactio
   Revenue and supply are heavily concentrated, and return anomalies cluster in specific accounts:
   1. **Top 12 of 49 active customers (`24.5%`)** generate **`79.21%` (`AED 18,419,998.41`, `Gini = 0.708`)** of net sales; **Top 5 of 28 steel suppliers** represent **`75.84%` (`AED 22,137,288.52`, `Gini = 0.736`)** of steel procurement.
   2. **Supplier Return Outlier (`PARTY_003`):** Accounted for **`76.29%` (`AED 72,359.40` across `36.290 MT`)** of all purchase credit notes — an **`8.12%` return rate** on `AED 891,659.50` purchased (`11.4×` higher than `PARTY_001`'s `0.71%` and `0.00%` across the other 26 steel suppliers).
-  3. **Cross-Quarter Sales Reversal Lag (`PARTY_037`):** While `PFGS/2026/CN/001` (`AED 98,500` on `INV/082`) was corrected on the **same day (`0` days)**, `CN/002` (`AED 37,415` on `INV/045`) and `CN/003` (`AED 24,923` on `INV/055`) were issued **105 days and 84 days after April billing** (`Q2 -> Q3`).
+  3. **Cross-Quarter Sales Reversal Lag (`PARTY_037`):** While `SAL_CN_001` (`AED 98,500` on `INV/082`) was corrected on the **same day (`0` days)**, `CN/002` (`AED 37,415` on `INV/045`) and `CN/003` (`AED 24,923` on `INV/055`) were issued **105 days and 84 days after April billing** (`Q2 -> Q3`).
 - **Supporting Calculation:**
   $$\text{PARTY\_003 Return Rate} = \frac{\text{AED } 72,359.40}{\text{AED } 891,659.50} = 8.12\% \quad \text{vs.} \quad \text{PARTY\_001} = \frac{\text{AED } 22,487.15}{\text{AED } 3,175,594.18} = 0.71\%$$
   All other steel suppliers have no credit notes on record.

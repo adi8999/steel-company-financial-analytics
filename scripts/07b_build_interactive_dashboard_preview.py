@@ -256,6 +256,8 @@ const partyMap = {};
 DATA.parties.forEach(p => { partyMap[p.party_id] = p; });
 
 let activePage = 1;
+const urlPage = Number(new URLSearchParams(window.location.search).get("page"));
+if (urlPage >= 1 && urlPage <= 11) { activePage = urlPage; }
 let agingAsOf = "2026-09-15"; // User-selectable on Page 8: '2026-09-15' | '2026-03-31' | '2025-12-31'
 let drillQuery = "";
 
@@ -995,7 +997,7 @@ function render() {
       </div>
       <div class="grid-2-eq">
         <div class="panel">
-          <h3>Imported Inventory Value by Product Category (<code>IN STOCK JAN-26</code>)</h3>
+          <h3>Imported Inventory Value by Product Category <span>IN STOCK JAN-26</span></h3>
           <div class="p-desc">Answers: Which products hold the highest imported stock value? (Total = ${fmtAED(inStockVal)})</div>
           ${renderHBarList(groupSum(inStockRows, r => r.product_category, "net_purchases_aed"), COLORS.purchase, 8, fmtShort, inStockVal)}
         </div>
@@ -1062,26 +1064,36 @@ function render() {
     let apDomOpenTot = 0;
     let apImpOpenTot = 0;
 
-    // Exclude PARTY_014 net-zero cross-invoice rows from AR aging so we never overstate unpaid AR!
+    // Group AR & AP multi-instalment tranches to INVOICE level first so paid 2-tranche invoices (e.g., SAL_INV_013) never show false open balances!
     const netZeroArParties = new Set(Object.values(arByCust).filter(c => Math.abs(c.unposted) <= 0.5).map(c => c.party_id));
-    pay.filter(r => r.subledger === "2025 Domestic AR" && Number(r.outstanding_receivable_aed) > 0.01 && !netZeroArParties.has(r.party_id)).forEach(r => {
-      const rem = Number(r.outstanding_receivable_aed);
-      const d = daysBetween(agingAsOf, r.due_date);
-      arBuckets[agingBucket(d)] += rem;
-      if (r.settlement_status === "OPEN_UNPAID" && d > 0) arOverdueTrueOpen += rem;
+    const arInvMap = {};
+    pay.filter(r => r.subledger === "2025 Domestic AR" && !netZeroArParties.has(r.party_id)).forEach(r => {
+      const k = r.party_id + "|" + r.document_no;
+      if (!arInvMap[k]) arInvMap[k] = { party_id: r.party_id, document_no: r.document_no, due_date: r.due_date, status: r.settlement_status, bal: 0 };
+      arInvMap[k].bal += Number(r.outstanding_receivable_aed) || 0;
+    });
+    Object.values(arInvMap).filter(inv => inv.bal > 0.01).forEach(inv => {
+      const d = daysBetween(agingAsOf, inv.due_date);
+      arBuckets[agingBucket(d)] += inv.bal;
+      if (inv.status === "OPEN_UNPAID" && d > 0) arOverdueTrueOpen += inv.bal;
     });
 
-    pay.filter(r => r.outstanding_payable_aed > 0.01).forEach(r => {
-      const rem = Number(r.outstanding_payable_aed);
-      if (Number(r.has_contractual_due_date) === 1) {
-        apDomOpenTot += rem;
-        const d = daysBetween(agingAsOf, r.due_date);
-        apDomBuckets[agingBucket(d)] += rem;
-        if (d > 0) apDomOverdue += rem;
+    const apInvMap = {};
+    pay.filter(r => r.subledger !== "2025 Domestic AR" && r.flow_type !== "SG&A & Payroll Disbursement" && r.settlement_status !== "PAID_RECONCILED").forEach(r => {
+      const k = r.subledger + "|" + r.party_id + "|" + r.document_no;
+      if (!apInvMap[k]) apInvMap[k] = { party_id: r.party_id, document_no: r.document_no, subledger: r.subledger, has_due: Number(r.has_contractual_due_date)===1, due_date: r.due_date, inv_date: r.inv_date, status: r.settlement_status, bal: 0 };
+      apInvMap[k].bal += Number(r.outstanding_payable_aed) || 0;
+    });
+    Object.values(apInvMap).filter(inv => inv.bal > 0.01).forEach(inv => {
+      if (inv.has_due) {
+        apDomOpenTot += inv.bal;
+        const d = daysBetween(agingAsOf, inv.due_date);
+        apDomBuckets[agingBucket(d)] += inv.bal;
+        if (d > 0) apDomOverdue += inv.bal;
       } else {
-        apImpOpenTot += rem;
-        const d = daysBetween(agingAsOf, r.inv_date);
-        apImpBuckets[agingBucket(d)] += rem;
+        apImpOpenTot += inv.bal;
+        const d = daysBetween(agingAsOf, inv.inv_date);
+        apImpBuckets[agingBucket(d)] += inv.bal;
       }
     });
 
@@ -1089,27 +1101,20 @@ function render() {
     const mColl = mTrend.map(m => sumBy(pay.filter(r => ymOf(r.txn_date) === m), "payments_received_aed"));
     const mSupPay = mTrend.map(m => sumBy(pay.filter(r => ymOf(r.txn_date) === m && r.flow_type !== "SG&A & Payroll Disbursement"), "payments_made_aed"));
 
-    const apBySup = groupSum(pay.filter(r => Number(r.outstanding_payable_aed) > 1), r => r.party_id + " • " + r.subledger, "outstanding_payable_aed");
+    const apBySup = groupSum(pay.filter(r => Number(r.outstanding_payable_aed) !== 0), r => r.party_id + " • " + r.subledger, "outstanding_payable_aed").filter(e => e[1] > 1);
 
-    // Detailed open/unposted rows for drill-down
-    const openLedgerRows = pay.filter(r =>
-      (Number(r.outstanding_receivable_aed) > 0.5 && !netZeroArParties.has(r.party_id)) ||
-      Number(r.outstanding_payable_aed) > 1
-    ).map(r => {
-      const isAR = Number(r.outstanding_receivable_aed) > 0.5;
-      const refDt = isAR || Number(r.has_contractual_due_date) === 1 ? r.due_date : r.inv_date;
-      const d = daysBetween(agingAsOf, refDt);
-      return {
-        side: isAR ? "Receivable (AR)" : "Payable (AP)",
-        party_id: r.party_id,
-        document_no: r.document_no,
-        due_basis: Number(r.has_contractual_due_date) === 1 ? (r.due_date + " (Due Date)") : (r.inv_date + " (Mill Inv — No Due Date)"),
-        days_aged: d,
-        bucket: agingBucket(d),
-        status: r.settlement_status,
-        balance_aed: isAR ? Number(r.outstanding_receivable_aed) : Number(r.outstanding_payable_aed),
-      };
-    }).sort((a, b) => b.balance_aed - a.balance_aed);
+    // Invoice-level open/unposted rows for drill-down (zero double-counting!)
+    const openLedgerRows = [
+      ...Object.values(arInvMap).filter(inv => inv.bal > 0.5).map(inv => {
+        const d = daysBetween(agingAsOf, inv.due_date);
+        return { side: "Receivable (AR)", party_id: inv.party_id, document_no: inv.document_no, due_basis: inv.due_date + " (Due Date)", days_aged: d, bucket: agingBucket(d), status: inv.status, balance_aed: inv.bal };
+      }),
+      ...Object.values(apInvMap).filter(inv => inv.bal > 1).map(inv => {
+        const refDt = inv.has_due ? inv.due_date : inv.inv_date;
+        const d = daysBetween(agingAsOf, refDt);
+        return { side: "Payable (AP)", party_id: inv.party_id, document_no: inv.document_no, due_basis: inv.has_due ? (inv.due_date + " (Due Date)") : (inv.inv_date + " (Mill Inv — No Due Date)"), days_aged: d, bucket: agingBucket(d), status: inv.status, balance_aed: inv.bal };
+      }),
+    ].sort((a, b) => b.balance_aed - a.balance_aed);
 
     root.innerHTML = `
       <div class="section-hdr">
@@ -1371,7 +1376,7 @@ function render() {
       {
         priority: "p0", badge: "P0 Immediate",
         title: "1. Uninvoiced Delivery Notes & VAT Cutoff Exposure",
-        what: `Formal UAE Tax Invoice issuance stopped after 2026-07-30; 100% of Aug–Sep 2026 domestic dispatches (${dnDocsCnt} Delivery Notes) sit uninvoiced, and sequence DN/0120 was reused on two separate shipments.`,
+        what: `Formal UAE Tax Invoice issuance stopped after 2026-07-30; 100% of Aug–Sep 2026 domestic dispatches (${dnDocsCnt} Delivery Notes) sit uninvoiced, and sequence SAL_DN_034 was reused on two separate shipments.`,
         fig: `${fmtAED(domDnSales)} Net Revenue + ${fmtAED(dnVat)} unbilled 5% Output VAT (${fmtAED(domDnSales + dnVat)} gross).`,
         why: "Carrying 6+ weeks of dispatches without Tax Invoices creates UAE FTA VAT compliance risk, delays customer cheque issuance, and risks omitted billing on duplicate sequence keys.",
         action: "Convert all 37 Aug–Sep Delivery Notes into formal Tax Invoices immediately, enforce a 7-day DN-to-Invoice SLA, and add a UNIQUE key lock on document_no.",
@@ -1379,7 +1384,7 @@ function render() {
       {
         priority: "p0", badge: "P0 Immediate",
         title: "2. 2025 Receivables Posting Backlog vs. Overdue Open Exposure",
-        what: "Over half of apparent unpaid 2025 AR is already marked STATUS=1 collected without cash amounts posted; meanwhile, PARTY_014 nets to AED 0 across INV/004–006 and 2026 AR is untracked.",
+        what: "Over half of apparent unpaid 2025 AR is already marked STATUS=1 collected without cash amounts posted; meanwhile, PARTY_014 nets to AED 0 across SAL_INV_004–006 and 2026 AR is untracked.",
         fig: `Unposted AR ${fmtAED(outAR)} = ${fmtAED(arBacklog)} STATUS=1 Backlog + AED 468,530.50 PDCs + ${fmtAED(arTrueOpen)} True Open Overdue (92.8% in PARTY_008).`,
         why: "Unposted collections overstate 2025 bad-debt exposure by 4.15x while leaving management blind on AED 14.96M of 2026 sales collections.",
         action: "Run a 48-hour bank-statement posting sprint for the AED 949.4k backlog, focus collections strictly on PARTY_008 & PARTY_029, and extend AR tracking to 2026 invoices.",
@@ -1404,7 +1409,7 @@ function render() {
         priority: "p1", badge: "P1 Margin Mix",
         title: "5. Processed Coil Slitting vs. Commodity Sheet Spreads",
         what: "Across 32 exact-tonnage matched back-to-back physical lots (569.18 MT), slitted HR Coil generated 51% of total gross trading dollars on just 27% of tonnage, while plain sheet resales ran razor-thin.",
-        fig: `HR Coil & Slit: +${slitSpreadPct.toFixed(2)}% gross (+AED 340/MT; ~11.9% after ~AED 47/MT slitting) vs. HR Sheet +1.42% & GI Turns +3.67% (INV/005 at 0.00%).`,
+        fig: `HR Coil & Slit: +${slitSpreadPct.toFixed(2)}% gross (+AED 340/MT; ~11.9% after ~AED 47/MT slitting) vs. HR Sheet +1.42% & GI Turns +3.67% (SAL_INV_005 at 0.00%).`,
         why: "Unprocessed 1.4%–3.7% resales consume the same 30–90 day credit float with minimal cushion for local freight and commissions.",
         action: "Prioritize master coil imports for custom-width Jebel Ali slitting and enforce a 5% minimum gross-margin floor with director approval for at-cost exceptions.",
       },
@@ -1521,6 +1526,9 @@ document.getElementById("btnReset").addEventListener("click", () => {
 });
 
 initSlicers();
+document.querySelectorAll("#pageTabs button").forEach(b => {
+  b.classList.toggle("active", Number(b.dataset.page) === activePage);
+});
 render();
 </script>
 </body>

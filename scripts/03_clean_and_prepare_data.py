@@ -202,6 +202,19 @@ class Anonymizer:
         self.cheque_to_id: dict[str, str] = {}
         self.tax_to_id: dict[str, str] = {}
         self.tag_to_id: dict[str, str] = {}
+        self.doc_maps: dict[str, dict[str, str]] = {}
+
+    def mask_doc(self, namespace: str, raw_key: str | None, prefix: str, width: int = 3) -> str | None:
+        """Deterministically anonymize invoice, contract, PO, or voucher identifiers (Option A)."""
+        if raw_key is None:
+            return None
+        key = clean_text(str(raw_key)).upper()
+        if not key:
+            return None
+        ns = self.doc_maps.setdefault(namespace, {})
+        if key not in ns:
+            ns[key] = f"{prefix}_{len(ns) + 1:0{width}d}"
+        return ns[key]
 
     def canonical_party(self, raw_name: str) -> str:
         cleaned = clean_text(raw_name).upper()
@@ -313,6 +326,9 @@ class Anonymizer:
             pii_rows.append({"entity_type": "TAX_ID", "anonymized_id": v, "canonical_raw_value": k, "raw_variants_count": 1})
         for k, v in self.tag_to_id.items():
             pii_rows.append({"entity_type": "DEAL_TAG", "anonymized_id": v, "canonical_raw_value": k, "raw_variants_count": 1})
+        for ns_name, mapping in self.doc_maps.items():
+            for k, v in mapping.items():
+                pii_rows.append({"entity_type": f"DOC_{ns_name}", "anonymized_id": v, "canonical_raw_value": k, "raw_variants_count": 1})
 
         return pd.DataFrame(dim_rows), pd.DataFrame(pii_rows)
 
@@ -348,7 +364,10 @@ def main() -> None:
 
         emirate = clean_emirate(ws_v[f"D{r}"].value)
         pid = anon.register_party(sup_raw, "DOMESTIC_SUPPLIER", "UAE", emirate)
-        inv_no = clean_doc_id(ws_v[f"F{r}"].value)
+        raw_inv_no = clean_doc_id(ws_v[f"F{r}"].value)
+        inv_no = anon.mask_doc("PUR_BILL", f"{pid}|{raw_inv_no}", "PUR_BILL", 3)
+        raw_po_ref = clean_doc_id(ws_v[f"E{r}"].value) or None
+        po_ref_anon = anon.mask_doc("PO_REF", raw_po_ref, "PO", 3) if raw_po_ref else None
         inv_date = parse_excel_date(ws_v[f"G{r}"].value)
         item_desc = clean_text(ws_v[f"H{r}"].value) or None
         grade = clean_steel_grade(ws_v[f"I{r}"].value, item_desc)
@@ -383,7 +402,7 @@ def main() -> None:
             "source_excel_row": r,
             "supplier_party_id": pid,
             "supplier_emirate": emirate,
-            "po_ref_no": clean_doc_id(ws_v[f"E{r}"].value) or None,
+            "po_ref_no": po_ref_anon,
             "supplier_inv_no": inv_no,
             "inv_date": inv_date.isoformat(),
             "reporting_month": inv_date.strftime("%Y-%m-01"),
@@ -405,7 +424,7 @@ def main() -> None:
 
     df_purchases = pd.DataFrame(purchases)
     log_action("PURCHASE", "PUR-01", "Dropped embedded subtotal rows & unnamed Col Q scratchpad", subtotals_dropped, "Prevent double-counting section SUM rows and coil-return scratch notes in Q78:Q86")
-    log_action("PURCHASE", "PUR-02", "Unmerged K10:O12 on Inv 239 into 3 distinct line items", 3, "Recovered exact weights (7.540, 8.482, 7.905 MT) from K10 formula '=7.54+8.482+7.905' @ AED 2,100/MT")
+    log_action("PURCHASE", "PUR-02", "Unmerged K10:O12 on multi-line supplier bill into 3 distinct line items", 3, "Recovered exact weights (7.540, 8.482, 7.905 MT) from K10 formula '=7.54+8.482+7.905' @ AED 2,100/MT")
 
     # ==================================================================
     # SHEET 4: CN PARTY (`clean_purchase_credit_notes.csv`)
@@ -419,8 +438,10 @@ def main() -> None:
         emirate = clean_emirate(ws_v[f"D{r}"].value)
         pid = anon.register_party(sup_raw, "DOMESTIC_SUPPLIER", "UAE", emirate)
         raw_ref = clean_doc_id(ws_v[f"E{r}"].value)
-        # Row 8 'NDGT2026/005' references PARTY_001 Purchase Inv '5' (5-Jan-26, 22.242 MT GI Coil Z100 @ 2450)
-        linked_inv = "5" if raw_ref == "NDGT2026/005" else raw_ref
+        # Row 8 abbreviated ref maps to PARTY_001 Purchase Bill '5' (5-Jan-26, 22.242 MT GI Coil Z100 @ 2450)
+        linked_raw = "5" if (r == 8 and raw_ref.endswith("/005")) else raw_ref
+        linked_inv = anon.mask_doc("PUR_BILL", f"{pid}|{linked_raw}", "PUR_BILL", 3)
+        cn_no_anon = anon.mask_doc("SUP_CN", f"{pid}|{clean_doc_id(ws_v[f'F{r}'].value)}", "SUP_CN", 3)
         inv_date = parse_excel_date(ws_v[f"G{r}"].value)
         item_desc = clean_text(ws_v[f"H{r}"].value)
         qty_mt = round(float(ws_v[f"K{r}"].value), 3)
@@ -433,8 +454,8 @@ def main() -> None:
             "source_excel_row": r,
             "supplier_party_id": pid,
             "supplier_emirate": emirate,
-            "credit_note_no": clean_doc_id(ws_v[f"F{r}"].value),
-            "raw_inv_ref": raw_ref,
+            "credit_note_no": cn_no_anon,
+            "raw_inv_ref": linked_inv,
             "linked_supplier_inv_no": linked_inv,
             "cn_date": inv_date.isoformat(),
             "reporting_month": inv_date.strftime("%Y-%m-01"),
@@ -450,7 +471,7 @@ def main() -> None:
         })
 
     df_pur_cns = pd.DataFrame(pur_cns)
-    log_action("CN PARTY", "CNP-01", "Excluded 4 subtotal rows (incl. buggy row 22 double-count) & normalized Inv 5 reference", 5, "Row 22 summed intermediate subtotals (181,312 vs true 94,846.55); mapped NDGT2026/005 -> supplier_inv_no '5'")
+    log_action("CN PARTY", "CNP-01", "Excluded 4 subtotal rows (incl. buggy row 22 double-count) & normalized abbreviated invoice ref", 5, "Row 22 summed intermediate subtotals (181,312 vs true 94,846.55); aligned Row 8 ref to matching PARTY_001 bill")
 
     # ==================================================================
     # SHEET 3: SALSE (`clean_domestic_sales.csv` & `clean_voided_sales_invoices.csv`)
@@ -462,22 +483,25 @@ def main() -> None:
         if not cust_raw:
             continue
         cust_clean = clean_text(cust_raw)
-        doc_no = clean_doc_id(ws_v[f"E{r}"].value)
+        raw_doc_no = clean_doc_id(ws_v[f"E{r}"].value)
 
         if cust_clean.upper() == "INV-CANCELLED":
             month_dt = parse_excel_date(ws_v[f"A{r}"].value)
             voided.append({
                 "void_id": len(voided) + 1,
                 "source_excel_row": r,
-                "sales_inv_no": doc_no,
+                "sales_inv_no": anon.mask_doc("SAL_VOID", raw_doc_no, "SAL_VOID", 3),
                 "recorded_month": month_dt.strftime("%Y-%m-01") if month_dt else None,
                 "status": "CANCELLED",
             })
             continue
 
-        # Exact duplicate removal: Row 196 is an exact cell-for-cell copy of Row 194 (PFGS/2026/DN/0121)
+        # Exact duplicate removal: Row 196 is an exact cell-for-cell copy of Row 194
         if r == 196:
             continue
+
+        is_dn = "/DN/" in raw_doc_no
+        doc_no = anon.mask_doc("SAL_DN", raw_doc_no, "SAL_DN", 3) if is_dn else anon.mask_doc("SAL_INV", raw_doc_no, "SAL_INV", 3)
 
         emirate = clean_emirate(ws_v[f"D{r}"].value)
         pid = anon.register_party(cust_raw, "CUSTOMER", "UAE", emirate)
@@ -495,9 +519,9 @@ def main() -> None:
             qty_mt_clean = qty_mt_raw
             anomaly_flag = None
 
-        # Flag Row 195 reused DN/0120 key (preserved for management audit)
+        # Flag Row 195 reused delivery note key (preserved for management audit)
         if r == 195:
-            anomaly_flag = "SUSPECTED_DUPLICATE_DN_NUMBER_0120_REUSED_SEE_ROW_193_AND_197"
+            anomaly_flag = "SUSPECTED_DUPLICATE_DN_KEY_REUSED_SEE_ROW_193_AND_197"
 
         price_raw = round(float(ws_v[f"J{r}"].value), 2) if ws_v[f"J{r}"].value is not None else None
         net_aed = round(float(ws_v[f"K{r}"].value), 2)
@@ -523,7 +547,7 @@ def main() -> None:
             "sales_line_id": len(sales) + 1,
             "source_excel_row": r,
             "document_no": doc_no,
-            "document_type": "DELIVERY_NOTE" if "/DN/" in doc_no else "TAX_INVOICE",
+            "document_type": "DELIVERY_NOTE" if is_dn else "TAX_INVOICE",
             "customer_party_id": pid,
             "customer_emirate": emirate,
             "inv_date": inv_date.isoformat(),
@@ -548,7 +572,7 @@ def main() -> None:
     df_sales = pd.DataFrame(sales)
     df_voided = pd.DataFrame(voided)
     log_action("SALSE", "SAL-01", "Separated 15 INV-CANCELLED rows into clean_voided_sales_invoices.csv", 15, "Prevent zero-value voided invoices from distorting active order counts and AOV")
-    log_action("SALSE", "SAL-02", "Removed exact cell-for-cell duplicate Row 196 (PFGS/2026/DN/0121 = AED 56,105.24 net)", 1, "Identical across all columns to Row 194; preserved Row 195 (reused DN/0120) with explicit flag for audit")
+    log_action("SALSE", "SAL-02", "Removed exact cell-for-cell duplicate Row 196 (AED 56,105.24 net)", 1, "Identical across all columns to Row 194; preserved Row 195 (reused DN key) with explicit flag for audit")
     log_action("SALSE", "SAL-03", "Reconstructed missing TOTAL AMOUNT in cell M80 (' ' -> AED 59,292.45)", 1, "Cell M80 contained a space instead of =K80+L80 (56,469.00 + 2,823.45)")
     log_action("SALSE", "SAL-04", "Corrected Row 32 decimal weight typo (qty_mt_raw=90.040 -> qty_mt_clean=9.040 MT)", 1, "8 pcs of 2000x6000x12mm sheet weigh 9.040 MT (1.130 MT/pc per Row 35), not 90.040 MT")
 
@@ -564,8 +588,10 @@ def main() -> None:
         emirate = clean_emirate(ws_v[f"D{r}"].value)
         pid = anon.register_party(cust_raw, "CUSTOMER", "UAE", emirate)
         raw_ref = clean_doc_id(ws_v[f"E{r}"].value)
-        # Normalize 'PFGS2026INV082' -> 'PFGS/2026/INV/082'
-        norm_ref = re.sub(r"^PFGS(\d{4})INV(\d+)$", r"PFGS/\1/INV/\2", raw_ref)
+        # Normalize missing slash separator before deterministic Option A lookup
+        norm_ref = re.sub(r"^([A-Z]{4})(\d{4})INV(\d+)$", r"\1/\2/INV/\3", raw_ref)
+        linked_sales_anon = anon.mask_doc("SAL_INV", norm_ref, "SAL_INV", 3)
+        cn_no_anon = anon.mask_doc("SAL_CN", clean_doc_id(ws_v[f"F{r}"].value), "SAL_CN", 3)
         cn_date = parse_excel_date(ws_v[f"G{r}"].value)
         item_desc = clean_text(ws_v[f"H{r}"].value)
         net_aed = round(float(ws_v[f"M{r}"].value), 2)
@@ -575,8 +601,8 @@ def main() -> None:
         sales_cns.append({
             "sales_cn_line_id": len(sales_cns) + 1,
             "source_excel_row": r,
-            "credit_note_no": clean_doc_id(ws_v[f"F{r}"].value),
-            "linked_sales_inv_no": norm_ref,
+            "credit_note_no": cn_no_anon,
+            "linked_sales_inv_no": linked_sales_anon,
             "customer_party_id": pid,
             "customer_emirate": emirate,
             "cn_date": cn_date.isoformat(),
@@ -592,7 +618,7 @@ def main() -> None:
         })
 
     df_sales_cns = pd.DataFrame(sales_cns)
-    log_action("CN PRIME", "CNPR-01", "Normalized PFGS2026INV082 -> PFGS/2026/INV/082 & dropped 10 subtotal/placeholder rows", 1, "Restored 100% foreign-key referential integrity to clean_domestic_sales.document_no")
+    log_action("CN PRIME", "CNPR-01", "Normalized missing-slash sales invoice ref & dropped 10 subtotal/placeholder rows", 1, "Restored 100% foreign-key referential integrity to clean_domestic_sales.document_no")
 
     # ==================================================================
     # SHEET 7: Export (`clean_exports.csv`)
@@ -629,7 +655,7 @@ def main() -> None:
         exports.append({
             "export_line_id": len(exports) + 1,
             "source_excel_row": r,
-            "export_inv_no": clean_doc_id(ws_v[f"F{r}"].value),
+            "export_inv_no": anon.mask_doc("EXP_INV", clean_doc_id(ws_v[f"F{r}"].value), "EXP_INV", 3),
             "customer_party_id": pid,
             "destination_country": "Saudi Arabia",
             "destination_city": clean_text(ws_v[f"D{r}"].value).title(),
@@ -664,9 +690,10 @@ def main() -> None:
         if ws_v[f"B{r}"].value:
             origin = clean_text(ws_v[f"C{r}"].value).title()
             pid = anon.register_party(ws_v[f"B{r}"].value, "OVERSEAS_MILL", origin, None)
-            c_no = clean_doc_id(ws_v[f"E{r}"].value) or f"SPOT_ORDER_ROW_{r}"
+            c_no_raw = clean_doc_id(ws_v[f"E{r}"].value) or f"SPOT_ORDER_ROW_{r}"
+            c_no = anon.mask_doc("IMP_CNT", c_no_raw, "IMP_CNT", 2)
             c_dt_raw = parse_excel_date(ws_v[f"F{r}"].value)
-            # Fix Row 19 contract date typo: KDFG20250604 typed as 4-Nov-25 (after Aug-25 inv & Jun-25 advance!) -> 2025-06-04
+            # Fix Row 19 contract date typo (month/day inversion: 4-Nov-25 -> 4-Jun-25, prior to Jun-25 advance)
             c_dt_clean = datetime.date(2025, 6, 4) if (r == 19 and c_dt_raw == datetime.date(2025, 11, 4)) else c_dt_raw
             cur_block = {
                 "supplier_party_id": pid,
@@ -678,7 +705,8 @@ def main() -> None:
             }
 
         if ws_v[f"G{r}"].value:
-            inv_no = clean_doc_id(ws_v[f"G{r}"].value)
+            raw_mill_inv = clean_doc_id(ws_v[f"G{r}"].value)
+            inv_no = anon.mask_doc("MILL_INV", raw_mill_inv, "MILL_INV", 2)
             inv_date = parse_excel_date(ws_v[f"H{r}"].value)
             rec_date = parse_excel_date(ws_v[f"O{r}"].value)
             qty_mt = round(float(ws_v[f"I{r}"].value), 3) if ws_v[f"I{r}"].value is not None else None
@@ -742,7 +770,8 @@ def main() -> None:
             continue
         emirate = clean_emirate(ws_v[f"D{r}"].value)
         pid = anon.register_party(sup_raw, "SERVICE_VENDOR", "UAE", emirate)
-        inv_no = clean_doc_id(ws_v[f"E{r}"].value)
+        raw_srv_inv = clean_doc_id(ws_v[f"E{r}"].value)
+        inv_no = anon.mask_doc("SRV_BILL", f"{pid}|{raw_srv_inv}", "SRV_BILL", 3)
         inv_date = parse_excel_date(ws_v[f"F{r}"].value)
         net_aed = round(float(ws_v[f"I{r}"].value), 2)
         vat_aed = round(float(ws_v[f"J{r}"].value or 0.0), 2)  # Row 48 blank -> 0.0
@@ -792,8 +821,7 @@ def main() -> None:
             opex_net = net_aed
 
         raw_ref_g = clean_text(ws_v[f"G{r}"].value)
-        # Scrub vendor name embedded in free-text delivery-note reference (Row 49)
-        clean_ref_g = re.sub(r"^[A-Z]+\s+STEEL\s+", "SUPPLIER_", raw_ref_g.upper()) if raw_ref_g else None
+        clean_ref_g = anon.mask_doc("DOC_REF", raw_ref_g, "DOC_REF", 3) if raw_ref_g else None
 
         services.append({
             "service_line_id": len(services) + 1,
@@ -845,26 +873,24 @@ def main() -> None:
         amount = round(float(ws_v[f"E{r}"].value), 2)
         note = None
 
-        # Fix Row 63 merged accrual/settlement dates for IN26016
+        # Fix Row 63 merged accrual/settlement dates
         if r == 63:
             pay_date = inv_date               # Settled 2026-05-15
             inv_date = datetime.date(2026, 4, 17)  # Accrued 2026-04-17 (Row 58)
-            note = "Merged Row 58 PENDING accrual (2026-04-17) with Row 63 CASH DEPOSIT settlement (2026-05-15) on IN26016"
+            note = "Merged Row 58 PENDING accrual (2026-04-17) with Row 63 CASH DEPOSIT settlement (2026-05-15)"
 
         # Fix Row 59 MAR-26 salary where INV DATE was typed as 11-Apr-26 while PAYMENT DATE was 11-Mar-26
         if r == 59 and inv_date == datetime.date(2026, 4, 11) and pay_date == datetime.date(2026, 3, 11):
             inv_date = datetime.date(2026, 3, 11)
             note = "Corrected MAR-26 salary INV DATE month typo (2026-04-11 -> 2026-03-11)"
 
-        # Classify category & anonymize PII (Option A: Payroll aggregated with no individual salary exposure)
+        # Classify category & anonymize PII (Option A: Payroll aggregated + all voucher IDs tokenized)
         if "SALARY" in paid_s:
             cat = "Payroll & Salaries"
             payee_id = "PAYROLL_POOL"
-            voucher_no = None
         elif "VISA" in paid_s or "VISA" in rem_g:
             cat = "Employee Visa & Immigration"
             payee_id = "GOVT_VISA_SERVICES"
-            voucher_no = inv_raw
         elif "COMMISION" in rem_h:
             cat = "Sales Commissions"
             if "STEEL" in paid_s:
@@ -873,23 +899,25 @@ def main() -> None:
                 if paid_s not in agent_tokens:
                     agent_tokens[paid_s] = f"COMMISSION_AGENT_{len(agent_tokens) + 1:02d}"
                 payee_id = agent_tokens[paid_s]
-            voucher_no = f"COMM_VOUCHER_{inv_raw}"
         elif "TYPING" in paid_s:
             cat = "PRO & Typing Fees"
             payee_id = anon.register_party(paid_raw, "EXPENSE_VENDOR", "UAE", None)
-            voucher_no = inv_raw
         elif "LICENSE" in paid_s:
             cat = "Trade License & Regulatory"
             payee_id = "GOVT_ECONOMIC_DEPT"
-            voucher_no = inv_raw
         elif "ACCOUNTING" in paid_s:
             cat = "Accounting & Audit Fees"
             payee_id = anon.register_party(paid_raw, "EXPENSE_VENDOR", "UAE", None)
-            voucher_no = inv_raw
         else:
             cat = "Other Administrative"
             payee_id = anon.register_party(paid_raw, "EXPENSE_VENDOR", "UAE", None)
-            voucher_no = inv_raw
+
+        if cat == "Payroll & Salaries":
+            voucher_no = None
+        elif cat == "Sales Commissions":
+            voucher_no = anon.mask_doc("COMM_VCH", f"{payee_id}|{inv_raw or r}", "COMM_VCH", 2)
+        else:
+            voucher_no = anon.mask_doc("EXP_VCH", f"{cat}|{inv_raw}", "EXP_VCH", 3) if inv_raw else None
 
         if "WPS" in rem_g or inv_raw == "WPS":
             pay_method, pay_status = "WPS Bank Payroll", "PAID"
@@ -925,7 +953,7 @@ def main() -> None:
         })
 
     df_expenses = pd.DataFrame(expenses)
-    log_action("Expenses", "EXPN-01", "Deduplicated accounting invoice IN26016 (merged Row 58 PENDING accrual into Row 63 settlement)", 1, "Prevented AED 1,000 double-counting; flagged Rows 20-21 (same receipt no on 29-Sep & 30-Sep) for review")
+    log_action("Expenses", "EXPN-01", "Deduplicated duplicate accounting accrual (merged Row 58 PENDING accrual into Row 63 settlement)", 1, "Prevented AED 1,000 double-counting; flagged Rows 20-21 (same receipt no on 29-Sep & 30-Sep) for review")
     log_action("Expenses", "EXPN-02", "Anonymized all employee names/salaries, agent names, cheque numbers & bank TT IDs", 63, "Applied Option A payroll pool privacy & redacted banking references")
 
     # ==================================================================
@@ -941,7 +969,7 @@ def main() -> None:
         if not buyer_raw:
             continue
         pid = anon.register_party(buyer_raw, "CUSTOMER", "UAE", None)
-        inv_no = clean_doc_id(ws_v[f"B{r}"].value)
+        inv_no = anon.mask_doc("SAL_INV", clean_doc_id(ws_v[f"B{r}"].value), "SAL_INV", 3)
         inv_date = parse_excel_date(ws_v[f"C{r}"].value)
         terms_val = ws_v[f"D{r}"].value
         terms = int(terms_val) if terms_val is not None else prev_terms
@@ -1026,12 +1054,19 @@ def main() -> None:
         inv_date = parse_excel_date(ws_v[f"D{r}"].value)
         note = None
 
-        # Fix Row 66 mistyped service invoice number: 40082 on 31-Oct-25 for AED 7,945.00 is Services Row 40 Inv '40046'
+        # Fix Row 66 mistyped service invoice number (reconciled by date 2025-10-31 & amount AED 7,945.00 to Services Row 40)
         if r == 66 and raw_inv == "40082" and inv_date == datetime.date(2025, 10, 31):
-            inv_no = "40046"
-            note = "Corrected mistyped invoice 40082 -> 40046 (reconciled by date 2025-10-31 & amount AED 7,945.00 to Services Row 40)"
+            raw_inv_fixed = "40046"
+            note = "Corrected mistyped service bill number on Row 66 (reconciled by date 2025-10-31 & AED 7,945.00 to Services Row 40)"
         else:
-            inv_no = raw_inv
+            raw_inv_fixed = raw_inv
+
+        if raw_inv_fixed.startswith("UNNUMBERED_"):
+            inv_no = "UNNUMBERED_AP_BILL_01"
+        elif ledger_mode == "PURCHASE":
+            inv_no = anon.mask_doc("PUR_BILL", f"{pid}|{raw_inv_fixed}", "PUR_BILL", 3)
+        else:
+            inv_no = anon.mask_doc("SRV_BILL", f"{pid}|{raw_inv_fixed}", "SRV_BILL", 3)
 
         pdc_cell = ws_v[f"E{r}"].value
         pdc_days = int(pdc_cell) if pdc_cell is not None else last_pdc
@@ -1104,6 +1139,7 @@ def main() -> None:
     # ==================================================================
     df_dim_parties, df_pii_map = anon.build_dimension_and_private_map()
     log_action("ALL SHEETS", "ENT-01", f"Canonicalized 18 multi-spelling alias rules into {len(df_dim_parties)} unique anonymized counterparties", 680, "Stripped tabs/newlines/quotes, unified legal suffixes & typos, and mapped all PII to deterministic tokens")
+    log_action("ALL SHEETS", "DOC-01", "Deterministically anonymized all invoice, bill, contract, PO, credit note, and voucher IDs (Option A)", 650, "Removed raw company prefix and external vendor/mill contract codes while preserving 100% cross-sheet FK integrity")
     df_audit = pd.DataFrame(AUDIT_LOG)
 
     # --- Referential Integrity Verification ---
