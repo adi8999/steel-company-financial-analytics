@@ -246,6 +246,7 @@ let activePage = 1;
 const urlPage = Number(new URLSearchParams(window.location.search).get("page"));
 if (urlPage >= 1 && urlPage <= 11) { activePage = urlPage; }
 let agingAsOf = "2026-09-15"; // User-selectable on Page 8: '2026-09-15' | '2026-03-31' | '2025-12-31'
+let salesTaxMode = "NET";     // User-selectable on Page 2: 'NET' (Without Tax) | 'GROSS' (With 5% UAE VAT Included)
 let drillQuery = "";
 
 const COLORS = {
@@ -593,6 +594,8 @@ function render() {
   const root = document.getElementById("viewRoot");
 
   const totSales = sumBy(sales, "net_revenue_aed");
+  const totSalesVat = sumBy(sales, "vat_aed");
+  const totSalesGross = sumBy(sales, "gross_revenue_aed");
   const domInvSales = sumBy(sales.filter(r => r.transaction_type === "Domestic Tax Invoice"), "net_revenue_aed");
   const domDnSales = sumBy(sales.filter(r => r.transaction_type === "Domestic Delivery Note (Uninvoiced)"), "net_revenue_aed");
   const domCnSales = sumBy(sales.filter(r => r.is_return_cn === 1), "net_revenue_aed");
@@ -692,10 +695,10 @@ function render() {
 
     root.innerHTML = `
       <div class="kpi-grid-exec">
-        <div class="kpi" data-tip="<strong>Net Sales Revenue (AED)</strong><br>Domestic Tax Invoices + Uninvoiced Delivery Notes + KSA Exports minus Credit Notes (excl. 5% UAE VAT).">
-          <div class="lbl">Net Sales Revenue (AED)</div>
-          <div class="val">${fmtShort(totSales)}</div>
-          <div class="note">${fmtAED(totSales)}${salesGrowth.yoyPct !== null ? ` &bull; May–Aug YoY: <strong>${fmtPct(salesGrowth.yoyPct)}</strong>` : " &bull; Excl. 5% VAT"}</div>
+        <div class="kpi" data-tip="<strong>Sales Revenue — Without Tax vs. With Tax</strong><br>Without Tax (Net): ${fmtAED(totSales)}<br>5% UAE Output VAT: ${fmtAED(totSalesVat)} (KSA Exports 0% VAT)<br>With Tax (Gross): ${fmtAED(totSalesGross)}">
+          <div class="lbl">Sales Revenue (Excl. / Incl. Tax)</div>
+          <div class="val">${fmtShort(totSales)} <span style="font-size:12px;font-weight:600;color:#475569;">Net</span></div>
+          <div class="note">Incl. 5% Tax: <strong>${fmtShort(totSalesGross)}</strong> (VAT ${fmtShort(totSalesVat)})${salesGrowth.yoyPct !== null ? ` &bull; May–Aug YoY: <strong>${fmtPct(salesGrowth.yoyPct)}</strong>` : ""}</div>
         </div>
         <div class="kpi indigo" data-tip="<strong>Steel Procurement (AED)</strong><br>Net UAE domestic stockist purchases + Overseas mill CIF imports converted at 1 USD = 3.6725 AED. Not COGS.">
           <div class="lbl">Steel Procurement (AED)</div>
@@ -771,53 +774,117 @@ function render() {
       </div>`;
 
   // =========================================================================
-  // PAGE 2: SALES ANALYSIS (Enhanced with MoM/YoY + Transaction Drill-Down)
+  // PAGE 2: SALES ANALYSIS (With Tax vs. Without Tax Toggle & Full Breakdown)
   // =========================================================================
   } else if (activePage === 2) {
+    const valKey = salesTaxMode === "GROSS" ? "gross_revenue_aed" : "net_revenue_aed";
+    const modeLabel = salesTaxMode === "GROSS" ? "With Tax Included (Gross AED)" : "Without Tax (Net AED Excl. VAT)";
+    const activeTot = sumBy(sales, valKey);
+    const activeDomInv = sumBy(sales.filter(r => r.transaction_type === "Domestic Tax Invoice"), valKey);
+    const activeDomDn  = sumBy(sales.filter(r => r.transaction_type === "Domestic Delivery Note (Uninvoiced)"), valKey);
+    const activeDomCn  = sumBy(sales.filter(r => r.is_return_cn === 1), valKey);
+    const activeExp    = sumBy(sales.filter(r => r.sales_channel === "KSA Export"), valKey);
+
     const mKeys = monthsOf(sales);
-    const sDom = mKeys.map(m => sumBy(sales.filter(r => ymOf(r.txn_date) === m && r.sales_channel === "UAE Domestic"), "net_revenue_aed"));
-    const sExp = mKeys.map(m => sumBy(sales.filter(r => ymOf(r.txn_date) === m && r.sales_channel === "KSA Export"), "net_revenue_aed"));
+    const sDom = mKeys.map(m => sumBy(sales.filter(r => ymOf(r.txn_date) === m && r.sales_channel === "UAE Domestic"), valKey));
+    const sExp = mKeys.map(m => sumBy(sales.filter(r => ymOf(r.txn_date) === m && r.sales_channel === "KSA Export"), valKey));
     const wtRows = sales.filter(r => (Number(r.qty_mt) || 0) > 0);
-    const avgPriceMT = sumBy(wtRows, "qty_mt") > 0 ? sumBy(wtRows, "net_revenue_aed") / sumBy(wtRows, "qty_mt") : 0;
-    const custEntries = groupSum(sales, r => r.party_id, "net_revenue_aed").filter(e => e[1] > 0);
-    const growth = computeGrowthStats(sales, "net_revenue_aed", ["05","06","07","08"], "May–Aug");
+    const avgPriceMT = sumBy(wtRows, "qty_mt") > 0 ? sumBy(wtRows, valKey) / sumBy(wtRows, "qty_mt") : 0;
+    const custEntries = groupSum(sales, r => r.party_id, valKey).filter(e => e[1] > 0);
+    const growth = computeGrowthStats(sales, valKey, ["05","06","07","08"], "May–Aug");
+
+    const taxStreams = [
+      { name: "UAE Domestic Tax Invoices", rate: "5% UAE VAT", rows: sales.filter(r => r.transaction_type === "Domestic Tax Invoice") },
+      { name: "UAE Uninvoiced Delivery Notes", rate: "5% Output VAT (Unbilled)", rows: sales.filter(r => r.transaction_type === "Domestic Delivery Note (Uninvoiced)") },
+      { name: "UAE Customer Credit Notes (Returns)", rate: "-5% VAT Reversal", rows: sales.filter(r => r.is_return_cn === 1) },
+      { name: "KSA Overland Exports", rate: "0% Zero-Rated VAT", rows: sales.filter(r => r.sales_channel === "KSA Export") },
+    ];
+    const taxRowsHtml = taxStreams.map(st => {
+      const n = sumBy(st.rows, "net_revenue_aed");
+      const v = sumBy(st.rows, "vat_aed");
+      const g = sumBy(st.rows, "gross_revenue_aed");
+      const sh = totSales > 0 ? (100 * n / totSales).toFixed(2) + "%" : "0.00%";
+      return `<tr>
+        <td><strong>${escHtml(st.name)}</strong></td>
+        <td><span class="pill ${st.rate.startsWith("0%")?"pill-ok":(st.rate.startsWith("-5%")?"pill-bad":"pill-info")}">${escHtml(st.rate)}</span></td>
+        <td class="num">${fmtAED(n)}</td>
+        <td class="num">${fmtAED(v)}</td>
+        <td class="num"><strong>${fmtAED(g)}</strong></td>
+        <td class="num">${sh}</td>
+      </tr>`;
+    }).join("") + `<tr style="background:#F8FAFC;font-weight:700;border-top:2px solid #CBD5E1;">
+      <td>Total Sales Revenue</td>
+      <td>Blended ${totSales > 0 ? (100 * totSalesVat / totSales).toFixed(2) : "0.00"}% VAT</td>
+      <td class="num">${fmtAED(totSales)}</td>
+      <td class="num">${fmtAED(totSalesVat)}</td>
+      <td class="num">${fmtAED(totSalesGross)}</td>
+      <td class="num">100.00%</td>
+    </tr>`;
+
     let cum = 0;
     const custRowsHtml = custEntries.slice(0, 12).map(([pid, val], i) => {
       cum += val;
+      const cRows = sales.filter(r => r.party_id === pid);
+      const cNet = sumBy(cRows, "net_revenue_aed");
+      const cVat = sumBy(cRows, "vat_aed");
+      const cGross = sumBy(cRows, "gross_revenue_aed");
       const p = partyMap[pid] || {};
-      const sh = totSales > 0 ? (100 * val / totSales).toFixed(2) : "0.00";
-      const csh = totSales > 0 ? (100 * cum / totSales).toFixed(2) : "0.00";
+      const sh = activeTot > 0 ? (100 * val / activeTot).toFixed(2) : "0.00";
+      const csh = activeTot > 0 ? (100 * cum / activeTot).toFixed(2) : "0.00";
       return `<tr><td>#${i+1}</td><td><strong>${pid}</strong></td><td>${escHtml(p.uae_emirate || p.country || "")}</td>
         <td>${p.is_dual_role_trader ? '<span class="pill pill-dual">Dual-Role</span>' : 'Customer'}</td>
-        <td class="num">${fmtAED(val)}</td><td class="num">${sh}%</td><td class="num">${csh}%</td></tr>`;
+        <td class="num">${fmtAED(cNet)}</td><td class="num">${fmtAED(cVat)}</td><td class="num"><strong>${fmtAED(cGross)}</strong></td>
+        <td class="num">${sh}%</td><td class="num">${csh}%</td></tr>`;
     }).join("");
 
     root.innerHTML = `
-      ${renderGrowthStrip("Net Sales", growth)}
+      <div class="section-hdr">
+        <div>
+          <h2>Sales &amp; Revenue Analysis — With Tax vs. Without Tax</h2>
+          <div class="sub">Active chart basis: <strong>${modeLabel}</strong> &bull; UAE domestic sales carry 5% VAT; KSA exports are 0% zero-rated.</div>
+        </div>
+        <div>
+          <span style="font-size:11px;font-weight:700;color:#475569;margin-right:6px;">TAX BASIS:</span>
+          <div class="toggle-group" id="salesTaxToggle">
+            <button class="toggle-btn ${salesTaxMode==="NET"?"active":""}" data-taxmode="NET">Without Tax (Excl. VAT)</button>
+            <button class="toggle-btn ${salesTaxMode==="GROSS"?"active":""}" data-taxmode="GROSS">With Tax (Incl. 5% VAT)</button>
+          </div>
+        </div>
+      </div>
+      ${renderGrowthStrip(salesTaxMode === "GROSS" ? "Gross Sales (Incl. Tax)" : "Net Sales (Excl. Tax)", growth)}
       <div class="kpi-grid">
-        <div class="kpi"><div class="lbl">UAE Tax Invoices</div><div class="val">${fmtShort(domInvSales)}</div><div class="note">Formal 5% VAT Tax Invoices</div></div>
-        <div class="kpi amber"><div class="lbl">Uninvoiced Delivery Notes</div><div class="val">${fmtShort(domDnSales)}</div><div class="note">Aug–Sep 2026 awaiting Tax Invoices</div></div>
-        <div class="kpi crimson"><div class="lbl">Customer Credit Notes</div><div class="val">${fmtShort(domCnSales)}</div><div class="note">3 Jul-2026 reversed tax invoices</div></div>
-        <div class="kpi teal"><div class="lbl">KSA Export Revenue</div><div class="val">${fmtShort(expSales)}</div><div class="note">Zero-rated overland shipments to Riyadh</div></div>
-        <div class="kpi emerald"><div class="lbl">Realized Price (Itemized)</div><div class="val">AED ${avgPriceMT.toFixed(0)}/MT</div><div class="note">Across ${fmtMT(sumBy(wtRows, "qty_mt"))} itemized steel</div></div>
+        <div class="kpi" data-tip="Total Sales Without Tax (Net Revenue excluding 5% UAE VAT)."><div class="lbl">Sales Without Tax (Excl. VAT)</div><div class="val">${fmtShort(totSales)}</div><div class="note">${fmtAED(totSales)}</div></div>
+        <div class="kpi amber" data-tip="5% UAE Output VAT across domestic tax invoices &amp; uninvoiced DNs, net of credit notes (KSA exports = 0% VAT)."><div class="lbl">Output Tax (5% UAE VAT)</div><div class="val">${fmtShort(totSalesVat)}</div><div class="note">${totSales > 0 ? (100*totSalesVat/totSales).toFixed(2) : "0.00"}% effective blended VAT</div></div>
+        <div class="kpi indigo" data-tip="Total Sales With Tax Included (Net Revenue + 5% UAE Output VAT)."><div class="lbl">Sales With Tax (Incl. VAT)</div><div class="val">${fmtShort(totSalesGross)}</div><div class="note">${fmtAED(totSalesGross)}</div></div>
+        <div class="kpi"><div class="lbl">UAE Tax Invoices (${salesTaxMode==="GROSS"?"Incl. Tax":"Excl. Tax"})</div><div class="val">${fmtShort(activeDomInv)}</div><div class="note">Formal 5% VAT Tax Invoices</div></div>
+        <div class="kpi amber"><div class="lbl">Uninvoiced DNs (${salesTaxMode==="GROSS"?"Incl. Tax":"Excl. Tax"})</div><div class="val">${fmtShort(activeDomDn)}</div><div class="note">Aug–Sep 2026 awaiting Tax Invoices</div></div>
+        <div class="kpi teal"><div class="lbl">KSA Export Revenue (0% VAT)</div><div class="val">${fmtShort(activeExp)}</div><div class="note">Zero-rated: Net = Gross (${fmtShort(activeDomCn)} CNs)</div></div>
+      </div>
+      <div class="panel">
+        <h3>Sales With Tax vs. Without Tax Breakdown by Billing Stream (AED) <span>Exact Net + 5% VAT = Gross</span></h3>
+        <div class="p-desc">Side-by-side reconciliation of Sales Without Tax (Net), 5% UAE Output VAT, and Sales With Tax Included (Gross) across all revenue streams.</div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Billing Stream</th><th>VAT Treatment</th><th class="num">Without Tax (Net AED)</th><th class="num">5% UAE VAT (AED)</th><th class="num">With Tax (Gross AED)</th><th class="num">Net Share %</th></tr></thead>
+          <tbody>${taxRowsHtml}</tbody>
+        </table></div>
       </div>
       <div class="grid-2">
         <div class="panel">
-          <h3>Sales by Month (Domestic Net vs. KSA Export) <span>May 2025 – Sep 15, 2026</span></h3>
+          <h3>Sales by Month — ${salesTaxMode==="GROSS"?"With Tax (Gross)":"Without Tax (Net)"} <span>2025-05 – 2026-09*</span></h3>
           ${renderStackedMonthlySvg(mKeys, [
-            {label: "UAE Domestic Net Revenue", color: COLORS.sales, values: sDom},
-            {label: "KSA Overland Export Revenue", color: COLORS.export, values: sExp},
+            {label: "UAE Domestic (" + (salesTaxMode==="GROSS"?"Incl. 5% VAT":"Excl. VAT") + ")", color: COLORS.sales, values: sDom},
+            {label: "KSA Overland Exports (0% VAT)", color: COLORS.export, values: sExp},
           ])}
         </div>
         <div class="panel">
-          <h3>Sales by Product Category <span>Includes Feb–Sep 26 Invoice Summary Bucket</span></h3>
-          ${renderHBarList(groupSum(sales, r => r.product_category, "net_revenue_aed"), COLORS.sales, 10, fmtShort, totSales)}
+          <h3>Sales by Product Category (${salesTaxMode==="GROSS"?"Incl. Tax":"Excl. Tax"}) <span>Realized Avg: AED ${avgPriceMT.toFixed(0)}/MT</span></h3>
+          ${renderHBarList(groupSum(sales, r => r.product_category, valKey), COLORS.sales, 10, fmtShort, activeTot)}
         </div>
       </div>
       <div class="panel">
-        <h3>Top-Performing Customers &amp; Cumulative 80/20 Pareto Share <span>Top 12 = 79.21% Unfiltered</span></h3>
+        <h3>Top-Performing Customers — Without Tax, 5% VAT &amp; With Tax Included <span>Top 12 = 79.21% Unfiltered</span></h3>
         <div class="tbl-wrap"><table class="tbl">
-          <thead><tr><th>Rank</th><th>Customer ID</th><th>Region</th><th>Role</th><th class="num">Net Revenue</th><th class="num">Share %</th><th class="num">Cumulative %</th></tr></thead>
+          <thead><tr><th>Rank</th><th>Customer ID</th><th>Region</th><th>Role</th><th class="num">Without Tax (Net)</th><th class="num">5% VAT</th><th class="num">With Tax (Gross)</th><th class="num">Share %</th><th class="num">Cum. %</th></tr></thead>
           <tbody>${custRowsHtml}</tbody>
         </table></div>
       </div>
@@ -1588,7 +1655,13 @@ function render() {
       </div>`;
   }
 
-  // Bind dynamic Page 8 aging toggle
+  // Bind dynamic Page 2 tax toggle & Page 8 aging toggle
+  const taxTog = document.getElementById("salesTaxToggle");
+  if (taxTog) {
+    taxTog.querySelectorAll("button").forEach(btn => {
+      btn.addEventListener("click", () => { salesTaxMode = btn.dataset.taxmode; render(); });
+    });
+  }
   const agTog = document.getElementById("agingToggle");
   if (agTog) {
     agTog.querySelectorAll("button").forEach(btn => {

@@ -31,7 +31,21 @@
 
 Total Net Sales (AED) =
 SUM ( fact_sales_unified[net_revenue_aed] )
-// Unfiltered Benchmark: AED 23,255,615.52
+// Sales Without Tax (Excl. 5% UAE VAT)
+
+Total Sales Output VAT (5% AED) =
+SUM ( fact_sales_unified[vat_aed] )
+// 5% UAE Output VAT on domestic invoices & DNs (net of CNs; KSA Exports = 0% VAT)
+
+Total Gross Sales Incl. Tax (AED) =
+SUM ( fact_sales_unified[gross_revenue_aed] )
+// Sales With Tax Included (Net Sales + 5% UAE Output VAT)
+
+Domestic Sales Incl. Tax (AED) =
+CALCULATE (
+    SUM ( fact_sales_unified[gross_revenue_aed] ),
+    fact_sales_unified[sales_channel] = "UAE Domestic"
+)
 
 Domestic Tax Invoice Sales (AED) =
 CALCULATE (
