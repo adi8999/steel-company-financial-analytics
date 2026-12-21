@@ -3,7 +3,7 @@
 **Project:** End-to-End Steel Company Business & Financial Performance Analytics  
 **Live 11-Page BI Dashboard:** https://adi8999.github.io/steel-company-financial-analytics/dashboard/interactive_powerbi_preview.html  
 **GitHub Repository:** https://github.com/adi8999/steel-company-financial-analytics  
-**Confidentiality Standard:** Option A Full Anonymization (`PARTY_xxx`, `SAL_INV_xxx`, `SAL_DN_xxx`, `EXP_INV_xxx`, `IMP_CNT_xx`, `MILL_INV_xx`, `PUR_BILL_xxx`, `SRV_BILL_xxx`, `EXP_VCH_xxx`, `CHQ_xxx`, `TAX_ID_xx`, `PAYROLL_POOL`) — **0 PII leaks verified across 114+ public files**.
+**Confidentiality Standard:** Direct Identifiers Removed — Privacy Checks Completed (`PARTY_xxx`, `SAL_INV_xxx`, `SAL_DN_xxx`, `EXP_INV_xxx`, `IMP_CNT_xx`, `MILL_INV_xx`, `PUR_BILL_xxx`, `SRV_BILL_xxx`, `EXP_VCH_xxx`, `CHQ_xxx`, `TAX_ID_xx`, `PAYROLL_POOL`) — `0` direct-identifier matches across `116+` public files. *(Automated pattern checks cannot guarantee complete protection against indirect re-identification; public presentation of real financial figures assumes explicit company authorization.)*
 
 ---
 
@@ -16,7 +16,7 @@ A UAE B2B steel trading and coil-processing company tracked 19 months of multi-c
 1. **Audit & Clean Raw Financial Data:** Detect formula bugs, duplicates, missing fields, and misclassified accounting entries without altering the read-only source workbook.
 2. **Design a Normalized Relational Database:** Transform 10 flat Excel tabs into an 18-table Third Normal Form (3NF) MySQL 8.0+ database with 28 foreign keys and automated header-to-line financial conservation checks.
 3. **Deliver Actionable Business Intelligence:** Calculate strictly verified KPIs across Sales, Procurement, Operating Expenses, Import/Export, Inventory Snapshot, AR/AP Due-Date Aging, Counterparty Concentration, and Recorded Cash Movement — enforcing strict accrual-accounting discipline (never fabricating profit where closing inventory or overhead ledgers are absent).
-4. **Build an Executive Portfolio Suite:** Ship an interactive 11-page BI dashboard, executed Jupyter notebooks, automated 4-layer reconciliation proof (`21/21 PASS`), and zero-PII public governance.
+4. **Build an Executive Portfolio Suite:** Ship an interactive 11-page BI dashboard, executed Jupyter notebooks, automated 4-layer reconciliation proof (`21/21 PASS`), and direct-identifier privacy governance.
 
 ---
 
@@ -27,7 +27,7 @@ Choose 3–4 bullets tailored to the role you are applying for:
 - **End-to-End Financial & Operational Analytics (Python, SQL, Power BI):** Built a complete BI analytics pipeline on 19 months of real UAE steel-trading operations (`AED 23.26M` net revenue, `AED 29.19M` procurement across UAE stockists & overseas steel mills), transforming a 10-sheet Excel workbook into an 18-table 3NF MySQL schema, 7-table Power BI Star Schema (`46` DAX measures), and live 11-page interactive executive dashboard.
 - **Forensic Data Cleaning & Accounting Controls (Python/Pandas):** Engineered a reproducible 23-rule cleaning & Option-A anonymization pipeline that caught an `AED 6.81M` Excel subtotal double-count in Export sales, rescued `AED 169.7k` in unposted supplier cheque payments, and reclassified `AED 2.09M` pass-through customs cargo valuations and `AED 133.5k` vehicle CapEx out of operating expenses (`3.48×` cost overstatement prevented).
 - **Relational SQL & Working Capital Optimization (MySQL 8.0+):** Authored `22` analytical & validation SQL queries (CTEs, window functions, `LAG()`, `DENSE_RANK()`, invoice-level AR/AP due-date aging), uncovering a `50.8%` (`AED 949.4k`) unposted AR clerical backlog, an `AED 2.92M` uninvoiced Delivery Note backlog, and an `AED 10.72M` (`54.4%`) bilateral contra-netting float reduction across 8 dual-role trading partners.
-- **Data Governance & 4-Layer Reconciliation:** Built an automated 21-check cross-layer audit reconciling Raw Excel, Cleaned Python CSVs, Relational SQL DB, and Live Dashboard JSON to `AED 0.00` drift across core KPIs, paired with an automated zero-PII scanner (`0` leaks across `114+` public artifacts).
+- **Data Governance & 4-Layer Reconciliation:** Built an automated 21-check cross-layer audit reconciling Raw Excel, Cleaned Python CSVs, Relational SQL DB, and Live Dashboard JSON to `AED 0.00` drift across core KPIs, paired with an automated 135-pattern direct-identifier privacy scanner (`0` matches across `116+` public artifacts).
 
 ---
 
@@ -55,7 +55,7 @@ Choose 3–4 bullets tailored to the role you are applying for:
 ## 4. Top 5 Interview Talking Points (How to Defend Your Project)
 
 1. **"Why didn't you calculate Gross Profit or Net Profit?"**
-   - *Answer:* Subtracting `AED 23.26M` sales minus `AED 29.19M` purchases gives `−AED 5.94M`, which is **not a loss** — `75.1%` (`AED 11.60M`) of imported mill steel remained tagged `IN STOCK JAN-26` or `OPEN_ORDER` (inventory asset/open PO, not COGS), and facility rent, depreciation, and bank charges are outside the workbook. Instead, I measured true unit economics on `32` exact-tonnage matched lots (`+7.40%` spread; `+13.79%` on HR Coil & Slit).
+   - *Answer:* Subtracting `AED 23.26M` sales minus `AED 29.19M` purchases gives `−AED 5.94M`, which is **not a loss** — `AED 6.84M` (`3,214.4 MT`, `9` lots) of received imported mill steel remained tagged `IN STOCK JAN-26` and a separate `AED 4.76M` (`2,210.1 MT`, `2` contracts) sat in unreceived `OPEN_ORDER` purchase orders (neither is COGS), while facility rent, depreciation, and certain bank/FX charges are outside the workbook. Instead, I measured true unit economics on `32` exact-tonnage matched lots (`+7.40%` spread; `+13.79%` on HR Coil & Slit).
 2. **"What was the trickiest SQL or BI bug you caught during validation?"**
    - *Answer:* During Phase 3 & Phase 10 invoice-level AR/AP aging reconciliation, filtering raw tranche rows by `outstanding > 0` accidentally picked up Tranche 1 (`+AED 91,917.79`) of a fully paid two-tranche invoice (`SAL_INV_013`) while dropping its offsetting Tranche 2 (`−AED 91,917.79`), and picked up `PARTY_014`'s cross-invoice offset (`+AED 17,561.20`). Rolling up to customer-netted invoice level conserved both AR Aging (`AED 1,868,750.72`) and AP Aging (`AED 1,141,297.46`) to `AED 0.00` drift across Python, SQL, and the dashboard.
 3. **"How did you protect company confidentiality while still publishing a realistic portfolio?"**

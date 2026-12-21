@@ -18,7 +18,8 @@
 //
 // Governance Note:
 //   * Gross Profit and Net Profit measures are intentionally NOT created because
-//     closing inventory (AED 11.60M+ unsold/open imports) and rent/depreciation/bank
+//     closing yard inventory (AED 6.84M received Jan-26 import stock snapshot
+//     plus AED 4.76M separate unreceived open mill purchase orders) and rent/depreciation/bank
 //     fees are outside the source workbook.
 //   * Salary expense is strictly aggregated under `Payroll & Salaries` (`PAYROLL_POOL`).
 // ============================================================================

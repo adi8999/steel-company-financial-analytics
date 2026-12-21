@@ -65,15 +65,17 @@ def main() -> None:
     --inflow: #059669; --warn: #D97706; --alert: #DC2626;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { max-width: 100%; overflow-x: hidden; }
   body { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif; background: var(--bg); color: var(--navy); line-height: 1.4; }
   header { background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%); color: #fff; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
   header h1 { font-size: 17px; font-weight: 700; letter-spacing: 0.2px; }
   header .sub { font-size: 11.8px; color: #CBD5E1; margin-top: 2px; }
   .hdr-badges { display: flex; gap: 8px; flex-wrap: wrap; }
-  .badge { background: rgba(14,165,233,0.18); border: 1px solid #38BDF8; color: #E0F2FE; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+  header, .guardrail, .slicers, main, .gov-footer { width: 100%; max-width: 100%; }
+  .badge { background: rgba(14,165,233,0.18); border: 1px solid #38BDF8; color: #E0F2FE; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; max-width: 100%; white-space: normal; }
   .badge-ok { background: rgba(5,150,105,0.2); border-color: #34D399; color: #D1FAE5; }
 
-  nav.tabs { background: #1E293B; display: flex; overflow-x: auto; padding: 0 16px; gap: 2px; border-bottom: 2px solid var(--sales); scrollbar-width: thin; }
+  nav.tabs { background: #1E293B; display: flex; overflow-x: auto; max-width: 100%; padding: 0 16px; gap: 2px; border-bottom: 2px solid var(--sales); scrollbar-width: thin; }
   nav.tabs button { background: transparent; color: #CBD5E1; border: none; padding: 10px 12px; font-size: 12px; font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; transition: 0.15s; flex-shrink: 0; }
   nav.tabs button:hover { color: #fff; background: rgba(255,255,255,0.06); }
   nav.tabs button.active { color: #fff; border-bottom-color: #38BDF8; background: rgba(2,132,199,0.22); }
@@ -98,17 +100,30 @@ def main() -> None:
   .section-hdr h2 { font-size: 16px; font-weight: 700; color: var(--navy); }
   .section-hdr .sub { font-size: 12px; color: var(--slate); }
 
-  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 12px; margin-bottom: 15px; }
-  .kpi { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--sales); border-radius: 8px; padding: 12px 14px; box-shadow: 0 1px 2px rgba(15,23,42,0.03); }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 15px; }
+  .kpi-grid-exec { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 15px; }
+  @media (max-width: 1120px) { .kpi-grid-exec { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--sales); border-radius: 8px; padding: 12px 14px; box-shadow: 0 1px 2px rgba(15,23,42,0.03); transition: box-shadow 0.15s, border-color 0.15s; }
+  .kpi[data-tip] { cursor: help; }
+  .kpi[data-tip]:hover { box-shadow: 0 4px 12px rgba(15,23,42,0.08); }
   .kpi.teal { border-left-color: var(--export); }
   .kpi.indigo { border-left-color: var(--purchase); }
   .kpi.amber { border-left-color: var(--warn); }
   .kpi.crimson { border-left-color: var(--alert); }
   .kpi.emerald { border-left-color: var(--inflow); }
   .kpi.muted { border-left-color: var(--muted); background: #F8FAFC; }
-  .kpi .lbl { font-size: 10.5px; font-weight: 700; color: var(--slate); text-transform: uppercase; letter-spacing: 0.3px; }
+  .kpi .lbl { font-size: 10.5px; font-weight: 700; color: var(--slate); text-transform: uppercase; letter-spacing: 0.3px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
   .kpi .val { font-size: 20px; font-weight: 700; margin: 4px 0 3px; color: var(--navy); font-variant-numeric: tabular-nums; }
-  .kpi .note { font-size: 11px; color: var(--slate); }
+  .kpi .note { font-size: 11px; color: var(--slate); line-height: 1.38; }
+
+  .mgmt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 12px; margin-top: 8px; }
+  .mgmt-card { background: #F8FAFC; border: 1px solid var(--border); border-left: 4px solid var(--sales); border-radius: 7px; padding: 11px 13px; display: flex; flex-direction: column; gap: 5px; }
+  .mgmt-card.warn { border-left-color: var(--warn); }
+  .mgmt-card.alert { border-left-color: var(--alert); }
+  .mgmt-card.indigo { border-left-color: var(--purchase); }
+  .mgmt-card h4 { font-size: 12.5px; color: var(--navy); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .mgmt-line { font-size: 11.4px; color: var(--ink); line-height: 1.42; }
+  .mgmt-line strong { color: var(--navy); }
 
   .growth-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 15px; }
   .growth-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
@@ -124,7 +139,7 @@ def main() -> None:
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px; }
   @media (max-width: 1024px) { .grid-2, .grid-2-eq, .grid-3 { grid-template-columns: 1fr; } }
 
-  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow: hidden; margin-bottom: 14px; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow: hidden; margin-bottom: 14px; min-width: 0; }
   .grid-2 .panel, .grid-2-eq .panel, .grid-3 .panel { margin-bottom: 0; }
   .panel h3 { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
   .panel h3 span { font-size: 11px; font-weight: 500; color: var(--slate); }
@@ -157,15 +172,34 @@ def main() -> None:
   .toggle-btn.active { background: var(--navy); color: #fff; }
 
   .insight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 14px; margin-bottom: 16px; }
-  @media (max-width: 600px) { .insight-grid { grid-template-columns: 1fr; } .bar-lbl { width: 120px; } .bar-val { width: 110px; } }
-  .insight-card { background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--sales); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .insight-card { background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--sales); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 7px; }
   .insight-card.p0 { border-top-color: var(--alert); }
   .insight-card.p1 { border-top-color: var(--warn); }
   .insight-card.p2 { border-top-color: var(--purchase); }
-  .insight-card h4 { font-size: 13.5px; color: var(--navy); display: flex; justify-content: space-between; gap: 8px; align-items: center; }
-  .insight-row { font-size: 12px; color: var(--ink); }
+  .insight-card h4 { font-size: 13.5px; color: var(--navy); display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .insight-row { font-size: 11.9px; color: var(--ink); line-height: 1.44; }
   .insight-row strong { color: var(--navy); }
-  .insight-fig { background: #F8FAFC; border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; font-size: 11.8px; font-weight: 600; color: var(--navy); }
+  .insight-fig { background: #F8FAFC; border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; font-size: 11.7px; font-weight: 600; color: var(--navy); }
+  .insight-lim { background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 6px; padding: 6px 10px; font-size: 11.2px; color: #92400E; }
+
+  .gov-footer { max-width: 1520px; margin: 0 auto 24px; padding: 12px 22px; }
+  .gov-box { background: #FFFFFF; border: 1px solid var(--border); border-left: 4px solid var(--slate); border-radius: 8px; padding: 11px 15px; font-size: 11.2px; color: var(--slate); line-height: 1.5; }
+  .gov-box strong { color: var(--navy); }
+
+  @media (max-width: 768px) {
+    header { padding: 12px 14px; }
+    header h1 { font-size: 15px; }
+    .slicers { padding: 10px 14px; grid-template-columns: 1fr; }
+    .guardrail { padding: 8px 14px; font-size: 10.8px; }
+    main { padding: 12px 14px 24px; }
+    .kpi-grid, .kpi-grid-exec { grid-template-columns: 1fr; gap: 9px; }
+    .kpi .val { font-size: 18px; }
+    .mgmt-grid, .insight-grid { grid-template-columns: 1fr; }
+    .bar-lbl { width: 110px; font-size: 10.8px; }
+    .bar-val { width: 100px; font-size: 10.6px; }
+    .drill-search { min-width: 100%; }
+    .gov-footer { padding: 10px 14px; }
+  }
 
   .svg-wrap { width: 100%; overflow-x: auto; }
   .legend-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 6px; font-size: 11px; color: var(--slate); }
@@ -183,8 +217,8 @@ def main() -> None:
     <div class="sub">11-Page Interactive BI Suite &bull; Anonymized Portfolio Edition (Mar 2025 &ndash; Sep 15, 2026)</div>
   </div>
   <div class="hdr-badges">
-    <span class="badge">1 USD = 3.6725 AED Peg</span>
-    <span class="badge badge-ok">Zero-PII Verified &bull; No Fabricated Profit</span>
+    <span class="badge">1 USD = 3.6725 AED Peg &bull; No Fabricated Profit</span>
+    <span class="badge badge-ok">Direct Identifiers Removed &mdash; Privacy Checks Completed</span>
   </div>
 </header>
 
@@ -243,11 +277,17 @@ def main() -> None:
 </section>
 
 <div class="guardrail">
-  <span><strong>Financial Accuracy Guardrail:</strong> Sales &minus; Purchases is NEVER shown as Gross/Net Profit (AED 11.60M / 75.1% of imports sit in Jan-26 Stock or Open Orders; closing stock &amp; rent/depreciation unrecorded).</span>
-  <span><strong>Cutoff &amp; Privacy:</strong> *<code>2026-09</code> is a 15-day partial month (to 2026-09-15) &bull; Payroll strictly aggregated under <code>PAYROLL_POOL</code>.</span>
+  <span><strong>Financial Accuracy Guardrail:</strong> Sales &minus; Purchases is NEVER Net Profit (closing yard stock, rent, depreciation &amp; some bank/FX charges are unrecorded; Open POs are NOT physical inventory).</span>
+  <span><strong>Scope &amp; Cutoff:</strong> *<code>2026-09</code> is a 15-day partial month (to 2026-09-15) &bull; AR/AP aging covers 2025 domestic invoices only &bull; Payroll aggregated under <code>PAYROLL_POOL</code>.</span>
 </div>
 
 <main id="viewRoot"></main>
+
+<footer class="gov-footer">
+  <div class="gov-box">
+    <strong>Data Transparency, Privacy &amp; Analytical Governance:</strong> Direct identifiers (company/customer/supplier names, original invoice/contract prefixes, cheque numbers, tax IDs, and individual payroll lines) have been removed and screened via automated pattern checks. Automated pattern checks <strong>cannot guarantee complete protection against re-identification</strong> (for example, unusual combinations of dates, tonnages, and prices could narrow down counterparties to industry insiders). Public portfolio presentation of actual financial values relies on company authorization; where commercial confidentiality is uncertain, figures should be generalized or masked. Raw source files and private mapping tables are never published.
+  </div>
+</footer>
 
 <script>
 const DATA = """ + json_str + r""";
@@ -638,29 +678,140 @@ function render() {
   const outAR = sumBy(pay, "outstanding_receivable_aed");
   const outAP = sumBy(pay, "outstanding_payable_aed");
 
+  // Strictly separated Physical Inventory (Jan-26 source snapshot) vs. Open Purchase Orders (ordered, not received)
+  const impAllRows = proc.filter(r => r.procurement_channel === "Overseas Direct Import");
+  const physInvRows = impAllRows.filter(r => r.stock_disposition === "IN STOCK JAN-26");
+  const openPoRows  = impAllRows.filter(r => r.stock_disposition === "OPEN_ORDER");
+  const physInvVal  = sumBy(physInvRows, "net_purchases_aed");
+  const physInvMT   = sumBy(physInvRows, "qty_mt");
+  const physInvLots = physInvRows.length;
+  const openPoVal   = sumBy(openPoRows, "net_purchases_aed");
+  const openPoMT    = sumBy(openPoRows, "qty_mt");
+  const openPoCount = openPoRows.length;
+  const domApOpen   = sumBy(pay.filter(r => r.flow_type === "Supplier Payable (2025 Domestic AP)"), "outstanding_payable_aed");
+  const impApOpen   = sumBy(pay.filter(r => r.flow_type === "Supplier Payable (Open Import Contract)"), "outstanding_payable_aed");
+
   // =========================================================================
-  // PAGE 1: EXECUTIVE OVERVIEW (Preserved + Enhanced YoY Signal & Tooltips)
+  // PAGE 1: EXECUTIVE OVERVIEW (7 Core KPIs + Dynamic Management Highlights)
   // =========================================================================
   if (activePage === 1) {
     const mKeys = monthsOf(sales);
     const sInv = mKeys.map(m => sumBy(sales.filter(r => ymOf(r.txn_date) === m && r.sales_channel === "UAE Domestic" && r.transaction_type !== "Domestic Delivery Note (Uninvoiced)"), "net_revenue_aed"));
     const sDn  = mKeys.map(m => sumBy(sales.filter(r => ymOf(r.txn_date) === m && r.transaction_type === "Domestic Delivery Note (Uninvoiced)"), "net_revenue_aed"));
     const sExp = mKeys.map(m => sumBy(sales.filter(r => ymOf(r.txn_date) === m && r.sales_channel === "KSA Export"), "net_revenue_aed"));
-    const salesGrowth = computeGrowthStats(sales, "net_revenue_aed");
+    const salesGrowth = computeGrowthStats(sales, "net_revenue_aed", ["05","06","07","08"], "May–Aug");
+    const procGrowth  = computeGrowthStats(proc, "net_purchases_aed", ["05","06","07","08"], "May–Aug");
+    const arExecMap   = computeCustomerArSummary(pay, DATA.meta.cutoffDate);
+    const arExecList  = Object.values(arExecMap).filter(c => Math.abs(c.unposted) > 0.5);
+    const arExecTrueOpen = arExecList.reduce((s, c) => s + c.trueOpen, 0);
+    const arExecBacklog  = arExecList.reduce((s, c) => s + c.backlog, 0);
+    const arExecPdc      = arExecList.reduce((s, c) => s + c.pdc, 0);
+    const custExec = groupSum(sales, r => r.party_id, "net_revenue_aed").filter(e => e[1] > 0);
+    const supExec  = groupSum(proc, r => r.party_id, "net_purchases_aed").filter(e => e[1] > 0);
+    const top5CustExecPct = totSales > 0 ? (100 * custExec.slice(0, 5).reduce((s, e) => s + e[1], 0) / totSales) : 0;
+    const top5SupExecPct  = totProc > 0 ? (100 * supExec.slice(0, 5).reduce((s, e) => s + e[1], 0) / totProc) : 0;
+    const dnDocsExec = new Set(sales.filter(r => r.transaction_type === "Domestic Delivery Note (Uninvoiced)").map(r => r.document_no)).size;
+
+    const mgmtHighlights = [
+      {
+        tone: top5CustExecPct >= 50 ? "alert" : "",
+        tag: "Customer Risk",
+        title: "Customer Revenue Concentration",
+        what: `Top 5 customers (${custExec.slice(0, 3).map(e => e[0]).join(", ")}…) represent ${fmtShare(top5CustExecPct)} of active Net Sales (${fmtShort(custExec.slice(0, 5).reduce((s, e) => s + e[1], 0))} of ${fmtShort(totSales)}).`,
+        why: "Indicates potential revenue volatility if any Tier-A buyer reduces volume or shifts to competing UAE stockists.",
+        consider: "Monitor account retention monthly, set per-buyer credit limits, and evaluate expanding mid-tier fabrication accounts.",
+      },
+      {
+        tone: top5SupExecPct >= 60 ? "alert" : "indigo",
+        tag: "Supply Risk",
+        title: "Supplier Procurement Concentration",
+        what: `Top 5 suppliers (${supExec.slice(0, 3).map(e => e[0]).join(", ")}…) account for ${fmtShare(top5SupExecPct)} of tracked steel procurement (${fmtShort(supExec.slice(0, 5).reduce((s, e) => s + e[1], 0))}).`,
+        why: "High supplier dependency creates potential supply-chain disruption risk during mill lead-time delays or credit tightening.",
+        consider: "Review secondary mill quotes per core steel grade and track supplier credit-note return rates.",
+      },
+      {
+        tone: "warn",
+        tag: "Working Capital",
+        title: "2025 Receivables Posting Backlog vs. Open Exposure",
+        what: `Recorded 2025 AR shows ${fmtShort(outAR)} unposted: ${fmtShort(arExecBacklog)} marked STATUS=1 without posted cash, ${fmtShort(arExecPdc)} in PDCs, and ${fmtShort(arExecTrueOpen)} true open unpaid.`,
+        why: "Unposted cash receipts obscure true collection risk, while 2026 sales collections are not yet tracked in the AR ledger.",
+        consider: "Reconcile STATUS=1 entries against bank statements first, prioritize follow-up on true open accounts, and extend AR tracking to 2026.",
+      },
+      {
+        tone: "indigo",
+        tag: "Inventory & POs",
+        title: "Separate Physical Stock Snapshot vs. Open Mill Orders",
+        what: `Received imported stock tagged Jan-26 totals ${fmtShort(physInvVal)} (${fmtMT(physInvMT)}, ${physInvLots} lots), separate from ${fmtShort(openPoVal)} (${fmtMT(openPoMT)}, ${openPoCount} open orders) in unreceived mill POs.`,
+        why: "Open purchase orders are future commitments rather than available yard stock; post-Jan 2026 physical drawdowns are unrecorded.",
+        consider: "Conduct a physical coil count to update the Jan-26 snapshot and track arrival dates and wire schedules for open contracts.",
+      },
+      {
+        tone: "",
+        tag: "Revenue & Cutoff",
+        title: "Revenue Growth vs. Partial Month & Uninvoiced DNs",
+        what: `Matched May–Aug sales grew ${fmtPct(salesGrowth.yoyPct)} YoY (latest full-month MoM ${salesGrowth.curM || "N/A"}: ${fmtPct(salesGrowth.momPct)}); ${dnDocsExec} Aug–Sep Delivery Notes (${fmtShort(domDnSales)}) remain uninvoiced.`,
+        why: "Sep 2026 covers only 15 days (not directly comparable to full months), and delayed DN-to-Invoice conversion indicates potential VAT cutoff and collection risk.",
+        consider: "Investigate invoicing workflow delays on Aug–Sep dispatches and compare monthly revenue strictly across complete calendar months.",
+      },
+    ];
 
     root.innerHTML = `
-      <div class="kpi-grid">
-        <div class="kpi"><div class="lbl">Total Net Sales</div><div class="val">${fmtShort(totSales)}</div><div class="note">${fmtAED(totSales)} &bull; May–Aug YoY: <strong>${fmtPct(salesGrowth.yoyPct)}</strong></div></div>
-        <div class="kpi indigo"><div class="lbl">Total Steel Procurement</div><div class="val">${fmtShort(totProc)}</div><div class="note">UAE ${fmtShort(domProc)} + Import ${fmtShort(impProcAED)}</div></div>
-        <div class="kpi teal"><div class="lbl">Total Verified OpEx</div><div class="val">${fmtShort(totOpex)}</div><div class="note">${totSales > 0 ? (100*totOpex/totSales).toFixed(2) : "0.00"}% of Net Sales (Excl. Cargo Base/CapEx)</div></div>
-        <div class="kpi emerald"><div class="lbl">Payments Received (2025 AR)</div><div class="val">${fmtShort(payRecv)}</div><div class="note">Cash-posted 2025 local receipts</div></div>
-        <div class="kpi amber"><div class="lbl">Outstanding 2025 AR</div><div class="val">${fmtShort(outAR)}</div><div class="note">Includes AED 949.4k STATUS=1 posting backlog</div></div>
-        <div class="kpi crimson"><div class="lbl">Outstanding Payables</div><div class="val">${fmtShort(outAP)}</div><div class="note">2025 Domestic AP + Open Import Mill USD</div></div>
+      <div class="kpi-grid-exec">
+        <div class="kpi" data-tip="<strong>Net Sales Revenue (AED)</strong><br>Domestic Tax Invoices + Uninvoiced Delivery Notes + KSA Exports minus Credit Notes (excl. 5% UAE VAT).">
+          <div class="lbl">Net Sales Revenue (AED)</div>
+          <div class="val">${fmtShort(totSales)}</div>
+          <div class="note">${fmtAED(totSales)}${salesGrowth.yoyPct !== null ? ` &bull; May–Aug YoY: <strong>${fmtPct(salesGrowth.yoyPct)}</strong>` : " &bull; Excl. 5% VAT"}</div>
+        </div>
+        <div class="kpi indigo" data-tip="<strong>Steel Procurement (AED)</strong><br>Net UAE domestic stockist purchases + Overseas mill CIF imports converted at 1 USD = 3.6725 AED. Not COGS.">
+          <div class="lbl">Steel Procurement (AED)</div>
+          <div class="val">${fmtShort(totProc)}</div>
+          <div class="note">UAE ${fmtShort(domProc)} + Imports ${fmtShort(impProcAED)}${procGrowth.yoyPct !== null ? ` &bull; May–Aug YoY: <strong>${fmtPct(procGrowth.yoyPct)}</strong>` : ""}</div>
+        </div>
+        <div class="kpi teal" data-tip="<strong>Verified Operating Expenses (AED)</strong><br>Direct logistics/slitting/duty + SG&amp;A &amp; aggregated PAYROLL_POOL. Excludes cargo customs valuation base &amp; truck CapEx; rent/depreciation not fully captured.">
+          <div class="lbl">Verified Operating Expenses (AED)</div>
+          <div class="val">${fmtShort(totOpex)}</div>
+          <div class="note">${totSales > 0 ? (100*totOpex/totSales).toFixed(2) : "0.00"}% of Net Sales &bull; Excl. cargo base, CapEx &amp; unrecorded rent/depr.</div>
+        </div>
+        <div class="kpi amber" data-tip="<strong>Accounts Receivable — 2025 AR (AED)</strong><br>Unposted 2025 domestic invoice balances only (2026 sales AR not in workbook). Breaks down into STATUS=1 backlog, PDCs, and True Open.">
+          <div class="lbl">Accounts Receivable (2025 AR)</div>
+          <div class="val">${fmtShort(outAR)}</div>
+          <div class="note">True Open ${fmtShort(arExecTrueOpen)} &bull; Backlog ${fmtShort(arExecBacklog)} &bull; 2025 AR only</div>
+        </div>
+        <div class="kpi crimson" data-tip="<strong>Accounts Payable — Combined (AED)</strong><br>2025 domestic supplier payables + open overseas mill contract balances (converted at 3.6725 AED/USD).">
+          <div class="lbl">Accounts Payable (AED)</div>
+          <div class="val">${fmtShort(outAP)}</div>
+          <div class="note">2025 Local AP ${fmtShort(domApOpen)} + Open Mill ${fmtShort(impApOpen)}</div>
+        </div>
+        <div class="kpi emerald" data-tip="<strong>Physical Inventory Value — Jan-26 Snapshot (AED)</strong><br>Available source-data snapshot of received imported lots tagged IN STOCK JAN-26. Excludes Open POs and unrecorded post-Jan drawdowns.">
+          <div class="lbl">Physical Inventory (Jan-26 Snapshot)</div>
+          <div class="val">${fmtShort(physInvVal)}</div>
+          <div class="note">${fmtMT(physInvMT)} &bull; ${physInvLots} lots &bull; Source snapshot (not live count)</div>
+        </div>
+        <div class="kpi amber" data-tip="<strong>Open Purchase Orders (AED)</strong><br>Ordered overseas mill contracts tagged OPEN_ORDER. Represents ordered material NOT yet received as physical inventory.">
+          <div class="lbl">Open Purchase Orders (AED)</div>
+          <div class="val">${fmtShort(openPoVal)}</div>
+          <div class="note">${fmtMT(openPoMT)} &bull; ${openPoCount} open orders &bull; Ordered, NOT physical stock</div>
+        </div>
       </div>
+
+      <div class="panel">
+        <h3>Management Highlights <span>Auto-Generated From Active Filtered Data &bull; Analytical Signals Requiring Investigation</span></h3>
+        <div class="p-desc">Key risks and operational signals derived directly from verified metrics. Sales minus procurement is intentionally omitted as profit because closing yard stock and full overhead accounts are unavailable.</div>
+        <div class="mgmt-grid">
+          ${mgmtHighlights.map(h => `
+            <div class="mgmt-card ${h.tone}">
+              <h4><span>${escHtml(h.title)}</span><span class="pill ${h.tone==="alert"?"pill-bad":(h.tone==="warn"?"pill-warn":"pill-info")}">${escHtml(h.tag)}</span></h4>
+              <div class="mgmt-line"><strong>1. What happened:</strong> ${escHtml(h.what)}</div>
+              <div class="mgmt-line"><strong>2. Why it matters:</strong> ${escHtml(h.why)}</div>
+              <div class="mgmt-line"><strong>3. Investigate / consider:</strong> ${escHtml(h.consider)}</div>
+            </div>`).join("")}
+        </div>
+      </div>
+
       <div class="grid-2">
         <div class="panel">
-          <h3>Monthly Net Revenue Trend by Billing Stream <span>Hover bars for AED &amp; MoM %</span></h3>
-          <div class="p-desc">Combines formal UAE Tax Invoices (net of credit notes), Aug–Sep 2026 uninvoiced Delivery Notes, and zero-rated KSA Exports.</div>
+          <h3>Monthly Net Revenue Trend by Billing Stream (AED) <span>Hover bars for AED &amp; MoM %</span></h3>
+          <div class="p-desc">Combines formal UAE Tax Invoices (net of credit notes), Aug–Sep 2026 uninvoiced Delivery Notes, and zero-rated KSA Exports. *2026-09 is a 15-day partial month.</div>
           ${renderStackedMonthlySvg(mKeys, [
             {label: "UAE Tax Invoices (Net of CN)", color: COLORS.sales, values: sInv},
             {label: "UAE Delivery Notes (Uninvoiced)", color: COLORS.warn, values: sDn},
@@ -668,18 +819,18 @@ function render() {
           ])}
         </div>
         <div class="panel">
-          <h3>Top 8 Revenue Customers <span>Share of Total Net Sales</span></h3>
-          <div class="p-desc">Anonymized portfolio accounts; hover any bar for exact AED contribution.</div>
+          <h3>Top 8 Revenue Customers (AED) <span>Share of Total Net Sales</span></h3>
+          <div class="p-desc">Anonymized portfolio accounts (<code>PARTY_xxx</code>); hover any bar for exact AED contribution.</div>
           ${renderHBarList(groupSum(sales, r => r.party_id, "net_revenue_aed"), COLORS.sales, 8, fmtShort, totSales)}
         </div>
       </div>
       <div class="grid-2-eq">
         <div class="panel">
-          <h3>Top 8 Steel Suppliers (UAE &amp; Overseas Mills) <span>Share of Procurement</span></h3>
+          <h3>Top 8 Steel Suppliers (AED) <span>UAE Stockists &amp; Overseas Mills</span></h3>
           ${renderHBarList(groupSum(proc, r => r.party_id, "net_purchases_aed"), COLORS.purchase, 8, fmtShort, totProc)}
         </div>
         <div class="panel">
-          <h3>Verified Operating Expenses by Category <span>Total = ${fmtShort(totOpex)}</span></h3>
+          <h3>Verified Operating Expenses by Category (AED) <span>Total = ${fmtShort(totOpex)}</span></h3>
           ${renderHBarList(groupSum(exp.filter(r => r.verified_opex_aed > 0), r => r.expense_category, "verified_opex_aed"), COLORS.expense, 8, fmtShort, totOpex)}
         </div>
       </div>`;
@@ -711,7 +862,7 @@ function render() {
       <div class="kpi-grid">
         <div class="kpi"><div class="lbl">UAE Tax Invoices</div><div class="val">${fmtShort(domInvSales)}</div><div class="note">Formal 5% VAT Tax Invoices</div></div>
         <div class="kpi amber"><div class="lbl">Uninvoiced Delivery Notes</div><div class="val">${fmtShort(domDnSales)}</div><div class="note">Aug–Sep 2026 awaiting Tax Invoices</div></div>
-        <div class="kpi crimson"><div class="lbl">Customer Credit Notes</div><div class="val">${fmtShort(domCnSales)}</div><div class="note">Jul 2026 returns (INV/045, 055, 082)</div></div>
+        <div class="kpi crimson"><div class="lbl">Customer Credit Notes</div><div class="val">${fmtShort(domCnSales)}</div><div class="note">3 Jul-2026 reversed tax invoices</div></div>
         <div class="kpi teal"><div class="lbl">KSA Export Revenue</div><div class="val">${fmtShort(expSales)}</div><div class="note">Zero-rated overland shipments to Riyadh</div></div>
         <div class="kpi emerald"><div class="lbl">Realized Price (Itemized)</div><div class="val">AED ${avgPriceMT.toFixed(0)}/MT</div><div class="note">Across ${fmtMT(sumBy(wtRows, "qty_mt"))} itemized steel</div></div>
       </div>
@@ -876,14 +1027,16 @@ function render() {
     const mKeys = monthsOf(impRows, expRows);
     const mImp = mKeys.map(m => sumBy(impRows.filter(r => ymOf(r.txn_date) === m), "net_purchases_aed"));
     const mExp = mKeys.map(m => sumBy(expRows.filter(r => ymOf(r.txn_date) === m), "net_revenue_aed"));
-    const unsoldAED = sumBy(impRows.filter(r => ["IN STOCK JAN-26", "OPEN_ORDER"].includes(r.stock_disposition)), "net_purchases_aed");
     const impGrowth = computeGrowthStats(impRows, "net_purchases_aed", ["05","06","07","08"], "May–Aug");
     const expGrowth = computeGrowthStats(expRows, "net_revenue_aed", ["06","07","08"], "Jun–Aug");
 
     root.innerHTML = `
+      <div class="alert-banner alert-info">
+        <div><strong>Currency &amp; Inventory Classification Note:</strong> Overseas mill imports are contracted in <strong>USD</strong> and converted at the official <strong>1 USD = 3.6725 AED peg</strong> for chart comparison against <strong>AED</strong> KSA exports — never compare raw USD import values directly against AED export values without currency conversion. Received stock (<code>IN STOCK JAN-26</code>) and unreceived <code>OPEN_ORDER</code> contracts are shown separately below.</div>
+      </div>
       <div class="growth-strip">
         <div class="growth-card">
-          <div><div class="g-title">Imports Matched YoY (May–Aug 2026 vs. 2025)</div><div class="g-detail">${fmtShort(impGrowth.cySum)} vs. ${fmtShort(impGrowth.pySum)}</div></div>
+          <div><div class="g-title">Imports Matched YoY (May–Aug 2026 vs. 2025)</div><div class="g-detail">${fmtShort(impGrowth.cySum)} vs. ${fmtShort(impGrowth.pySum)} (AED @ 3.6725 peg)</div></div>
           <div class="growth-pill ${impGrowth.yoyPct > 0 ? "gp-up" : "gp-flat"}">${fmtPct(impGrowth.yoyPct)}</div>
         </div>
         <div class="growth-card">
@@ -892,23 +1045,25 @@ function render() {
         </div>
       </div>
       <div class="kpi-grid">
-        <div class="kpi indigo"><div class="lbl">Overseas Import CIF Value</div><div class="val">$${(impProcUSD/1e6).toFixed(2)}M</div><div class="note">${fmtAED(impProcAED)} (${fmtMT(sumBy(impRows, "qty_mt"))})</div></div>
-        <div class="kpi teal"><div class="lbl">KSA Overland Export Value</div><div class="val">${fmtShort(expSales)}</div><div class="note">${fmtAED(expSales)} (${fmtMT(sumBy(expRows, "qty_mt"))})</div></div>
-        <div class="kpi amber"><div class="lbl">Unsold / Open Import Stock</div><div class="val">${fmtShort(unsoldAED)}</div><div class="note">75.1% of imports in Jan-26 Stock or Open Orders</div></div>
-        <div class="kpi emerald"><div class="lbl">Trade Corridors</div><div class="val">China/India &rarr; KSA</div><div class="note">16 China + 1 India ships | 63 Riyadh export invoices</div></div>
+        <div class="kpi indigo" data-tip="Contracted CIF value in USD converted at 1 USD = 3.6725 AED peg."><div class="lbl">Overseas Import CIF Value</div><div class="val">$${(impProcUSD/1e6).toFixed(2)}M</div><div class="note">${fmtAED(impProcAED)} &bull; ${fmtMT(sumBy(impRows, "qty_mt"))}</div></div>
+        <div class="kpi teal" data-tip="Zero-rated overland steel exports billed in AED to Riyadh buyers."><div class="lbl">KSA Overland Export Value</div><div class="val">${fmtShort(expSales)}</div><div class="note">${fmtAED(expSales)} &bull; ${fmtMT(sumBy(expRows, "qty_mt"))}</div></div>
+        <div class="kpi emerald" data-tip="Received imported lots tagged IN STOCK JAN-26. Source snapshot only; separate from Open Purchase Orders."><div class="lbl">Physical Imported Stock (Jan-26)</div><div class="val">${fmtShort(physInvVal)}</div><div class="note">${fmtMT(physInvMT)} &bull; ${physInvLots} lots &bull; Source snapshot</div></div>
+        <div class="kpi amber" data-tip="Ordered mill contracts tagged OPEN_ORDER. Ordered material, NOT received physical stock."><div class="lbl">Open Mill Purchase Orders</div><div class="val">${fmtShort(openPoVal)}</div><div class="note">${fmtMT(openPoMT)} &bull; ${openPoCount} open orders &bull; Not received</div></div>
+        <div class="kpi"><div class="lbl">Trade Corridors</div><div class="val">China/India &rarr; KSA</div><div class="note">16 China + 1 India ships | 63 Riyadh invoices</div></div>
       </div>
       <div class="grid-2">
         <div class="panel">
-          <h3>Monthly Cross-Border Trade: Mill Imports (AED Peg) vs. Riyadh Exports</h3>
+          <h3>Monthly Cross-Border Trade: Mill Imports (AED Peg) vs. Riyadh Exports (AED)</h3>
+          <div class="p-desc">Both series are converted to AED (Imports @ 3.6725 AED/USD peg) for valid side-by-side comparison.</div>
           ${renderGroupedMonthlySvg(mKeys, [
             {label: "Overseas Mill Imports (AED @ 3.6725)", color: COLORS.purchase, values: mImp},
             {label: "KSA Overland Exports (AED, 0% VAT)", color: COLORS.export, values: mExp},
           ])}
         </div>
         <div class="panel">
-          <h3>Import Stock Disposition &amp; Origin Breakdown</h3>
+          <h3>Import Disposition &amp; Origin Breakdown (Separated by Status)</h3>
           ${renderHBarList(groupSum(impRows, r => r.origin_country + " • " + r.stock_disposition, "net_purchases_aed"), COLORS.purchase, 8, fmtShort, impProcAED)}
-          <h3 style="margin-top:14px;">Export Revenue by Riyadh Customer (KSA)</h3>
+          <h3 style="margin-top:14px;">Export Revenue by Riyadh Customer (KSA, AED)</h3>
           ${renderHBarList(groupSum(expRows, r => r.party_id + " (" + r.destination_region + ")", "net_revenue_aed"), COLORS.export, 6, fmtShort, expSales)}
         </div>
       </div>`;
@@ -955,7 +1110,7 @@ function render() {
       </div>`;
 
   // =========================================================================
-  // PAGE 7: INVENTORY & ORDER ANALYSIS (NEW — Section 2)
+  // PAGE 7: INVENTORY & ORDER ANALYSIS (Strictly Separated Stock vs. Open POs)
   // =========================================================================
   } else if (activePage === 7) {
     const impRows = proc.filter(r => r.procurement_channel === "Overseas Direct Import");
@@ -967,7 +1122,9 @@ function render() {
     const inStockMT  = sumBy(inStockRows, "qty_mt");
     const openImpVal = sumBy(openImpRows, "net_purchases_aed");
     const openImpMT  = sumBy(openImpRows, "qty_mt");
+    const openImpUSD = sumBy(openImpRows, "import_usd_amount");
     const compImpVal = sumBy(compImpRows, "net_purchases_aed");
+    const compImpMT  = sumBy(compImpRows, "qty_mt");
 
     const domTaxDocs = new Set(sales.filter(r => r.transaction_type === "Domestic Tax Invoice").map(r => r.document_no)).size;
     const domDnDocs  = new Set(sales.filter(r => r.transaction_type === "Domestic Delivery Note (Uninvoiced)").map(r => r.document_no)).size;
@@ -977,7 +1134,6 @@ function render() {
     const mProcAed = mAlign.map(m => sumBy(proc.filter(r => ymOf(r.txn_date) === m), "net_purchases_aed"));
     const mSaleAed = mAlign.map(m => sumBy(sales.filter(r => ymOf(r.txn_date) === m), "net_revenue_aed"));
 
-    // Slow-moving proxy: holding age of IN STOCK JAN-26 lots from received_date (or inv_date) to 2026-09-15
     const slowRows = inStockRows.map(r => {
       const refStart = r.received_date || r.txn_date;
       const ageDays = daysBetween(DATA.meta.cutoffDate, refStart);
@@ -986,52 +1142,100 @@ function render() {
 
     root.innerHTML = `
       <div class="alert-banner alert-warn">
-        <div><strong>Data Completeness Notice (Inventory Scope):</strong> Total company-wide closing inventory and physical domestic warehouse stock counts as of Sep 2026 are <strong>not available</strong> in the source workbook (and 77.5% of domestic sales / 47.0% of domestic purchases after Jan 2026 omit product &amp; MT weights). All inventory metrics below report the verified <strong>Imported Mill Cargo Stock Snapshot (<code>IN STOCK JAN-26</code>)</strong> and <strong>Order Fulfillment Pipeline</strong> without fabricating missing domestic stock quantities.</div>
+        <div><strong>Inventory Scope &amp; Separation Standard:</strong> <strong>Physical Inventory</strong> (received material tagged <code>IN STOCK JAN-26</code>) and <strong>Open Purchase Orders</strong> (ordered material tagged <code>OPEN_ORDER</code>, not yet received) are reported strictly separately below. Because the source workbook contains no post-Jan 2026 physical domestic warehouse count (and 77.5% of post-Jan local sales omit MT weights), the physical inventory cards represent the <strong>available Jan-2026 source-data snapshot</strong> — not verified live Sep-2026 yard stock.</div>
       </div>
+
+      <div class="section-hdr">
+        <div>
+          <h2>Physical Inventory (Source-Data Snapshot) vs. Open Purchase Orders</h2>
+          <div class="sub">Distinct operational KPIs: received material on hand (Jan-26 tag) is never merged with unreceived mill purchase orders.</div>
+        </div>
+      </div>
+
       <div class="kpi-grid">
-        <div class="kpi indigo"><div class="lbl">Imported Material in Stock (Jan-26)</div><div class="val">${fmtShort(inStockVal)}</div><div class="note">${fmtMT(inStockMT)} across ${inStockRows.length} Chinese mill lots</div></div>
-        <div class="kpi amber"><div class="lbl">Open Mill Import Orders</div><div class="val">${openImpRows.length} Orders (${fmtShort(openImpVal)})</div><div class="note">${fmtMT(openImpMT)} HR Coil on open Jun-26 contracts</div></div>
-        <div class="kpi emerald"><div class="lbl">Completed Mill Shipments</div><div class="val">${compImpRows.length} Orders (${fmtShort(compImpVal)})</div><div class="note">5 SOLD steel lots (2,115.1 MT) + 1 India tooling</div></div>
-        <div class="kpi"><div class="lbl">Sales Order Pipeline</div><div class="val">${domTaxDocs + expDocCnt} Completed / ${domDnDocs} Open DN</div><div class="note">${domTaxDocs} Tax Inv + ${expDocCnt} Exports vs. ${domDnDocs} Uninvoiced DNs (${DATA.meta.voidedInvoiceCount} voided)</div></div>
-        <div class="kpi muted"><div class="lbl">Total Physical Stock (All Yards)</div><div class="val">Unavailable</div><div class="note">Missing: opening/closing stock ledger &amp; 2026 MT weights</div></div>
+        <div class="kpi emerald" data-tip="<strong>Physical Inventory Value (Jan-26 Snapshot)</strong><br>Received imported mill lots tagged IN STOCK JAN-26. Valuation Date: Jan-2026 source snapshot (does not reflect unrecorded post-Jan drawdowns).">
+          <div class="lbl">Physical Inventory Value (AED)</div>
+          <div class="val">${fmtShort(inStockVal)}</div>
+          <div class="note">${fmtAED(inStockVal)} &bull; Valuation Date: <strong>Jan-2026 snapshot</strong></div>
+        </div>
+        <div class="kpi teal" data-tip="Physical weight and lot count of received imported steel tagged IN STOCK JAN-26.">
+          <div class="lbl">Physical Stock Quantity &amp; Lots</div>
+          <div class="val">${fmtMT(inStockMT)}</div>
+          <div class="note"><strong>${inStockRows.length} stock lots</strong> (received China mill cargo; snapshot only)</div>
+        </div>
+        <div class="kpi amber" data-tip="<strong>Open Purchase Orders (AED)</strong><br>Ordered overseas mill contracts tagged OPEN_ORDER. Ordered material — NOT received physical inventory.">
+          <div class="lbl">Open Purchase Orders (AED)</div>
+          <div class="val">${fmtShort(openImpVal)}</div>
+          <div class="note">${fmtUSD(openImpUSD)} @ 3.6725 &bull; Ordered, NOT received stock</div>
+        </div>
+        <div class="kpi amber" data-tip="Tonnage and contract count of unreceived overseas mill orders.">
+          <div class="lbl">Open Order Quantity &amp; Count</div>
+          <div class="val">${fmtMT(openImpMT)}</div>
+          <div class="note"><strong>${openImpRows.length} open orders</strong> (Jun-2026 HR Coil mill contracts)</div>
+        </div>
+        <div class="kpi" data-tip="Completed / sold mill shipments vs. domestic/export billing pipeline.">
+          <div class="lbl">Completed Shipments &amp; Sales Pipeline</div>
+          <div class="val">${compImpRows.length} Mill / ${domDnDocs} Open DN</div>
+          <div class="note">Mill Sold: ${fmtShort(compImpVal)} (${fmtMT(compImpMT)}) &bull; Sales: ${domTaxDocs + expDocCnt} invoiced</div>
+        </div>
+        <div class="kpi muted" data-tip="Company-wide Sep-2026 physical yard stock across domestic + import lots is unavailable in the source workbook.">
+          <div class="lbl">Total Live Yard Stock (All Yards)</div>
+          <div class="val">Unavailable</div>
+          <div class="note">Missing: Sep-2026 physical count &amp; 2026 local MT weights</div>
+        </div>
       </div>
+
       <div class="grid-2-eq">
         <div class="panel">
-          <h3>Imported Inventory Value by Product Category <span>IN STOCK JAN-26</span></h3>
-          <div class="p-desc">Answers: Which products hold the highest imported stock value? (Total = ${fmtAED(inStockVal)})</div>
-          ${renderHBarList(groupSum(inStockRows, r => r.product_category, "net_purchases_aed"), COLORS.purchase, 8, fmtShort, inStockVal)}
+          <h3>Physical Inventory Snapshot by Product (AED &amp; MT) <span>Received &bull; Jan-2026 Tag Only</span></h3>
+          <div class="p-desc">Strictly received lots tagged <code>IN STOCK JAN-26</code> (${inStockRows.length} lots &bull; ${fmtMT(inStockMT)} &bull; ${fmtAED(inStockVal)}). Excludes Open Purchase Orders.</div>
+          ${renderHBarList(groupSum(inStockRows, r => r.product_category, "net_purchases_aed"), COLORS.inflow, 8, fmtShort, inStockVal)}
+          <div style="margin-top:12px;padding-top:10px;border-top:1px solid #F1F5F9;">
+            <div style="font-size:11px;font-weight:700;color:#475569;margin-bottom:6px;text-transform:uppercase;">Physical Stock Tonnage by Product (MT)</div>
+            ${renderHBarList(groupSum(inStockRows, r => r.product_category, "qty_mt"), COLORS.export, 8, fmtMT, inStockMT)}
+          </div>
         </div>
         <div class="panel">
-          <h3>Imported Inventory Tonnage Distribution by Product (MT)</h3>
-          <div class="p-desc">Physical weight concentration across the ${inStockRows.length} lots tagged <code>IN STOCK JAN-26</code>.</div>
-          ${renderHBarList(groupSum(inStockRows, r => r.product_category, "qty_mt"), COLORS.export, 8, fmtMT, inStockMT)}
+          <h3>Open Purchase Orders — Ordered, Not Received <span>${openImpRows.length} Active Contracts &bull; ${fmtMT(openImpMT)}</span></h3>
+          <div class="p-desc">Strictly unreceived mill purchase orders (<code>OPEN_ORDER</code>, ${fmtAED(openImpVal)}). Excluded from physical inventory KPIs until warehouse receipt.</div>
+          ${renderHBarList(groupSum(openImpRows, r => (r.contract_key || r.document_no) + " (" + r.party_id + " • " + r.product_category + ")", "net_purchases_aed"), COLORS.warn, 8, fmtShort, openImpVal)}
+          <div class="tbl-wrap" style="margin-top:10px;"><table class="tbl">
+            <thead><tr><th>Contract</th><th>Mill Inv #</th><th>Supplier</th><th>Product</th><th>Order Date</th><th class="num">Weight (MT)</th><th class="num">Order Value (AED)</th></tr></thead>
+            <tbody>${openImpRows.map(r => `<tr>
+              <td><strong>${escHtml(r.contract_key || "—")}</strong></td><td>${escHtml(r.document_no)}</td><td>${escHtml(r.party_id)}</td>
+              <td>${escHtml(r.product_category)}</td><td>${escHtml(r.txn_date)}</td>
+              <td class="num">${fmtMT(r.qty_mt)}</td><td class="num">${fmtAED(r.net_purchases_aed)}</td>
+            </tr>`).join("") || "<tr><td colspan='7' style='text-align:center;color:#64748B;'>No open mill orders match active filters.</td></tr>"}</tbody>
+          </table></div>
         </div>
       </div>
+
       <div class="grid-2">
         <div class="panel">
           <h3>Procurement vs. Sales Demand Alignment Over Time (AED)</h3>
-          <div class="p-desc">Answers: Are purchases aligned with sales? Bulk mill arrivals in Sep-25, Jan-26 &amp; Jun-26 precede domestic/export sales waves.</div>
+          <div class="p-desc">Compares monthly procurement waves against net sales revenue to assess replenishment timing.</div>
           ${renderGroupedMonthlySvg(mAlign, [
             {label: "Steel Procurement (UAE + Mill Imports)", color: COLORS.purchase, values: mProcAed},
             {label: "Net Sales Revenue (Domestic + Export)", color: COLORS.sales, values: mSaleAed},
           ])}
         </div>
         <div class="panel">
-          <h3>Open vs. Completed Orders Breakdown</h3>
-          <div class="p-desc">Compares order completion across Import Mill Shipments and Domestic/Export Billing Documents.</div>
+          <h3>Order Fulfillment Status Breakdown (AED) <span>Separated by Operational Stage</span></h3>
+          <div class="p-desc">Clearly separates received stock snapshot from open unreceived orders and completed sales/mill flows. Analytical reference: <em>Physical Stock + Open Orders</em> = ${fmtShort(inStockVal + openImpVal)} (combines received Jan-26 snapshot with unreceived POs — do not treat as on-hand stock).</div>
           ${renderHBarList([
-            ["Completed: Domestic Tax Invoices (" + domTaxDocs + " docs)", domInvSales],
-            ["Completed: KSA Export Invoices (" + expDocCnt + " docs)", expSales],
-            ["Open / Uninvoiced: Domestic Delivery Notes (" + domDnDocs + " docs)", domDnSales],
-            ["Open Import Mill Orders (" + openImpRows.length + " contracts)", openImpVal],
-            ["Imported Stock Tagged IN STOCK JAN-26 (" + inStockRows.length + " lots)", inStockVal],
+            ["Completed Sales: UAE Tax Invoices (" + domTaxDocs + " docs)", domInvSales],
+            ["Completed Sales: KSA Exports (" + expDocCnt + " docs)", expSales],
+            ["Open Billing: Uninvoiced Delivery Notes (" + domDnDocs + " docs)", domDnSales],
+            ["Physical Stock Snapshot: IN STOCK JAN-26 (" + inStockRows.length + " lots)", inStockVal],
+            ["Open Purchase Orders: Unreceived Mill POs (" + openImpRows.length + " orders)", openImpVal],
             ["Completed / Sold Import Lots (" + compImpRows.length + " lots)", compImpVal],
           ], COLORS.sales, 6, fmtShort)}
         </div>
       </div>
+
       <div class="panel">
-        <h3>Import Lot Holding Age — Slow-Moving Stock Watchlist <span>Static Jan-26 Tag &bull; Aged to ${DATA.meta.cutoffDate}</span></h3>
-        <div class="p-desc">Lists imported lots still tagged <code>IN STOCK JAN-26</code> sorted by days since warehouse receipt (<code>received_date</code>). Note: Post-Jan 2026 local drawdowns are unrecorded in the workbook, so physical yard count verification is required.</div>
+        <h3>Physical Inventory Holding Age — Jan-26 Snapshot Watchlist <span>Static Jan-26 Tag &bull; Aged to ${DATA.meta.cutoffDate}</span></h3>
+        <div class="p-desc">Lists received imported lots tagged <code>IN STOCK JAN-26</code> sorted by days since warehouse receipt (<code>received_date</code>). Post-Jan 2026 local drawdowns are unrecorded, so physical yard count verification is required before treating any lot as slow-moving.</div>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>Mill Inv #</th><th>Contract</th><th>Supplier</th><th>Product Category</th><th>Received Date</th><th class="num">Days Held*</th><th class="num">Weight (MT)</th><th class="num">CIF Value (AED)</th></tr></thead>
           <tbody>${slowRows.map(r => `<tr>
@@ -1351,122 +1555,132 @@ function render() {
       )}`;
 
   // =========================================================================
-  // PAGE 11: BUSINESS INSIGHTS & RECOMMENDATIONS (NEW — Section 7)
+  // PAGE 11: BUSINESS INSIGHTS & ACTIONABLE RECOMMENDATIONS (5-Part Framework)
   // =========================================================================
   } else if (activePage === 11) {
-    // Dynamically derive verified figures from active filtered dataset (with portfolio fallbacks if sliced out)
     const custTop = groupSum(sales, r => r.party_id, "net_revenue_aed").filter(e => e[1] > 0);
     const supTop  = groupSum(proc, r => r.party_id, "net_purchases_aed").filter(e => e[1] > 0);
-    const top5CustPct = totSales > 0 ? (100 * custTop.slice(0,5).reduce((s,e)=>s+e[1],0) / totSales) : 0;
-    const top5SupPct  = totProc > 0 ? (100 * supTop.slice(0,5).reduce((s,e)=>s+e[1],0) / totProc) : 0;
+    const top5CustSum = custTop.slice(0, 5).reduce((s, e) => s + e[1], 0);
+    const top5SupSum  = supTop.slice(0, 5).reduce((s, e) => s + e[1], 0);
+    const top5CustPct = totSales > 0 ? (100 * top5CustSum / totSales) : 0;
+    const top5SupPct  = totProc > 0 ? (100 * top5SupSum / totProc) : 0;
     const dnDocsCnt = new Set(sales.filter(r => r.transaction_type === "Domestic Delivery Note (Uninvoiced)").map(r => r.document_no)).size;
     const dnVat = sumBy(sales.filter(r => r.transaction_type === "Domestic Delivery Note (Uninvoiced)"), "vat_aed");
     const arByCust = computeCustomerArSummary(pay, DATA.meta.cutoffDate);
-    const arBacklog = Object.values(arByCust).reduce((s,c)=>s+c.backlog, 0);
-    const arTrueOpen = Object.values(arByCust).reduce((s,c)=>s+c.trueOpen, 0);
-    const inStockVal = sumBy(proc.filter(r => r.stock_disposition === "IN STOCK JAN-26"), "net_purchases_aed");
-    const inStockMT  = sumBy(proc.filter(r => r.stock_disposition === "IN STOCK JAN-26"), "qty_mt");
-    const openMillVal = sumBy(proc.filter(r => r.stock_disposition === "OPEN_ORDER"), "net_purchases_aed");
+    const arBacklog = Object.values(arByCust).reduce((s, c) => s + c.backlog, 0);
+    const arPdc     = Object.values(arByCust).reduce((s, c) => s + c.pdc, 0);
+    const arTrueOpen = Object.values(arByCust).reduce((s, c) => s + c.trueOpen, 0);
     const expTop = groupSum(exp.filter(r => r.verified_opex_aed > 0), r => r.expense_category, "verified_opex_aed");
+    const topExpShare = totOpex > 0 && expTop[0] ? (100 * expTop[0][1] / totOpex) : 0;
+    const top3ExpShare = totOpex > 0 ? (100 * expTop.slice(0, 3).reduce((s, e) => s + e[1], 0) / totOpex) : 0;
     const slitLots = DATA.matchedLots.filter(r => r.product_category === "Hot-Rolled (HR) Coil & Slit");
-    const slitSpreadPct = sumBy(slitLots, "sell_net_aed") > 0 ? 100 * sumBy(slitLots, "gross_spread_aed") / sumBy(slitLots, "sell_net_aed") : 13.79;
+    const slitSpreadPct = sumBy(slitLots, "sell_net_aed") > 0 ? 100 * sumBy(slitLots, "gross_spread_aed") / sumBy(slitLots, "sell_net_aed") : 0;
     const contraTot = sumBy(DATA.bilateral, "offsettable_contra_volume_aed");
 
     const insights = [
       {
-        priority: "p0", badge: "P0 Immediate",
-        title: "1. Uninvoiced Delivery Notes & VAT Cutoff Exposure",
-        what: `Formal UAE Tax Invoice issuance stopped after 2026-07-30; 100% of Aug–Sep 2026 domestic dispatches (${dnDocsCnt} Delivery Notes) sit uninvoiced, and sequence SAL_DN_034 was reused on two separate shipments.`,
-        fig: `${fmtAED(domDnSales)} Net Revenue + ${fmtAED(dnVat)} unbilled 5% Output VAT (${fmtAED(domDnSales + dnVat)} gross).`,
-        why: "Carrying 6+ weeks of dispatches without Tax Invoices creates UAE FTA VAT compliance risk, delays customer cheque issuance, and risks omitted billing on duplicate sequence keys.",
-        action: "Convert all 37 Aug–Sep Delivery Notes into formal Tax Invoices immediately, enforce a 7-day DN-to-Invoice SLA, and add a UNIQUE key lock on document_no.",
+        priority: "p1", badge: "Customer Concentration",
+        title: "1. High Dependence on Top Customers",
+        finding: `Revenue is heavily concentrated in a small buyer group led by ${custTop.slice(0, 3).map(e => e[0]).join(", ") || "top accounts"}, with the top 5 buyers driving over half of filtered net sales.`,
+        evidence: `Top 5 Customers = ${fmtShare(top5CustPct)} (${fmtAED(top5CustSum)} of ${fmtAED(totSales)}); #1 buyer ${custTop[0]?.[0] || "N/A"} = ${fmtAED(custTop[0]?.[1] || 0)} (${totSales > 0 && custTop[0] ? fmtShare(100 * custTop[0][1] / totSales) : "0.0%"}).`,
+        impact: "Indicates potential revenue volatility and bargaining-power risk if a major buyer reduces orders, changes terms, or switches suppliers.",
+        action: "Consider monitoring Tier-A account retention monthly, setting formal per-customer credit limits, and evaluating customer diversification into mid-tier UAE fabricators.",
+        limitation: "Customer-level gross margin is unavailable after Jan 2026 because 77.5% of local sales omit product/MT granularity; revenue share alone does not confirm profit share.",
       },
       {
-        priority: "p0", badge: "P0 Immediate",
-        title: "2. 2025 Receivables Posting Backlog vs. Overdue Open Exposure",
-        what: "Over half of apparent unpaid 2025 AR is already marked STATUS=1 collected without cash amounts posted; meanwhile, PARTY_014 nets to AED 0 across SAL_INV_004–006 and 2026 AR is untracked.",
-        fig: `Unposted AR ${fmtAED(outAR)} = ${fmtAED(arBacklog)} STATUS=1 Backlog + AED 468,530.50 PDCs + ${fmtAED(arTrueOpen)} True Open Overdue (92.8% in PARTY_008).`,
-        why: "Unposted collections overstate 2025 bad-debt exposure by 4.15x while leaving management blind on AED 14.96M of 2026 sales collections.",
-        action: "Run a 48-hour bank-statement posting sprint for the AED 949.4k backlog, focus collections strictly on PARTY_008 & PARTY_029, and extend AR tracking to 2026 invoices.",
+        priority: "p1", badge: "Supplier Concentration",
+        title: "2. High Dependence on Major Steel Suppliers & Mills",
+        finding: `Steel procurement relies heavily on a concentrated set of overseas mills and Dubai stockists (${supTop.slice(0, 3).map(e => e[0]).join(", ") || "top suppliers"}).`,
+        evidence: `Top 5 Suppliers = ${fmtShare(top5SupPct)} (${fmtAED(top5SupSum)} of ${fmtAED(totProc)}); #1 supplier ${supTop[0]?.[0] || "N/A"} = ${fmtAED(supTop[0]?.[1] || 0)} (${totProc > 0 && supTop[0] ? fmtShare(100 * supTop[0][1] / totProc) : "0.0%"}).`,
+        impact: "Indicates potential procurement disruption, lead-time bottleneck, or pricing exposure if a primary Chinese mill or Dubai stockist tightens supply or credit.",
+        action: "Consider maintaining pre-qualified backup mills per core steel grade, benchmarking alternative sourcing quotes, and reviewing supplier credit-note return outliers (such as PARTY_003).",
+        limitation: "Mill lead times, contract payment terms, and landed-cost comparisons (freight + duty per lot) are not fully recorded across all suppliers.",
       },
       {
-        priority: "p1", badge: "P1 High Impact",
-        title: "3. Bilateral Dual-Role Trading & Cheque Float Reduction",
-        what: "8 UAE steel stockists act simultaneously as both customers and suppliers (led by PARTY_006: AED 3.88M sales vs. AED 4.38M purchases), generating AED 19.72M in gross two-way cheque flows.",
-        fig: `${fmtAED(contraTot)} (54.36%) of gross two-way settlement flow is offsettable via monthly contra statements (AED 7.75M on PARTY_006 alone).`,
-        why: "Exchanging separate gross post-dated cheques with the same counterparties ties up bank liquidity and creates asymmetric cheque-clearance risk.",
-        action: "Execute VAT-compliant monthly bilateral contra-settlement addendums with PARTY_006, PARTY_001, PARTY_014, PARTY_005, and PARTY_008.",
+        priority: "p0", badge: "Receivables",
+        title: "3. Outstanding 2025 Receivables & Unposted Collection Backlog",
+        finding: "Over half of the apparent unpaid 2025 AR balance is flagged STATUS=1 without cash amounts typed into the sheet, while true open balances cluster in two accounts (PARTY_008 & PARTY_029).",
+        evidence: `Unposted 2025 AR = ${fmtAED(outAR)}: ${fmtAED(arBacklog)} STATUS=1 Posting Backlog + ${fmtAED(arPdc)} PDCs in Hand + ${fmtAED(arTrueOpen)} True Open Overdue (PARTY_014 netted to AED 0 across SAL_INV_004–006).`,
+        impact: "Indicates potential cash collection pressure on true open invoices and ledger distortion that could overstate bad-debt exposure until STATUS=1 receipts are posted.",
+        action: "Investigate and post the STATUS=1 bank receipts immediately, prioritize overdue collection monitoring on PARTY_008 & PARTY_029, and extend AR aging tracking to 2026 invoices.",
+        limitation: "The source AR sub-ledger covers 2025 domestic invoices only; collection status for AED 14.96M in 2026 sales and AED 6.81M in KSA exports is not recorded.",
       },
       {
-        priority: "p1", badge: "P1 High Impact",
-        title: "4. Customer & Supplier Concentration Risk",
-        what: `A small core of counterparties drives most activity: Top 5 customers (${custTop.slice(0,5).map(e=>e[0]).join(", ")}) and Top 5 suppliers (${supTop.slice(0,5).map(e=>e[0]).join(", ")}) dominate current volume.`,
-        fig: `Top 5 Customer Concentration = ${fmtShare(top5CustPct)} | Top 5 Supplier Concentration = ${fmtShare(top5SupPct)} (Top 12 Customers = 79.21% unfiltered).`,
-        why: "Losing either a top customer (PARTY_006 or PARTY_064) or a primary Chinese mill (PARTY_067 or PARTY_070) would immediately disrupt >15–20% of revenue or supply.",
-        action: "Establish per-account credit limits on Tier-A buyers, diversify UAE mid-tier fabrication accounts, and maintain at least 2 backup mill contracts per core steel grade.",
+        priority: "p1", badge: "Inventory & POs",
+        title: "4. Physical Stock Snapshot vs. Open Purchase Order Exposure",
+        finding: `Received imported stock tagged IN STOCK JAN-26 (${physInvLots} lots) and unreceived open mill purchase orders (${openPoCount} contracts) represent two distinct working-capital stages.`,
+        evidence: `Physical Inventory Snapshot (Jan-26) = ${fmtAED(physInvVal)} (${fmtMT(physInvMT)}, ${physInvLots} lots) | Open Purchase Orders (Not Received) = ${fmtAED(openPoVal)} (${fmtMT(openPoMT)}, ${openPoCount} orders) | Open Mill Payables = ${fmtAED(impApOpen)}.`,
+        impact: "Indicates potential working-capital lock-up across aging received cargo and upcoming USD settlement obligations on ordered material, requiring separate operational controls.",
+        action: "Investigate actual physical yard balances via a coil-by-coil count to refresh the Jan-26 snapshot, monitor stock holding age, and align open PO delivery/wire schedules with expected sales inflows.",
+        limitation: "IN STOCK JAN-26 is a static source-data snapshot without post-Jan local drawdowns, and domestic yard stock quantities are absent; Open POs are not available physical inventory.",
       },
       {
-        priority: "p1", badge: "P1 Margin Mix",
-        title: "5. Processed Coil Slitting vs. Commodity Sheet Spreads",
-        what: "Across 32 exact-tonnage matched back-to-back physical lots (569.18 MT), slitted HR Coil generated 51% of total gross trading dollars on just 27% of tonnage, while plain sheet resales ran razor-thin.",
-        fig: `HR Coil & Slit: +${slitSpreadPct.toFixed(2)}% gross (+AED 340/MT; ~11.9% after ~AED 47/MT slitting) vs. HR Sheet +1.42% & GI Turns +3.67% (SAL_INV_005 at 0.00%).`,
-        why: "Unprocessed 1.4%–3.7% resales consume the same 30–90 day credit float with minimal cushion for local freight and commissions.",
-        action: "Prioritize master coil imports for custom-width Jebel Ali slitting and enforce a 5% minimum gross-margin floor with director approval for at-cost exceptions.",
+        priority: "p2", badge: "Expenses",
+        title: "5. Operating Expense Drivers & Recording Timing Patterns",
+        finding: `Tracked operating costs are led by ${expTop[0]?.[0] || "Payroll & Salaries"}, ${expTop[1]?.[0] || "Sales Commissions"}, and ${expTop[2]?.[0] || "Domestic & Port Freight"}, after removing misclassified customs cargo base & vehicle CapEx.`,
+        evidence: `Verified OpEx = ${fmtAED(totOpex)} (${totSales > 0 ? (100 * totOpex / totSales).toFixed(2) : "0.00"}% of Net Sales); Top Category = ${expTop[0]?.[0] || "N/A"} (${fmtAED(expTop[0]?.[1] || 0)}, ${fmtShare(topExpShare)}); Top 3 Categories = ${fmtShare(top3ExpShare)}.`,
+        impact: "Lump-sum cash-basis posting creates visible monthly spikes (e.g., Feb payroll & Apr commissions), which can distort month-over-month cost reviews if treated as recurring run-rate increases.",
+        action: "Consider reviewing unusually high monthly expense entries (commissions, freight, clearing), separating accrual periods from payment dates, and maintaining strict GL separation from CapEx/pass-through customs base.",
+        limitation: "Warehouse/office rent, equipment depreciation, and certain bank/FX charges are not fully captured in the workbook; payroll is aggregated under PAYROLL_POOL.",
       },
       {
-        priority: "p1", badge: "P1 Inventory",
-        title: "6. Imported Inventory Capital Lock-Up & Open USD Mill Payables",
-        what: "75.1% of imported mill steel carries static IN STOCK JAN-26 or OPEN_ORDER tags, while USD 685.7k (AED 2.52M) remains due on two June 2026 PARTY_070 HR Coil contracts.",
-        fig: `IN STOCK JAN-26 = ${fmtAED(inStockVal)} (${fmtMT(inStockMT)}) + OPEN_ORDER = ${fmtAED(openMillVal)} (Combined AED 11.60M).`,
-        why: "Hard USD mill wires must be funded upfront/on arrival while post-January domestic sales omitted MT weights, breaking lot-level inventory tracking.",
-        action: "Perform a physical coil-by-coil stock count linking mill lot numbers to dispatches, and earmark customer collections against PARTY_070's USD 685.7k balance.",
+        priority: "p0", badge: "Billing Controls",
+        title: "6. Uninvoiced Delivery Notes & Sequence Reuse Risk",
+        finding: `Formal UAE Tax Invoice entries stopped after 2026-07-30; ${dnDocsCnt} Aug–Sep 2026 dispatches sit as uninvoiced Delivery Notes, and ID SAL_DN_034 appears on two separate shipments.`,
+        evidence: `Uninvoiced Delivery Notes = ${fmtAED(domDnSales)} net + ${fmtAED(dnVat)} unbilled 5% Output VAT (${fmtAED(domDnSales + dnVat)} gross across ${dnDocsCnt} DNs).`,
+        impact: "Indicates potential UAE VAT cutoff compliance risk, delayed customer payment cycles, and billing omission risk on reused document numbers.",
+        action: "Investigate billing queue bottlenecks to convert pending Delivery Notes into Tax Invoices, consider a 7-day DN-to-Invoice SLA, and enforce unique document sequence locks.",
+        limitation: "Formal Tax Invoices may have been issued in an external accounting system after the 2026-09-15 workbook cutoff; reconciliation against the live VAT return is required.",
       },
       {
-        priority: "p2", badge: "P2 Strategic",
-        title: "7. KSA Export Halt After Jan 2026 & Expense Structure Drivers",
-        what: `KSA overland exports dropped from AED 5.22M (62.9% of 2025 sales) to AED 0 from Feb–Sep 2026 while domestic sales grew 4.34x. Verified OpEx is led by ${expTop[0]?.[0] || "Payroll & Salaries"} and Direct Logistics.`,
-        fig: `Verified OpEx = ${fmtAED(totOpex)} (${totSales>0?(100*totOpex/totSales).toFixed(2):"0.00"}% of sales); Top Category = ${expTop[0]?.[0] || "N/A"} (${fmtAED(expTop[0]?.[1] || 0)}).`,
-        why: "The workbook does not record whether KSA exports stopped intentionally or due to commercial friction; meanwhile cash-basis recording caused artificial Feb payroll & Apr commission spikes.",
-        action: "Validate Riyadh netback profitability (after AED 65.6k freight) to decide on re-engaging PARTY_064 & PARTY_061, and record payroll/commissions by accrual month.",
+        priority: "p1", badge: "Working Capital",
+        title: "7. Bilateral Dual-Role Trading & Contra-Netting Opportunity",
+        finding: "Eight UAE steel stockists appear simultaneously as both customers and suppliers (led by PARTY_006 and PARTY_001), generating substantial two-way settlement flows.",
+        evidence: `Offsettable Bilateral Contra Volume = ${fmtAED(contraTot)} (54.36% of AED 19.72M gross two-way trading flow across 8 dual-role partners).`,
+        impact: "Exchanging separate gross cheques with the same trading partners indicates avoidable bank liquidity tie-up and cheque-clearance risk.",
+        action: "Consider evaluating VAT-compliant monthly bilateral contra-settlement agreements with top dual-role accounts to settle net residual balances.",
+        limitation: "Contra-netting feasibility requires mutual counterparty consent, legal/VAT tax-invoice compliance review, and alignment of invoice maturity dates.",
       },
       {
-        priority: "p2", badge: "P2 Quality & Controls",
-        title: "8. Supplier Return Outlier (PARTY_003) & Data Granularity Collapse",
-        what: "PARTY_003 caused 76.3% of all purchase credit notes (8.12% return rate vs. 0.71% on PARTY_001 and 0% on 26 other suppliers), and 77.5% of domestic sales omit item/MT weights after Jan 2026.",
-        fig: "PARTY_003 CNs = AED 72,359.40 (36.29 MT returned) | Post-Jan unitemized domestic sales = AED 12.86M (101 lines).",
-        why: "Heavy steel returns incur unrecovered crane/freight losses, while missing 2026 weights prevent perpetual inventory and shrinkage monitoring.",
-        action: "Require Mill Test Certificates prior to offloading PARTY_003 deliveries, set a 14-day customer return cutoff, and mandate qty_mt & product_category in ERP entry.",
+        priority: "p2", badge: "Margin & Trade Mix",
+        title: "8. Coil Slitting Spreads & Post-Jan KSA Export Halt",
+        finding: "Across 32 exact-weight matched physical lots, slitted HR Coil generated notably wider gross trading spreads than commodity sheet/GI turns, while KSA exports dropped to AED 0 after Jan 2026.",
+        evidence: `Matched HR Coil & Slit gross spread = +${slitSpreadPct.toFixed(2)}% (+AED 340/MT; ~11.9% after ~AED 47/MT slitting) vs. HR Sheet +1.42% & GI +3.67% (SAL_INV_005 at 0.00%); KSA Exports = AED 0 from Feb–Sep 2026.`,
+        impact: "Suggests processed coil slitting may deliver stronger unit economics per dirham of credit float than plain commodity resales; the export stop requires commercial review.",
+        action: "Consider analyzing netback profitability across slitted coil vs. commodity resales and investigating whether the KSA export halt was strategic or driven by demand/logistics friction.",
+        limitation: "Matched-lot spreads cover 32 exact-tonnage transactions (569.18 MT) only and exclude unrecorded overheads; workbook does not document the business reason for halting exports.",
       },
     ];
 
     root.innerHTML = `
       <div class="section-hdr">
         <div>
-          <h2>Executive Business Insights &amp; Management Recommendations</h2>
-          <div class="sub">Automatically computed from verified data (updates dynamically with active slicers; zero unsupported causal claims).</div>
+          <h2>Business Insights &amp; Actionable Management Recommendations</h2>
+          <div class="sub">Structured 5-part analytical findings (Finding &bull; Evidence &bull; Business Impact &bull; Suggested Action &bull; Data Limitation) computed dynamically from verified data.</div>
         </div>
       </div>
       <div class="insight-grid">
         ${insights.map(ins => `
           <article class="insight-card ${ins.priority}">
-            <h4><span>${escHtml(ins.title)}</span><span class="pill ${ins.priority==="p0"?"pill-bad":(ins.priority==="p1"?"pill-warn":"pill-info")}">${ins.badge}</span></h4>
-            <div class="insight-row"><strong>1. What Happened:</strong> ${escHtml(ins.what)}</div>
-            <div class="insight-fig"><strong>2. Supporting Figure:</strong> ${escHtml(ins.fig)}</div>
-            <div class="insight-row"><strong>3. Why It Matters:</strong> ${escHtml(ins.why)}</div>
-            <div class="insight-row"><strong>4. Recommended Action:</strong> ${escHtml(ins.action)}</div>
+            <h4><span>${escHtml(ins.title)}</span><span class="pill ${ins.priority==="p0"?"pill-bad":(ins.priority==="p1"?"pill-warn":"pill-info")}">${escHtml(ins.badge)}</span></h4>
+            <div class="insight-row"><strong>Finding:</strong> ${escHtml(ins.finding)}</div>
+            <div class="insight-fig"><strong>Evidence:</strong> ${escHtml(ins.evidence)}</div>
+            <div class="insight-row"><strong>Business Impact:</strong> ${escHtml(ins.impact)}</div>
+            <div class="insight-row"><strong>Suggested Action:</strong> ${escHtml(ins.action)}</div>
+            <div class="insight-lim"><strong>Data Limitation:</strong> ${escHtml(ins.limitation)}</div>
           </article>`).join("")}
       </div>
       <div class="panel">
-        <h3>Unavailable KPIs &amp; Missing Source Data Transparency Matrix</h3>
-        <div class="p-desc">Per strict financial analytics governance, the metrics below are intentionally NOT fabricated because required accounting fields are absent from the workbook.</div>
+        <h3>Unavailable KPIs, Analytical Caveats &amp; Privacy Transparency Matrix</h3>
+        <div class="p-desc">Metrics below are intentionally NOT fabricated because required accounting fields are absent from the source workbook. Direct identifiers have been removed and screened via automated pattern checks, though automated checks cannot guarantee complete immunity against indirect re-identification.</div>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>Unavailable KPI / Metric</th><th>Missing Data Fields Required</th><th>Honest Alternative Provided in Dashboard</th></tr></thead>
           <tbody>
-            <tr><td><strong>Company-Wide Gross Profit &amp; Net Profit</strong></td><td>Opening/closing physical inventory count, full COGS by lot, warehouse/office rent, depreciation, bank/FX fees, tax provision</td><td>Matched back-to-back physical trading spread (<code>+7.40%</code> across 32 exact-weight lots; <code>+13.79%</code> on slitted HR Coil)</td></tr>
-            <tr><td><strong>Total Physical Inventory Value &amp; Qty (Sep 2026)</strong></td><td>Perpetual domestic stock ledger, physical yard count, and item/MT weights on Feb–Sep 2026 local sales (77.5% summary-only)</td><td>Imported cargo stock snapshot (<code>IN STOCK JAN-26</code>: AED 6.84M / 3,214.4 MT) + Open Mill Orders (AED 4.76M)</td></tr>
-            <tr><td><strong>2026 Receivables &amp; Payables Aging</strong></td><td>2026 domestic AR ledger, KSA export AR ledger, 2026 local AP ledger, and contractual due dates on open mill contracts</td><td>Complete due-date aging for 2025 AR/AP (with As-Of Date toggle) + mill-invoice-date aging for open Jun-2026 contracts</td></tr>
-            <tr><td><strong>Complete Accounting Cash Flow Statement</strong></td><td>2026 customer cash collections (on AED 20.18M sales), 2026 local supplier cash disbursements, opening bank balance, equity/debt</td><td>Recorded Payment Movements analysis (Page 10) clearly separating verified inflows/outflows from GAAP cash flow</td></tr>
-            <tr><td><strong>Individual Employee Salary Breakdown</strong></td><td>Intentionally anonymized under privacy governance (Option A)</td><td>Company-wide aggregated <code>PAYROLL_POOL</code> trend (AED 360,000 total)</td></tr>
+            <tr><td><strong>Company-Wide Gross Profit &amp; Net Profit</strong></td><td>Opening/closing physical inventory count, full COGS by lot, warehouse/office rent, depreciation, bank/FX fees, tax provision</td><td>Matched back-to-back physical trading spread (<code>+7.40%</code> across 32 exact-weight lots; <code>+13.79%</code> on slitted HR Coil); Sales &minus; Purchases is never shown as profit</td></tr>
+            <tr><td><strong>Total Live Physical Inventory (Sep 2026)</strong></td><td>Perpetual domestic stock ledger, Sep-2026 physical yard count, and item/MT weights on Feb–Sep 2026 local sales (77.5% summary-only)</td><td>Strictly separated <strong>Physical Inventory Snapshot</strong> (<code>IN STOCK JAN-26</code>: AED 6.84M / 3,214.4 MT, 9 lots) vs. <strong>Open Purchase Orders</strong> (AED 4.76M / 2,210.1 MT, 2 orders)</td></tr>
+            <tr><td><strong>2026 Receivables &amp; Payables Aging</strong></td><td>2026 domestic AR ledger, KSA export AR ledger, 2026 local AP ledger, and contractual due dates on open mill contracts</td><td>Due-date aging for available 2025 domestic AR/AP (with As-Of Date toggle) + separate mill-invoice-date aging for open Jun-2026 contracts</td></tr>
+            <tr><td><strong>Complete Accounting Cash Flow Statement</strong></td><td>2026 customer cash collections (on AED 20.18M sales), 2026 local supplier cash disbursements, opening bank balance, equity/debt</td><td>Recorded Payment Movements analysis (Page 10) clearly distinguished from a complete accounting cash flow statement</td></tr>
+            <tr><td><strong>Individual Employee Salary Breakdown</strong></td><td>Direct personal identifiers removed under privacy governance</td><td>Company-wide aggregated <code>PAYROLL_POOL</code> trend (AED 360,000 total); automated pattern checks completed (cannot guarantee complete protection against re-identification)</td></tr>
           </tbody>
         </table></div>
       </div>`;
