@@ -195,6 +195,8 @@ def main() -> None:
         "origin_region": pur_lines["supplier_emirate"],
         "product_category": pur_lines["product_category"],
         "stock_disposition": "DOMESTIC_STOCK_OR_RESALE",
+        "cargo_status": "DOMESTIC_LOCAL",
+        "received_date": None,
         "qty_mt": pur_lines["qty_mt"],
         "native_currency": "AED",
         "net_native_amount": pur_lines["net_amount_aed"],
@@ -215,6 +217,8 @@ def main() -> None:
         "origin_region": pur_cns["supplier_emirate"],
         "product_category": pur_cns["product_category"],
         "stock_disposition": "RETURNED_TO_SUPPLIER",
+        "cargo_status": "RETURNED",
+        "received_date": None,
         "qty_mt": -pur_cns["qty_mt"],
         "native_currency": "AED",
         "net_native_amount": -pur_cns["net_credit_aed"],
@@ -235,6 +239,8 @@ def main() -> None:
         "origin_region": imp_ships["origin_country"],
         "product_category": imp_ships["product_category"],
         "stock_disposition": imp_ships["stock_disposition_tag"],
+        "cargo_status": imp_ships["cargo_status"],
+        "received_date": imp_ships["received_date"],
         "qty_mt": imp_ships["qty_mt"],
         "native_currency": "USD",
         "net_native_amount": imp_ships["inv_value_usd"],
@@ -293,6 +299,7 @@ def main() -> None:
         "txn_date": ar["receipt_date"].fillna(ar["inv_date"]),
         "inv_date": ar["inv_date"],
         "due_date": ar["due_date"],
+        "has_contractual_due_date": 1,
         "flow_type": "Customer Receivable (2025 AR)",
         "subledger": "2025 Domestic AR",
         "party_id": ar["customer_party_id"],
@@ -312,6 +319,7 @@ def main() -> None:
         "txn_date": ap["cheque_date"].fillna(ap["inv_date"]),
         "inv_date": ap["inv_date"],
         "due_date": ap["due_date"],
+        "has_contractual_due_date": 1,
         "flow_type": "Supplier Payable (2025 Domestic AP)",
         "subledger": "2025 AP - " + ap["source_ledger"],
         "party_id": ap["supplier_party_id"],
@@ -331,6 +339,7 @@ def main() -> None:
         "txn_date": imp_pays["payment_date"],
         "inv_date": imp_pays["payment_date"],
         "due_date": imp_pays["payment_date"],
+        "has_contractual_due_date": 0,
         "flow_type": "Supplier Payment (Overseas Mill USD Wire)",
         "subledger": "Import Mill USD Wires",
         "party_id": imp_pays["supplier_party_id"],
@@ -346,15 +355,17 @@ def main() -> None:
 
     # 7d. Overseas Mill Open Contract Balances (Contract header minus wired payments)
     paid_by_cnt = imp_pays.groupby("contract_key", as_index=False)["payment_aed_peg"].sum()
-    cnt_bal = imp_cnt.merge(paid_by_cnt, on="contract_key", how="left")
+    last_ship_dt = imp_ships.groupby("contract_key", as_index=False)["inv_date"].max().rename(columns={"inv_date": "mill_inv_date"})
+    cnt_bal = imp_cnt.merge(paid_by_cnt, on="contract_key", how="left").merge(last_ship_dt, on="contract_key", how="left")
     cnt_bal["payment_aed_peg"] = cnt_bal["payment_aed_peg"].fillna(0.0)
     cnt_bal["open_aed"] = (cnt_bal["contract_value_aed_peg"] - cnt_bal["payment_aed_peg"]).round(2)
     cnt_open = cnt_bal[cnt_bal["open_aed"].abs() > 0.01].copy()
     fpb_imp_open = pd.DataFrame({
         "payment_fact_id": ["IMPOPEN_" + str(i + 1) for i in range(len(cnt_open))],
-        "txn_date": cnt_open["contract_date"].fillna("2026-06-01"),
-        "inv_date": cnt_open["contract_date"].fillna("2026-06-01"),
-        "due_date": cnt_open["contract_date"].fillna("2026-06-01"),
+        "txn_date": cnt_open["mill_inv_date"].fillna(cnt_open["contract_date"]).fillna("2026-06-01"),
+        "inv_date": cnt_open["mill_inv_date"].fillna(cnt_open["contract_date"]).fillna("2026-06-01"),
+        "due_date": None,
+        "has_contractual_due_date": 0,
         "flow_type": "Supplier Payable (Open Import Contract)",
         "subledger": "Import Mill Open Contracts",
         "party_id": cnt_open["supplier_party_id"],
@@ -376,6 +387,7 @@ def main() -> None:
         "txn_date": expn["payment_date"].fillna(expn["expense_date"]),
         "inv_date": expn["expense_date"],
         "due_date": expn["expense_date"],
+        "has_contractual_due_date": 0,
         "flow_type": "SG&A & Payroll Disbursement",
         "subledger": "Operating Expenses Register",
         "party_id": expn["payee_anonymized_id"],

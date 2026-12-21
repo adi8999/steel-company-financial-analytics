@@ -77,6 +77,7 @@ in
 //     {"procurement_channel", type text}, {"party_id", type text},
 //     {"origin_country", type text}, {"origin_region", type text},
 //     {"product_category", type text}, {"stock_disposition", type text},
+//     {"cargo_status", type text}, {"received_date", type date},
 //     {"qty_mt", type number}, {"native_currency", type text},
 //     {"net_native_amount", Currency.Type}, {"net_purchases_aed", Currency.Type},
 //     {"input_vat_aed", Currency.Type}, {"gross_purchases_aed", Currency.Type},
@@ -96,7 +97,8 @@ in
 // [Query 7: fact_payments_and_balances]
 // fnLoadCsv("fact_payments_and_balances.csv", {
 //     {"payment_fact_id", type text}, {"txn_date", type date}, {"inv_date", type date},
-//     {"due_date", type date}, {"flow_type", type text}, {"subledger", type text},
+//     {"due_date", type date}, {"has_contractual_due_date", Int64.Type},
+//     {"flow_type", type text}, {"subledger", type text},
 //     {"party_id", type text}, {"document_no", type text}, {"payment_method", type text},
 //     {"settlement_status", type text}, {"billed_obligation_aed", Currency.Type},
 //     {"payments_received_aed", Currency.Type}, {"payments_made_aed", Currency.Type},

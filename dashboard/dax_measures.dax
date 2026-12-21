@@ -288,3 +288,159 @@ CALCULATE (
 Outstanding Payables (Combined AED) =
 SUM ( fact_payments_and_balances[outstanding_payable_aed] )
 // Unfiltered Benchmark: AED 3,659,424.76 (AED 1,141,297.46 2025 Domestic AP + AED 2,518,127.30 Open Import Contracts)
+
+
+// ============================================================================
+// FOLDER 5: ENHANCED BI MEASURES (Pages 7-11: Inventory, Aging, Concentration,
+//           Matched-Window YoY Growth & Recorded Cash Movements)
+// ============================================================================
+
+Imported Material In Stock Value (Jan-26 Snapshot AED) =
+CALCULATE (
+    SUM ( fact_procurement_unified[net_purchases_aed] ),
+    fact_procurement_unified[stock_disposition] = "IN STOCK JAN-26"
+)
+// Unfiltered Benchmark: AED 6,841,881.46 (3,214.388 MT across 9 Chinese mill shipments; static Jan-26 tag)
+
+Imported Material In Stock Tonnage (MT) =
+CALCULATE (
+    SUM ( fact_procurement_unified[qty_mt] ),
+    fact_procurement_unified[stock_disposition] = "IN STOCK JAN-26"
+)
+// Unfiltered Benchmark: 3,214.388 MT
+
+Open Import Mill Orders Value (AED Peg) =
+CALCULATE (
+    SUM ( fact_procurement_unified[net_purchases_aed] ),
+    fact_procurement_unified[stock_disposition] = "OPEN_ORDER"
+)
+// Unfiltered Benchmark: AED 4,759,749.02 (2,210.060 MT across 2 Jun-2026 HR Coil contracts)
+
+Completed Import Shipments Value (AED Peg) =
+CALCULATE (
+    SUM ( fact_procurement_unified[net_purchases_aed] ),
+    fact_procurement_unified[stock_disposition] IN { "SOLD", "RECEIVED_UNSPECIFIED" }
+)
+// Unfiltered Benchmark: AED 3,847,327.22 (6 completed shipments)
+
+Prior Year Equivalent Window Net Sales (May-Aug 2025 AED) =
+CALCULATE (
+    [Total Net Sales (AED)],
+    dim_calendar[year_month] IN { "2025-05", "2025-06", "2025-07", "2025-08" }
+)
+// Unfiltered Benchmark: AED 672,832.53 (4 exact full calendar months overlapping with 2026)
+
+Current Year Equivalent Window Net Sales (May-Aug 2026 AED) =
+CALCULATE (
+    [Total Net Sales (AED)],
+    dim_calendar[year_month] IN { "2026-05", "2026-06", "2026-07", "2026-08" }
+)
+// Unfiltered Benchmark: AED 5,186,394.12
+
+YoY Sales Growth % (Equivalent May-Aug Window) =
+VAR PY = [Prior Year Equivalent Window Net Sales (May-Aug 2025 AED)]
+VAR CY = [Current Year Equivalent Window Net Sales (May-Aug 2026 AED)]
+RETURN
+    IF ( PY > 0, DIVIDE ( CY - PY, PY ) )
+// Unfiltered Benchmark: +670.83% (compares identical 4 full months; avoids partial Sep 2026 bias!)
+
+YoY Procurement Growth % (Equivalent May-Aug Window) =
+VAR PY =
+    CALCULATE (
+        [Total Steel Procurement (AED)],
+        dim_calendar[year_month] IN { "2025-05", "2025-06", "2025-07", "2025-08" }
+    )
+VAR CY =
+    CALCULATE (
+        [Total Steel Procurement (AED)],
+        dim_calendar[year_month] IN { "2026-05", "2026-06", "2026-07", "2026-08" }
+    )
+RETURN
+    IF ( PY > 0, DIVIDE ( CY - PY, PY ) )
+// Unfiltered Benchmark: +307.05%
+
+YoY Verified OpEx Growth % (Equivalent May-Aug Window) =
+VAR PY =
+    CALCULATE (
+        [Total Verified OpEx (AED)],
+        dim_calendar[year_month] IN { "2025-05", "2025-06", "2025-07", "2025-08" }
+    )
+VAR CY =
+    CALCULATE (
+        [Total Verified OpEx (AED)],
+        dim_calendar[year_month] IN { "2026-05", "2026-06", "2026-07", "2026-08" }
+    )
+RETURN
+    IF ( PY > 0, DIVIDE ( CY - PY, PY ) )
+// Unfiltered Benchmark: +535.81%
+
+Top 5 Customer Concentration % =
+VAR Top5Sales =
+    SUMX (
+        TOPN (
+            5,
+            FILTER ( ALLSELECTED ( dim_counterparty ), dim_counterparty[is_customer] = 1 ),
+            [Total Net Sales (AED)], DESC
+        ),
+        [Total Net Sales (AED)]
+    )
+RETURN
+    DIVIDE ( Top5Sales, [Total Net Sales (AED)] )
+// Unfiltered Benchmark: 53.88% (triggers High Concentration Risk Warning >= 50%)
+
+Top 5 Supplier Concentration % =
+VAR Top5Spend =
+    SUMX (
+        TOPN (
+            5,
+            FILTER (
+                ALLSELECTED ( dim_counterparty ),
+                dim_counterparty[is_domestic_supplier] = 1 || dim_counterparty[is_overseas_supplier] = 1
+            ),
+            [Total Steel Procurement (AED)], DESC
+        ),
+        [Total Steel Procurement (AED)]
+    )
+RETURN
+    DIVIDE ( Top5Spend, [Total Steel Procurement (AED)] )
+// Unfiltered Benchmark: 75.84% (triggers Severe Supplier Concentration Risk Warning >= 60%)
+
+Overdue 2025 AR (As of 2026-09-15 Cutoff AED) =
+CALCULATE (
+    [True Open Unpaid 2025 AR (Net Customer Exposure AED)],
+    fact_payments_and_balances[due_date] < DATE ( 2026, 9, 15 )
+)
+// Unfiltered Benchmark: AED 450,829.47 (100% of true open 2025 AR is >90 days overdue as of 2026-09-15)
+
+Overdue 2025 Domestic AP (As of 2026-09-15 Cutoff AED) =
+CALCULATE (
+    SUM ( fact_payments_and_balances[outstanding_payable_aed] ),
+    fact_payments_and_balances[has_contractual_due_date] = 1,
+    fact_payments_and_balances[due_date] < DATE ( 2026, 9, 15 ),
+    fact_payments_and_balances[outstanding_payable_aed] > 0
+)
+// Unfiltered Benchmark: AED 1,141,297.46 (includes AED 71,361.85 issued cheques with unposted amounts)
+
+Recorded Supplier Payment Outflows (AED) =
+CALCULATE (
+    SUM ( fact_payments_and_balances[payments_made_aed] ),
+    fact_payments_and_balances[flow_type] IN {
+        "Supplier Payable (2025 Domestic AP)",
+        "Supplier Payment (Overseas Mill USD Wire)"
+    }
+)
+// Unfiltered Benchmark: AED 15,640,611.46
+
+Recorded Cash SG&A Outflows (AED) =
+CALCULATE (
+    SUM ( fact_payments_and_balances[payments_made_aed] ),
+    fact_payments_and_balances[flow_type] = "SG&A & Payroll Disbursement"
+)
+// Unfiltered Benchmark: AED 552,746.00
+
+Net Recorded Cash Movement (Partial Sub-Ledgers Only AED) =
+[Total Payments Received (2025 AR Posted AED)]
+    - [Recorded Supplier Payment Outflows (AED)]
+    - [Recorded Cash SG&A Outflows (AED)]
+// Unfiltered Benchmark: -AED 14,831,271.82
+// WARNING: Recorded payment activity ONLY — NOT a complete cash flow statement (excludes 2026 customer receipts & 2026 local AP!)

@@ -121,3 +121,22 @@ erDiagram
 | **Sales Transaction Type** | `fact_sales_unified[transaction_type]` | **Pages 1, 2, 5** | Isolates `Tax Invoice`, `Uninvoiced Delivery Note`, `Credit Note`, or `KSA Export` |
 | **Procurement Channel** | `fact_procurement_unified[procurement_channel]` | **Pages 1, 3, 5** | Toggles `Domestic Stockist (UAE)` vs. `Overseas Direct Import` |
 | **Settlement Sub-Ledger** | `fact_payments_and_balances[subledger]` | **Page 6** | Toggles `2025 Domestic AR`, `2025 AP`, `Import Mill USD Wires`, and `Operating Expenses` |
+
+
+---
+
+## 5. Phase 7 Enhancement: 5 Advanced BI Pages (Pages 7–11) & MoM/YoY Upgrades
+
+To elevate the dashboard from a 6-page core reporting pack into an **11-page executive analytics suite**, the following enhancements were added to [interactive_powerbi_preview.html](file:///Users/aditya/End-to-End%20Steel%20Company%20Business%20&%20Financial%20Performance%20Analytics/dashboard/interactive_powerbi_preview.html), [dax_measures.dax](file:///Users/aditya/End-to-End%20Steel%20Company%20Business%20&%20Financial%20Performance%20Analytics/dashboard/dax_measures.dax) (`46` total measures), and `dashboard/powerbi_model/*.csv`:
+
+### Cross-Cutting Upgrades (Pages 1–11)
+- **From–To Month Date-Range Slicers:** Upgraded single-month selection to full `From Month` / `To Month` range filtering alongside `Year`, `Product Category`, `Counterparty`, and `Channel / Stream`.
+- **Safe MoM & Matched-Window YoY Growth Strips (Pages 2–5):** Added latest full-month MoM Growth %, explicit **Partial Sep-2026 (15-day) Warning Cards**, and equivalent full-month YoY comparisons (`May–Aug 2026 vs. May–Aug 2025` for Sales `+670.8%`, Procurement `+307.1%`, Imports; `Apr–Aug` for Verified OpEx `+717.0%`; `Jun–Aug` for KSA Exports `-100.0%`).
+- **Custom Floating Hover Tooltips & Searchable Transaction Drill-Down Tables:** Added interactive tooltips across all SVG bars/lines and searchable transaction tables on Pages 2, 3, 4, 7, 8, and 10.
+
+### New Pages Specification (Pages 7–11)
+- **Page 7 — Inventory & Order Analysis:** Tracks verified **Imported Material Still in Stock (`IN STOCK JAN-26`: `AED 6.84M` / `3,214.4 MT` across 4 steel categories)**, **Open Mill Orders (`2` contracts / `AED 4.76M` / `2,210.1 MT`)** vs. **Completed Mill Shipments (`6` lots / `AED 3.85M`)**, Domestic Billing Pipeline (`106` Tax Inv vs. `37` Open Uninvoiced DNs vs. `15` Voided), Procurement-vs-Sales Alignment over time, and Import Lot Holding Age (`received_date`). Displays explicit **Missing-Data Disclosures** for unavailable Total Company Physical Stock and Perpetual SKU Turnover.
+- **Page 8 — Receivables & Payables (Due-Date Aging):** Implements standard **`0–30`, `31–60`, `61–90`, and `Above 90 Days`** aging buckets with an interactive **As-Of Date Toggle** (`2026-09-15 Cutoff`, `2026-03-31 Q1-26 Close`, `2025-12-31 YE-25`), automatically netting `PARTY_014` to `AED 0`, separating `STATUS=1` posting backlog (`AED 949.4k`) from true open overdue AR (`AED 450.8k`), and clearly labeling Open Jun-2026 Import Mill contracts (`\$685.7k`) as aged by mill invoice date (no contractual due date recorded).
+- **Page 9 — Customer & Supplier Concentration:** Displays **Top 10 Customers & Top 10 Suppliers** with `%` share, **Top 5 Concentration %** (`53.9%` Customers / `75.8%` Suppliers) with automatic **Concentration Risk Warning Banners**, Gini & HHI, **Monthly Sales Trends (Top 5 Customers Multi-Line Chart)**, and **Declining vs. Dormant Customers (`2026 vs. 2025`)**.
+- **Page 10 — Cash Flow Analysis (Recorded Payment Movements Only):** Summarizes Recorded Customer Inflows (`AED 1.36M`), Recorded Supplier Outflows (`AED 15.64M`), Other Recorded Cash Expenses (`AED 552.7k`), Net Recorded Cash Movement (`-AED 14.83M`), Monthly Inflow vs. Outflow bars, Payment Method breakdown, and a prominent banner distinguishing **Recorded Payment Activity** from a complete accounting Cash Flow Statement.
+- **Page 11 — Business Insights & Recommendations:** Dynamically renders **8 data-backed insight cards** in the 4-part executive format (*What Happened / Supporting Figure / Why It Matters / Recommended Action*) plus an **Unavailable KPIs & Missing Data Transparency Matrix**.
