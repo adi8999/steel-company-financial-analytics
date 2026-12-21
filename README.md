@@ -1,6 +1,10 @@
 # End-to-End Steel Company Business & Financial Performance Analytics
 
+[![Live Interactive 6-Page BI Dashboard](https://img.shields.io/badge/Live%20Interactive%20Dashboard-6--Page%20BI%20Preview-0284C7?style=for-the-badge&logo=powerbi&logoColor=white)](https://adi8999.github.io/steel-company-financial-analytics/dashboard/interactive_powerbi_preview.html) [![Jupyter EDA Notebook](https://img.shields.io/badge/Python%20EDA%20Notebook-8%20Charts%20Inline-0D9488?style=for-the-badge&logo=jupyter&logoColor=white)](notebooks/01_exploratory_data_analysis.ipynb) [![MySQL 8.0 Schema](https://img.shields.io/badge/MySQL%208.0-18%20Tables%20%C2%B7%2014%20Queries-4F46E5?style=for-the-badge&logo=mysql&logoColor=white)](sql/03_analytical_queries_mysql.sql)
+
 An end-to-end, portfolio-grade **Data Analytics & Business Intelligence** project analyzing real multi-currency operational and financial data from a UAE B2B steel trading and coil-processing company (`Mar 2025 – Sep 15, 2026`). Built from raw messy spreadsheets through forensic data cleaning, 3NF MySQL relational modeling, analytical SQL, Python EDA, a 6-page Power BI Star-Schema dashboard package, and executive strategic recommendations — with **strict confidentiality anonymization** and **accrual-accounting discipline**.
+
+> **Live Interactive Dashboard:** [Launch the 6-Page Interactive BI Dashboard Preview](https://adi8999.github.io/steel-company-financial-analytics/dashboard/interactive_powerbi_preview.html) *(interactive slicers for Year, Month, Product Category, Counterparty & Channel — works in any browser)*.
 
 ---
 
@@ -48,7 +52,7 @@ flowchart LR
 | **5** | **MySQL 8.0+ Database Schema** | [sql/01_schema_mysql.sql](sql/01_schema_mysql.sql) & [docs/05_mysql_database_design.md](docs/05_mysql_database_design.md) | 18 normalized 3NF `InnoDB` tables, 28 Foreign Keys, `DECIMAL(14,2)` precision, seed SQL + `LOAD DATA LOCAL INFILE` scripts |
 | **6** | **SQL Analysis Scripts & Results** | [sql/03_analytical_queries_mysql.sql](sql/03_analytical_queries_mysql.sql) & [docs/06_sql_analysis_results.md](docs/06_sql_analysis_results.md) | 14 verified MySQL 8.0+ queries using CTEs, `JOIN`s, `CASE`, `HAVING`, `LAG()`, `DENSE_RANK()`, and running window totals |
 | **7** | **Python EDA Notebook & Charts** | [notebooks/01_exploratory_data_analysis.ipynb](notebooks/01_exploratory_data_analysis.ipynb) & [docs/07_python_eda_findings.md](docs/07_python_eda_findings.md) | Executed Jupyter Notebook (20 cells, 8 inline PNG visualizations, 6 HTML tables) + 8 high-DPI charts in `reports/figures/` |
-| **8** | **Power BI Dashboard Package** | [dashboard/](dashboard/) & [docs/08_power_bi_dashboard_guide.md](docs/08_power_bi_dashboard_guide.md) | 7-table Star Schema (`dashboard/powerbi_model/`), Power Query M loader, 30 DAX measures, JSON theme & 6-page interactive HTML preview |
+| **8** | **Power BI Dashboard Package** | [Live 6-Page Dashboard](https://adi8999.github.io/steel-company-financial-analytics/dashboard/interactive_powerbi_preview.html) · [dashboard/](dashboard/) · [Build Guide](docs/08_power_bi_dashboard_guide.md) | 7-table Star Schema (`dashboard/powerbi_model/`), Power Query M loader, 30 DAX measures, JSON theme & live 6-page interactive preview |
 | **9** | **Business Insights Report** | [docs/09_business_insights_and_recommendations.md](docs/09_business_insights_and_recommendations.md) | 8 data-backed strategic insights with exact calculations, bilateral contra-netting model & prioritized recommendations |
 | **10** | **Portfolio Documentation** | [README.md](README.md) & [scripts/09_final_privacy_and_integrity_audit.py](scripts/09_final_privacy_and_integrity_audit.py) | End-to-end documentation, reproduction guide, automated repo-wide zero-PII audit & interview talking points |
 
@@ -93,8 +97,9 @@ flowchart LR
 
 ## How to Reproduce & Explore
 
-### 1. Explore the Interactive 6-Page Dashboard Preview Immediately
-Open [dashboard/interactive_powerbi_preview.html](dashboard/interactive_powerbi_preview.html) directly in any desktop browser (zero internet or Power BI license required) to explore all 6 pages and test live slicers (`Year`, `Month`, `Product Category`, `Counterparty`, `Channel`).
+### 1. Explore the Live 6-Page Interactive BI Dashboard
+- **Live Web App (GitHub Pages):** https://adi8999.github.io/steel-company-financial-analytics/dashboard/interactive_powerbi_preview.html
+- **Offline Local Copy:** Open [dashboard/interactive_powerbi_preview.html](dashboard/interactive_powerbi_preview.html) directly in any desktop browser (zero internet or Power BI license required) to explore all 6 pages and test live slicers (`Year`, `Month`, `Product Category`, `Counterparty`, `Channel`).
 
 ### 2. Build in Power BI Desktop (Windows)
 1. Import [dashboard/steel_executive_theme.json](dashboard/steel_executive_theme.json) under **View → Themes**.
