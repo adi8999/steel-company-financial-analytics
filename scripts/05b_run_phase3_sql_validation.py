@@ -95,8 +95,12 @@ def main() -> None:
     assert (res["V04"]["variance"].abs() < 0.01).all(), "V04 header-vs-line financial drift!"
     q14_ar = round(res["Q14"].loc[res["Q14"]["subledger_type"].str.contains("AR"), "balance_aed"].sum(), 2)
     q14_ap = round(res["Q14"].loc[res["Q14"]["subledger_type"].str.contains("AP"), "balance_aed"].sum(), 2)
-    assert q14_ar == 1868750.72, f"Q14 AR aging sum mismatch: {q14_ar}"
-    assert q14_ap == 1141297.46, f"Q14 AP aging sum mismatch: {q14_ap}"
+    ar_csv = pd.read_csv(sql_csv_dir / "receivables_2025.csv")
+    ap_csv = pd.read_csv(sql_csv_dir / "payables_2025.csv")
+    exp_ar = round((ar_csv["billed_gross_tranche_aed"] - ar_csv["received_posted_aed"]).sum(), 2)
+    exp_ap = round(ap_csv["invoice_balance_reconciled_aed"].sum(), 2)
+    assert abs(q14_ar - exp_ar) <= 0.05, f"Q14 AR aging sum mismatch: {q14_ar} vs {exp_ar}"
+    assert abs(q14_ap - exp_ap) <= 0.05, f"Q14 AP aging sum mismatch: {q14_ap} vs {exp_ap}"
     print(f"[OK] Exact invoice-level aging conservation verified: AR = AED {q14_ar:,.2f}, AP = AED {q14_ap:,.2f}!")
     print("[OK] All 4 Database Validation Checks (V01-V04) and 4 Extended BI Queries (Q13-Q16) PASSED 100%!")
 

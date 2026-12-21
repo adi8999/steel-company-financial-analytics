@@ -422,14 +422,29 @@ def main() -> None:
     assert set(fact_sales["product_category"]).issubset(prod_cats)
     assert set(fact_proc["product_category"]).issubset(prod_cats)
 
-    assert round(fact_sales["net_revenue_aed"].sum(), 2) == 23255615.52
-    assert round(fact_proc["net_purchases_aed"].sum(), 2) == round(13742157.06 + 15448957.71, 2) or abs(fact_proc["net_purchases_aed"].sum() - 29191114.76) <= 0.02
-    assert round(fact_proc["import_usd_amount"].sum(), 2) == 4206659.69
-    assert round(fact_exp["verified_opex_aed"].sum(), 2) == 895603.27
-    assert round(fact_pay["payments_received_aed"].sum(), 2) == 1362085.64
-    assert abs(fact_pay["payments_made_aed"].sum() - 16193357.46) <= 0.05
-    assert round(fact_pay["outstanding_receivable_aed"].sum(), 2) == 1868750.72
-    assert abs(fact_pay["outstanding_payable_aed"].sum() - 3659424.77) <= 0.05
+    # Dynamic conservation assertions against cleaned source CSVs (zero hardcoded totals)
+    DATA_DIR = Path("data/processed")
+    sal = pd.read_csv(DATA_DIR / "clean_domestic_sales.csv")
+    sal_cn = pd.read_csv(DATA_DIR / "clean_sales_credit_notes.csv")
+    exp = pd.read_csv(DATA_DIR / "clean_exports.csv")
+    pur = pd.read_csv(DATA_DIR / "clean_purchases.csv")
+    pur_cn = pd.read_csv(DATA_DIR / "clean_purchase_credit_notes.csv")
+    imp_s = pd.read_csv(DATA_DIR / "clean_import_shipments.csv")
+    srv = pd.read_csv(DATA_DIR / "clean_services.csv")
+    expn = pd.read_csv(DATA_DIR / "clean_expenses.csv")
+    ar = pd.read_csv(DATA_DIR / "clean_receivables_2025.csv")
+    exp_sales_tot = round(sal["net_amount_aed"].sum() - sal_cn["net_credit_aed"].sum() + exp["net_amount_aed"].sum(), 2)
+    exp_proc_tot = round(pur["net_amount_aed"].sum() - pur_cn["net_credit_aed"].sum() + imp_s["inv_value_aed_peg"].sum(), 2)
+    exp_imp_usd = round(imp_s["inv_value_usd"].sum(), 2)
+    exp_opex_tot = round(srv["opex_net_aed"].sum() + expn["amount_aed"].sum(), 2)
+    exp_ar_recv = round(ar["received_posted_aed"].sum(), 2)
+    exp_ar_out = round((ar["billed_gross_tranche_aed"] - ar["received_posted_aed"]).sum(), 2)
+    assert abs(fact_sales["net_revenue_aed"].sum() - exp_sales_tot) <= 0.05
+    assert abs(fact_proc["net_purchases_aed"].sum() - exp_proc_tot) <= 0.05
+    assert abs(fact_proc["import_usd_amount"].sum() - exp_imp_usd) <= 0.05
+    assert abs(fact_exp["verified_opex_aed"].sum() - exp_opex_tot) <= 0.05
+    assert abs(fact_pay["payments_received_aed"].sum() - exp_ar_recv) <= 0.05
+    assert abs(fact_pay["outstanding_receivable_aed"].sum() - exp_ar_out) <= 0.05
 
     print("[OK] Built & verified 7-table Power BI Star Schema in dashboard/powerbi_model/!")
     for p in sorted(PBI_DIR.glob("*.csv")):

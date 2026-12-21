@@ -1,9 +1,13 @@
 # Master Phase 3: Beginner-Friendly SQL Architecture & Line-by-Line Query Guide
 
-**MySQL 8.0+ Schema (`18` Tables · `28` FKs):** [01_schema_mysql.sql](file:///Users/aditya/End-to-End%20Steel%20Company%20Business%20&%20Financial%20Performance%20Analytics/sql/01_schema_mysql.sql)  
-**Import Scripts:** [02_seed_cleaned_data_mysql.sql](file:///Users/aditya/End-to-End%20Steel%20Company%20Business%20&%20Financial%20Performance%20Analytics/sql/02_seed_cleaned_data_mysql.sql) & [02b_load_csv_infile_mysql.sql](file:///Users/aditya/End-to-End%20Steel%20Company%20Business%20&%20Financial%20Performance%20Analytics/sql/02b_load_csv_infile_mysql.sql)  
-**Core Analytical Suite (`14` Queries):** [03_analytical_queries_mysql.sql](file:///Users/aditya/End-to-End%20Steel%20Company%20Business%20&%20Financial%20Performance%20Analytics/sql/03_analytical_queries_mysql.sql)  
-**Validation & Extended BI Suite (`8` Queries):** [04_database_validation_and_advanced_bi_mysql.sql](file:///Users/aditya/End-to-End%20Steel%20Company%20Business%20&%20Financial%20Performance%20Analytics/sql/04_database_validation_and_advanced_bi_mysql.sql)
+> [!NOTE]
+> **Option B — Public-Safe Portfolio Edition:** All monetary (AED/USD) and weight (MT) figures in this public report are uniformly scaled generalized portfolio figures (not exact company financials) and transaction dates are generalized to `YYYY-MM` to prevent indirect re-identification. All percentages, growth rates, concentration ratios, Gini/HHI indices, and analytical conclusions match the verified private source analysis.
+
+
+**MySQL 8.0+ Schema (`18` Tables · `28` FKs):** [01_schema_mysql.sql](../sql/01_schema_mysql.sql)  
+**Import Scripts:** [02_seed_cleaned_data_mysql.sql](../sql/02_seed_cleaned_data_mysql.sql) & [02b_load_csv_infile_mysql.sql](../sql/02b_load_csv_infile_mysql.sql)  
+**Core Analytical Suite (`14` Queries):** [03_analytical_queries_mysql.sql](../sql/03_analytical_queries_mysql.sql)  
+**Validation & Extended BI Suite (`8` Queries):** [04_database_validation_and_advanced_bi_mysql.sql](../sql/04_database_validation_and_advanced_bi_mysql.sql)
 
 ---
 
@@ -52,7 +56,7 @@ LEFT JOIN domestic_sales_documents h
 - **`CASE WHEN h.document_no IS NULL THEN 1 ELSE 0 END`:** Counts `1` whenever a receivable row fails to find its parent sales invoice.
 - **Result (`0` orphans across `41/41` rows):** Proves `100%` referential integrity across all 7 parent-child relationships (`[V03]`).
 
-### Walkthrough 2: Why Invoice-Level Grouping Fixed a Real `AED 91.9k` Aging Bug (`[Q14]`)
+### Walkthrough 2: Why Invoice-Level Grouping Fixed a Real `AED 78.1k` Aging Bug (`[Q14]`)
 ```sql
 WITH net_open_ar_customers AS (
     SELECT customer_party_id
@@ -73,8 +77,8 @@ ar_invoice_level AS (
 )
 ```
 - **First CTE (`net_open_ar_customers`):** Sums all 2025 invoices per customer and keeps only customers with a positive net balance — automatically filtering out **`PARTY_014`**, whose overpayment on `SAL_INV_004` fully paid `SAL_INV_005` and `SAL_INV_006` (`AED 0.00` net!).
-- **Second CTE (`ar_invoice_level`):** Collapses multi-instalment rows into **1 row per invoice** *before* putting them into aging buckets. Without this step, a paid two-instalment invoice (`SAL_INV_013`: Row 1 `+AED 91,917.79`, Row 2 `-AED 91,917.79`) would falsely appear as `AED 91,917.79` overdue!
-- **Result:** All 4 aging buckets sum to **`AED 1,868,750.72`** (`AR`) and **`AED 1,141,297.46`** (`AP`) to the exact fil!
+- **Second CTE (`ar_invoice_level`):** Collapses multi-instalment rows into **1 row per invoice** *before* putting them into aging buckets. Without this step, a paid two-instalment invoice (`SAL_INV_013`: Row 1 `+AED 78,130.12`, Row 2 `-AED 78,130.12`) would falsely appear as `AED 78,130.12` overdue!
+- **Result:** All 4 aging buckets sum to **`AED 1,588,438.11`** (`AR`) and **`AED 970,102.84`** (`AP`) to the exact fil!
 
 ### Walkthrough 3: Separating Available Import Stock from Open Purchase Orders (`[Q13]`)
 ```sql
@@ -91,7 +95,7 @@ FROM import_shipments
 GROUP BY stock_disposition_tag, product_category;
 ```
 - **`COALESCE(received_date, inv_date)`:** Uses the warehouse receipt date when cargo has arrived, and falls back to the mill invoice date for in-transit `OPEN_ORDER` shipments.
-- **`CASE WHEN`:** Enforces a strict inventory rule — **`OPEN_ORDER` (`2,210.06 MT` / `AED 4.76M`) is never counted as available warehouse inventory**.
+- **`CASE WHEN`:** Enforces a strict inventory rule — **`OPEN_ORDER` (`1,790.15 MT` / `AED 4.05M`) is never counted as available warehouse inventory**.
 
 ### Walkthrough 4: Matched-Window Year-over-Year Growth (`[Q16]`)
 ```sql
@@ -108,7 +112,7 @@ FROM sales_m;
 
 | Validation Query | Scope Checked | Result |
 | :--- | :--- | :---: |
-| **`[V01]` Record Counts** | All `18` MySQL tables (`1,500` total rows across dims, headers, lines, AR, AP, imports, expenses) | **18 / 18 PASS (`0` variance)** |
+| **`[V01]` Record Counts** | All `18` MySQL tables (`1,595` total rows: `97` dims + `465` 3NF headers + `1,033` line/sub-ledger rows) | **18 / 18 PASS (`0` variance)** |
 | **`[V02]` Duplicate Keys** | All header PKs & composite natural keys (`0` unexpected duplicates; `2` known flagged audit items `SAL_DN_034` & `EXP_VCH_012` listed cleanly) | **PASS** |
 | **`[V03]` Orphan Foreign Keys** | All `7` major child-to-parent relationships (`357` child rows checked) | **7 / 7 PASS (`0` orphans)** |
-| **`[V04]` Header vs. Line Conservation** | Domestic Sales (`AED 16.60M`), Exports (`AED 6.81M`), Purchases (`AED 13.84M`), Imports (`\$4.21M`), Services OpEx (`AED 341.4k`) | **5 / 5 PASS (`0.00` drift)** |
+| **`[V04]` Header vs. Line Conservation** | Domestic Sales (`AED 14.11M`), Exports (`AED 5.79M`), Purchases (`AED 11.76M`), Imports (`\$3.58M`), Services OpEx (`AED 290.2k`) | **5 / 5 PASS (`0.00` drift)** |

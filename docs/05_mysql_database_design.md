@@ -1,9 +1,13 @@
 # Phase 4 & Deliverable 5: MySQL Relational Database Design
 
-> **MySQL 8.0+ DDL Schema:** [01_schema_mysql.sql](file:///Users/aditya/End-to-End%20Steel%20Company%20Business%20&%20Financial%20Performance%20Analytics/sql/01_schema_mysql.sql)  
-> **Portable MySQL Seed Script (`INSERT INTO`):** [02_seed_cleaned_data_mysql.sql](file:///Users/aditya/End-to-End%20Steel%20Company%20Business%20&%20Financial%20Performance%20Analytics/sql/02_seed_cleaned_data_mysql.sql)  
-> **Bulk CSV Loader (`LOAD DATA LOCAL INFILE`):** [02b_load_csv_infile_mysql.sql](file:///Users/aditya/End-to-End%20Steel%20Company%20Business%20&%20Financial%20Performance%20Analytics/sql/02b_load_csv_infile_mysql.sql)  
-> **Schema Builder & Constraint Verifier:** [04_build_and_verify_sql_db.py](file:///Users/aditya/End-to-End%20Steel%20Company%20Business%20&%20Financial%20Performance%20Analytics/scripts/04_build_and_verify_sql_db.py)
+> [!NOTE]
+> **Option B — Public-Safe Portfolio Edition:** All monetary (AED/USD) and weight (MT) figures in this public report are uniformly scaled generalized portfolio figures (not exact company financials) and transaction dates are generalized to `YYYY-MM` to prevent indirect re-identification. All percentages, growth rates, concentration ratios, Gini/HHI indices, and analytical conclusions match the verified private source analysis.
+
+
+> **MySQL 8.0+ DDL Schema:** [01_schema_mysql.sql](../sql/01_schema_mysql.sql)  
+> **Portable MySQL Seed Script (`INSERT INTO`):** [02_seed_cleaned_data_mysql.sql](../sql/02_seed_cleaned_data_mysql.sql)  
+> **Bulk CSV Loader (`LOAD DATA LOCAL INFILE`):** [02b_load_csv_infile_mysql.sql](../sql/02b_load_csv_infile_mysql.sql)  
+> **Schema Builder & Constraint Verifier:** [04_build_and_verify_sql_db.py](../scripts/04_build_and_verify_sql_db.py)
 
 ---
 

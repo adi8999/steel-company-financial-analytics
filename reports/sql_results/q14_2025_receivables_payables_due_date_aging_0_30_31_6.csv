@@ -1,9 +1,9 @@
 subledger_type,q1_2026_aging_bucket,open_invoices,balance_aed,min_days_overdue_at_sep2026,max_days_overdue_at_sep2026
-2025 Domestic AP (Contractual Due Date),1. 0-30 Days,4,402233.54,173,176
-2025 Domestic AP (Contractual Due Date),2. 31-60 Days,2,326516.87,218,218
-2025 Domestic AP (Contractual Due Date),3. 61-90 Days,3,364970.39,239,243
-2025 Domestic AP (Contractual Due Date),4. Above 90 Days,3,47576.66,281,304
-2025 Domestic AR (Contractual Due Date),1. 0-30 Days,3,377551.02,175,176
-2025 Domestic AR (Contractual Due Date),2. 31-60 Days,2,376470.41,219,220
-2025 Domestic AR (Contractual Due Date),3. 61-90 Days,6,511524.34,244,258
-2025 Domestic AR (Contractual Due Date),4. Above 90 Days,4,603204.95,263,274
+2025 Domestic AP (Contractual Due Date),1. 0-30 Days,4,341898.51,198,198
+2025 Domestic AP (Contractual Due Date),2. 31-60 Days,2,277539.34,226,226
+2025 Domestic AP (Contractual Due Date),3. 61-90 Days,3,310224.83,257,257
+2025 Domestic AP (Contractual Due Date),4. Above 90 Days,3,40440.16,288,318
+2025 Domestic AR (Contractual Due Date),1. 0-30 Days,3,320918.37,198,198
+2025 Domestic AR (Contractual Due Date),2. 31-60 Days,2,319999.85,226,226
+2025 Domestic AR (Contractual Due Date),3. 61-90 Days,5,334304.2,257,257
+2025 Domestic AR (Contractual Due Date),4. Above 90 Days,5,613215.7,288,288

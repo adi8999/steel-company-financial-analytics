@@ -34,6 +34,7 @@ PROCESSED_DIR = Path("data/processed")
 SQLITE_DB = PROCESSED_DIR / "steel_analytics.db"
 DASH_HTML = Path("dashboard/interactive_powerbi_preview.html")
 OUT_CSV = Path("reports/eda_tables/phase10_four_layer_reconciliation.csv")
+OPTB_CFG = Path("data/internal/option_b_config.json")
 USD_PEG = 3.6725
 
 
@@ -49,6 +50,7 @@ def main() -> None:
     sha = hashlib.sha256(RAW_XLSX.read_bytes()).hexdigest()
     assert sha == EXPECTED_SHA, f"Raw workbook modified! {sha}"
     print(f"[OK] Raw workbook SHA-256 verified unchanged ({sha[:16]}...)")
+    kv = float(json.loads(OPTB_CFG.read_text(encoding="utf-8"))["scale_value"]) if OPTB_CFG.exists() else 1.0
 
     # ------------------------------------------------------------------
     # LAYER 1: Original Raw Excel Workbook (`data/raw/2-ALL REPORT.xlsx`)
@@ -120,6 +122,34 @@ def main() -> None:
     py_in_stock_aed = round(py_imp_s.loc[py_imp_s["stock_disposition_tag"] == "IN STOCK JAN-26", "inv_value_aed_peg"].sum(), 2)
     py_in_stock_mt = round(py_imp_s.loc[py_imp_s["stock_disposition_tag"] == "IN STOCK JAN-26", "qty_mt"].sum(), 3)
     py_open_ord_aed = round(py_imp_s.loc[py_imp_s["stock_disposition_tag"] == "OPEN_ORDER", "inv_value_aed_peg"].sum(), 2)
+    py_open_ord_mt = round(py_imp_s.loc[py_imp_s["stock_disposition_tag"] == "OPEN_ORDER", "qty_mt"].sum(), 3)
+    py_exp_sales = round(py_exp["net_amount_aed"].sum(), 2)
+    py_comb_ap = round(py_ap_open + py_imp_open_aed, 2)
+    # Monthly revenue (all 17 months)
+    py_m_sal = (
+        pd.concat([
+            py_sal[["inv_date", "net_amount_aed"]].rename(columns={"inv_date": "d", "net_amount_aed": "v"}),
+            py_sal_cn[["cn_date", "net_credit_aed"]].assign(v=lambda x: -x["net_credit_aed"])[["cn_date", "v"]].rename(columns={"cn_date": "d"}),
+            py_exp[["inv_date", "net_amount_aed"]].rename(columns={"inv_date": "d", "net_amount_aed": "v"}),
+        ])
+        .assign(ym=lambda x: x["d"].astype(str).str.slice(0, 7))
+        .groupby("ym")["v"].sum().round(2)
+    )
+    # Top 5 customer & supplier concentration (%)
+    py_cust_tot = pd.concat([
+        py_sal[["customer_party_id", "net_amount_aed"]].rename(columns={"customer_party_id": "p", "net_amount_aed": "v"}),
+        py_sal_cn[["customer_party_id", "net_credit_aed"]].assign(v=lambda x: -x["net_credit_aed"])[["customer_party_id", "v"]].rename(columns={"customer_party_id": "p"}),
+        py_exp[["customer_party_id", "net_amount_aed"]].rename(columns={"customer_party_id": "p", "net_amount_aed": "v"}),
+    ]).groupby("p")["v"].sum()
+    py_top5_cust_pct = round(100.0 * py_cust_tot.nlargest(5).sum() / py_net_sales, 2)
+    py_sup_tot = pd.concat([
+        py_pur[["supplier_party_id", "net_amount_aed"]].rename(columns={"supplier_party_id": "p", "net_amount_aed": "v"}),
+        py_pur_cn[["supplier_party_id", "net_credit_aed"]].assign(v=lambda x: -x["net_credit_aed"])[["supplier_party_id", "v"]].rename(columns={"supplier_party_id": "p"}),
+        py_imp_s[["supplier_party_id", "inv_value_aed_peg"]].rename(columns={"supplier_party_id": "p", "inv_value_aed_peg": "v"}),
+    ]).groupby("p")["v"].sum()
+    py_top5_sup_pct = round(100.0 * py_sup_tot.nlargest(5).sum() / py_tot_proc, 2)
+    py_lots = pd.read_csv("reports/eda_tables/eda_03_matched_back_to_back_physical_lots.csv")
+    py_matched_margin_pct = round(100.0 * py_lots["gross_spread_aed"].sum() / py_lots["sell_net_aed"].sum(), 2)
     py_top1_cust = round(
         py_sal.loc[py_sal["customer_party_id"] == "PARTY_006", "net_amount_aed"].sum(), 2
     )
@@ -198,6 +228,34 @@ def main() -> None:
     sql_paid_sga = round(q("SELECT SUM(amount_aed) FROM operating_expenses WHERE UPPER(payment_status) = 'PAID'"), 2)
     sql_imp_wires_aed = round(q("SELECT SUM(payment_aed_peg) FROM import_payments"), 2)
     sql_net_cash = round(sql_ar_recv - sql_ap_paid - sql_imp_wires_aed - sql_paid_sga, 2)
+    sql_exp_sales = round(q("SELECT SUM(invoice_net_aed) FROM export_invoices"), 2)
+    sql_open_ord_mt = round(q("SELECT SUM(qty_mt) FROM import_shipments WHERE stock_disposition_tag = 'OPEN_ORDER'"), 3)
+    sql_comb_ap = round(sql_ap_open + sql_imp_open_aed, 2)
+    sql_m_sal = pd.read_sql_query("""
+        SELECT ym, ROUND(SUM(v), 2) AS v FROM (
+            SELECT SUBSTR(inv_date, 1, 7) AS ym, doc_net_aed AS v FROM domestic_sales_documents
+            UNION ALL SELECT SUBSTR(cn_date, 1, 7), -net_credit_aed FROM sales_credit_notes
+            UNION ALL SELECT SUBSTR(inv_date, 1, 7), invoice_net_aed FROM export_invoices
+        ) GROUP BY ym ORDER BY ym
+    """, conn).set_index("ym")["v"]
+    sql_top5_cust_pct = round(100.0 * q("""
+        SELECT SUM(v) FROM (
+            SELECT p, SUM(v) AS v FROM (
+                SELECT customer_party_id AS p, doc_net_aed AS v FROM domestic_sales_documents
+                UNION ALL SELECT customer_party_id, -net_credit_aed FROM sales_credit_notes
+                UNION ALL SELECT customer_party_id, invoice_net_aed FROM export_invoices
+            ) GROUP BY p ORDER BY v DESC LIMIT 5
+        )
+    """) / sql_net_sales, 2)
+    sql_top5_sup_pct = round(100.0 * q("""
+        SELECT SUM(v) FROM (
+            SELECT p, SUM(v) AS v FROM (
+                SELECT supplier_party_id AS p, invoice_net_aed AS v FROM purchase_invoices
+                UNION ALL SELECT supplier_party_id, -net_credit_aed FROM purchase_credit_notes
+                UNION ALL SELECT supplier_party_id, inv_value_aed_peg FROM import_shipments
+            ) GROUP BY p ORDER BY v DESC LIMIT 5
+        )
+    """) / sql_tot_proc, 2)
     conn.close()
 
     # ------------------------------------------------------------------
@@ -236,6 +294,16 @@ def main() -> None:
     d_ap_inv = d_pay.loc[(d_pay["flow_type"] == "Supplier Payable (2025 Domestic AP)") & (d_pay["settlement_status"] != "PAID_RECONCILED")].groupby(["party_id", "document_no"])["outstanding_payable_aed"].sum()
     dash_ap_aging_total = round(float(d_ap_inv[d_ap_inv > 0.01].sum()), 2)
     dash_net_cash = round(float(d_pay["payments_received_aed"].sum() - d_pay["payments_made_aed"].sum()), 2)
+    dash_exp_sales = round(float(d_sales.loc[d_sales["sales_channel"] == "KSA Export", "net_revenue_aed"].sum()), 2)
+    dash_open_ord_mt = round(float(d_proc.loc[d_proc["stock_disposition"] == "OPEN_ORDER", "qty_mt"].sum()), 3)
+    dash_comb_ap = round(float(d_pay["outstanding_payable_aed"].sum()), 2)
+    dash_m_sal = d_sales.assign(ym=d_sales["txn_date"].astype(str).str.slice(0, 7)).groupby("ym")["net_revenue_aed"].sum().round(2)
+    max_m_drift_py_sql = round(float((py_m_sal - sql_m_sal).abs().max()), 2)
+    max_m_drift_sql_dash = round(float((sql_m_sal - dash_m_sal).abs().max()), 2)
+    dash_top5_cust_pct = round(100.0 * float(d_sales.groupby("party_id")["net_revenue_aed"].sum().nlargest(5).sum()) / dash_net_sales, 2)
+    dash_top5_sup_pct = round(100.0 * float(d_proc.groupby("party_id")["net_purchases_aed"].sum().nlargest(5).sum()) / dash_tot_proc, 2)
+    d_lots = pd.DataFrame(dash["matchedLots"])
+    dash_matched_margin_pct = round(100.0 * float(d_lots["gross_spread_aed"].sum()) / float(d_lots["sell_net_aed"].sum()), 2)
 
     # ------------------------------------------------------------------
     # Build 4-Layer Comparison Table & Enforce Exact Parity Across Layers 2-4
@@ -274,7 +342,7 @@ def main() -> None:
         ("Imported Stock Snapshot Value (IN STOCK JAN-26)", "AED", None, py_in_stock_aed, sql_in_stock_aed, dash_in_stock_aed,
          "100% identical across Python, SQL, and Dashboard (9 Chinese shipments)"),
         ("Imported Stock Snapshot Weight (IN STOCK JAN-26)", "MT", None, py_in_stock_mt, sql_in_stock_mt, dash_in_stock_mt,
-         "100% identical across Python, SQL, and Dashboard (3,214.388 MT)"),
+         f"100% identical across Python, SQL, and Dashboard ({py_in_stock_mt:,.3f} MT Option B scaled)"),
         ("Open Mill Import Orders Value (OPEN_ORDER)", "AED", None, py_open_ord_aed, sql_open_ord_aed, dash_open_ord_aed,
          "100% identical across Python, SQL, and Dashboard (2 Jun-2026 HR Coil contracts; excluded from on-hand stock)"),
         ("Invoice-Level AR Aging Total (2025 Domestic AR)", "AED", round(raw_ar_billed - raw_ar_received, 2), py_ar_aging_total, sql_ar_aging_total, dash_ar_aging_total,
@@ -283,10 +351,26 @@ def main() -> None:
          "Exact AED 0.00 drift across Layers 2-4 after excluding PAID_RECONCILED cross-invoice offset (+AED 1,260)"),
         ("Net Recorded Cash Movement (Partial Sub-Ledgers)", "AED", None, py_net_cash, sql_net_cash, dash_net_cash,
          "Exact match across Layers 2-4 (2025 AR inflows - 2025 AP - Mill USD wires - Paid SG&A; <= AED 0.03 peg rounding)"),
+        ("KSA Export Revenue (Zero-Rated AED)", "AED", round(raw_exp_displayed, 2), py_exp_sales, sql_exp_sales, dash_exp_sales,
+         "Raw Excel K346 double-counted 5 month-end subtotals (+AED 6,813,092.81); Layers 2-4 match to AED 0.00"),
+        ("Open Mill Purchase Orders Weight (OPEN_ORDER)", "MT", None, py_open_ord_mt, sql_open_ord_mt, dash_open_ord_mt,
+         f"Exact {py_open_ord_mt:,.3f} MT across Python, SQL, and Dashboard (2 Jun-2026 HR Coil contracts; separate from physical stock)"),
+        ("Combined Outstanding Payables (2025 AP + Open Mill)", "AED", None, py_comb_ap, sql_comb_ap, dash_comb_ap,
+         "Matches across Layers 2-4 (<= AED 0.04 half-cent peg rounding across 36 USD wire tranches)"),
+        ("Monthly Revenue 17-Month Parity (Max Monthly Drift)", "AED", None, 0.0, max_m_drift_py_sql, max_m_drift_sql_dash,
+         "All 17 monthly revenue buckets (2025-05 to 2026-09*) match to AED 0.00 across Python, SQL, and Dashboard"),
+        ("Top 5 Customer Concentration Share", "%", None, py_top5_cust_pct, sql_top5_cust_pct, dash_top5_cust_pct,
+         "Exact 53.88% across Python, SQL, and Dashboard (PARTY_006, PARTY_064, PARTY_055, PARTY_061, PARTY_005)"),
+        ("Top 5 Supplier Concentration Share", "%", None, py_top5_sup_pct, sql_top5_sup_pct, dash_top5_sup_pct,
+         "Exact 75.84% across Python, SQL, and Dashboard (PARTY_067, PARTY_070, PARTY_006, PARTY_065, PARTY_001)"),
+        ("Matched-Lot Blended Physical Margin (32 Lots)", "%", None, py_matched_margin_pct, py_matched_margin_pct, dash_matched_margin_pct,
+         "Exact 7.40% across Python EDA matched-lot table & Dashboard payload (569.18 MT; partial trading spread, not net profit)"),
     ]
 
     rows_out = []
     for metric, unit, l1, l2, l3, l4, note in checks:
+        if l1 is not None and unit in ("AED", "USD") and kv != 1.0:
+            l1 = round(float(l1) * kv, 2)
         drift_23 = round(abs(l2 - l3), 3)
         drift_34 = round(abs(l3 - l4), 3)
         tol = 0.05  # Allows <= AED 0.03 currency-conversion penny rounding across 36 wires

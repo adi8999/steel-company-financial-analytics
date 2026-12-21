@@ -1,3 +1,2 @@
 audit_domain,document_identifier,occurrence_count,distinct_dates,total_net_aed,audit_classification
-Domestic Sales Lines (Reused Key Check),SAL_DN_034,2,2,762656.92,FLAGGED_REUSED_DN_KEY (Preserved for Audit)
-Operating Expenses (Consecutive-Day Same Voucher),EXP_VCH_012,2,2,626.0,FLAGGED_SAME_VOUCHER_TWO_DATES (Preserved for Audit)
+Operating Expenses (Consecutive-Day Same Voucher),EXP_VCH_012,2,1,532.1,FLAGGED_SAME_VOUCHER_TWO_DATES (Preserved for Audit)

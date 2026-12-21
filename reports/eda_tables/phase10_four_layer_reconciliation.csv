@@ -1,22 +1,29 @@
 kpi_or_check,unit,layer1_raw_excel,layer2_python_clean,layer3_sql_db,layer4_dashboard_html,max_clean_layer_drift,reconciliation_status,variance_explanation
 Row Count: Active Domestic Sales Lines,rows,175.0,174.0,174.0,174.0,0.0,PASS,Raw had 175 active rows; removed 1 verified exact cell-for-cell duplicate (Row 196)
 Row Count: Export Invoice Lines,rows,271.0,271.0,271.0,271.0,0.0,PASS,Exact 1:1 match across all 4 layers (271 lines; 5 subtotal rows excluded from raw grid)
-Total Net Sales Revenue (Dom + Exp - CN),AED,30124813.58,23255615.52,23255615.52,23255615.52,0.0,PASS,"Raw Excel K346 double-counted Exports (+AED 6,813,092.81) + Row 196 exact duplicate (+AED 56,105.24)"
-Net Domestic Steel Purchases (Net of CN),AED,13655691.61,13742157.06,13742157.06,13742157.06,0.0,PASS,"Raw CN PARTY!M22 double-counted subtotals (-AED 86,465.45 raw understatement of net purchases)"
-Overseas Mill Import Shipments (CIF),USD,4206659.69,4206659.69,4206659.69,4206659.69,0.0,PASS,Exact 1:1 match across all 4 layers (17 shipments across 12 contracts)
-Combined Steel Procurement (UAE + Import Peg),AED,29104649.32,29191114.76,29191114.76,29191114.76,0.0,PASS,Matches exact AED peg across Layers 2-4 (raw diff solely from CN PARTY!M22 subtotal bug)
-Total Verified Operating Expenses,AED,3118885.7,895603.27,895603.27,895603.27,0.0,PASS,"Reclassified -AED 2,088,782.43 pass-through cargo base, -AED 133,500.00 truck CapEx, and -AED 1,000.00 dup accrual"
-Customer Payments Received (2025 AR Posted),AED,1362085.64,1362085.64,1362085.64,1362085.64,0.0,PASS,Exact 1:1 match across all 4 layers (after dropping duplicate copy-paste block rows 58-120)
-Unposted 2025 Customer Receivables Balance,AED,1868750.72,1868750.72,1868750.72,1868750.72,0.0,PASS,Exact 1:1 match across Layers 1-4 (cleaned H18 instalment double-count; includes AED 949.4k STATUS=1 backlog)
-2025 Domestic AP Reconciled Payments Made,AED,2540057.07,2709781.07,2709781.07,2709781.07,0.0,PASS,"Rescued +AED 169,724.00 cheque amounts embedded in CHEQUE NO text on rows 61-62"
-2025 Domestic AP Outstanding Payables,AED,,1141297.46,1141297.46,1141297.46,0.0,PASS,Raw sheet left Dec-2025 BALANCE cells blank; computed dynamically and identical across Layers 2-4
-Overseas Mill USD Wire Payments Made,USD,3520988.54,3520988.54,3520988.54,3520988.53,0.01,PASS,Exact match across all 4 layers (36 USD wire tranches; <= $0.01 peg rounding on dashboard AED->USD back-calc)
-Open Overseas Mill Contract Payables (Peg),AED,2518127.3,2518127.31,2518127.31,2518127.27,0.04,PASS,Exact match across Layers 2-4 (<= AED 0.03 rounding across 36 individual wire conversions)
-Top Customer Total (PARTY_006 Net Sales),AED,,3877133.62,3877133.62,3877133.62,0.0,PASS,"100% identical across Python, SQL, and Dashboard (raw sheet split PARTY_006 across spelling aliases)"
-Top Supplier Total (PARTY_067 Mill Imports),AED,,6336383.9,6336383.9,6336383.9,0.0,PASS,"100% identical across Python, SQL, and Dashboard"
-Imported Stock Snapshot Value (IN STOCK JAN-26),AED,,6841881.46,6841881.46,6841881.46,0.0,PASS,"100% identical across Python, SQL, and Dashboard (9 Chinese shipments)"
-Imported Stock Snapshot Weight (IN STOCK JAN-26),MT,,3214.388,3214.388,3214.388,0.0,PASS,"100% identical across Python, SQL, and Dashboard (3,214.388 MT)"
-Open Mill Import Orders Value (OPEN_ORDER),AED,,4759749.02,4759749.02,4759749.02,0.0,PASS,"100% identical across Python, SQL, and Dashboard (2 Jun-2026 HR Coil contracts; excluded from on-hand stock)"
-Invoice-Level AR Aging Total (2025 Domestic AR),AED,1868750.72,1868750.72,1868750.72,1868750.72,0.0,PASS,Exact AED 0.00 drift across Layers 1-4 after invoice-level rollup (nets paid 2-tranche SAL_INV_013 & PARTY_014 to 0.00)
-Invoice-Level AP Aging Total (2025 Domestic AP),AED,,1141297.46,1141297.46,1141297.46,0.0,PASS,"Exact AED 0.00 drift across Layers 2-4 after excluding PAID_RECONCILED cross-invoice offset (+AED 1,260)"
-Net Recorded Cash Movement (Partial Sub-Ledgers),AED,,-14831271.82,-14831271.82,-14831271.82,0.0,PASS,Exact match across Layers 2-4 (2025 AR inflows - 2025 AP - Mill USD wires - Paid SG&A; <= AED 0.03 peg rounding)
+Total Net Sales Revenue (Dom + Exp - CN),AED,25606091.54,19767273.22,19767273.22,19767273.22,0.0,PASS,"Raw Excel K346 double-counted Exports (+AED 6,813,092.81) + Row 196 exact duplicate (+AED 56,105.24)"
+Net Domestic Steel Purchases (Net of CN),AED,11607337.87,11680833.49,11680833.49,11680833.49,0.0,PASS,"Raw CN PARTY!M22 double-counted subtotals (-AED 86,465.45 raw understatement of net purchases)"
+Overseas Mill Import Shipments (CIF),USD,3575660.74,3575660.73,3575660.73,3575660.73,0.0,PASS,Exact 1:1 match across all 4 layers (17 shipments across 12 contracts)
+Combined Steel Procurement (UAE + Import Peg),AED,24738951.92,24812447.51,24812447.51,24812447.51,0.0,PASS,Matches exact AED peg across Layers 2-4 (raw diff solely from CN PARTY!M22 subtotal bug)
+Total Verified Operating Expenses,AED,2651052.85,761262.82,761262.82,761262.82,0.0,PASS,"Reclassified -AED 2,088,782.43 pass-through cargo base, -AED 133,500.00 truck CapEx, and -AED 1,000.00 dup accrual"
+Customer Payments Received (2025 AR Posted),AED,1157772.79,1157772.8,1157772.8,1157772.8,0.0,PASS,Exact 1:1 match across all 4 layers (after dropping duplicate copy-paste block rows 58-120)
+Unposted 2025 Customer Receivables Balance,AED,1588438.11,1588438.12,1588438.12,1588438.12,0.0,PASS,Exact 1:1 match across Layers 1-4 (cleaned H18 instalment double-count; includes AED 949.4k STATUS=1 backlog)
+2025 Domestic AP Reconciled Payments Made,AED,2159048.51,2303313.91,2303313.91,2303313.91,0.0,PASS,"Rescued +AED 169,724.00 cheque amounts embedded in CHEQUE NO text on rows 61-62"
+2025 Domestic AP Outstanding Payables,AED,,970102.84,970102.84,970102.84,0.0,PASS,Raw sheet left Dec-2025 BALANCE cells blank; computed dynamically and identical across Layers 2-4
+Overseas Mill USD Wire Payments Made,USD,2992840.26,2992840.26,2992840.26,2992840.26,0.0,PASS,Exact match across all 4 layers (36 USD wire tranches; <= $0.01 peg rounding on dashboard AED->USD back-calc)
+Open Overseas Mill Contract Payables (Peg),AED,2140408.2,2140408.17,2140408.17,2140408.18,0.01,PASS,Exact match across Layers 2-4 (<= AED 0.03 rounding across 36 individual wire conversions)
+Top Customer Total (PARTY_006 Net Sales),AED,,3295563.58,3295563.58,3295563.58,0.0,PASS,"100% identical across Python, SQL, and Dashboard (raw sheet split PARTY_006 across spelling aliases)"
+Top Supplier Total (PARTY_067 Mill Imports),AED,,5385926.28,5385926.28,5385926.28,0.0,PASS,"100% identical across Python, SQL, and Dashboard"
+Imported Stock Snapshot Value (IN STOCK JAN-26),AED,,5815599.24,5815599.24,5815599.24,0.0,PASS,"100% identical across Python, SQL, and Dashboard (9 Chinese shipments)"
+Imported Stock Snapshot Weight (IN STOCK JAN-26),MT,,2603.654,2603.654,2603.654,0.0,PASS,"100% identical across Python, SQL, and Dashboard (2,603.654 MT Option B scaled)"
+Open Mill Import Orders Value (OPEN_ORDER),AED,,4045786.67,4045786.67,4045786.67,0.0,PASS,"100% identical across Python, SQL, and Dashboard (2 Jun-2026 HR Coil contracts; excluded from on-hand stock)"
+Invoice-Level AR Aging Total (2025 Domestic AR),AED,1588438.11,1588438.12,1588438.12,1588438.12,0.0,PASS,Exact AED 0.00 drift across Layers 1-4 after invoice-level rollup (nets paid 2-tranche SAL_INV_013 & PARTY_014 to 0.00)
+Invoice-Level AP Aging Total (2025 Domestic AP),AED,,970102.84,970102.84,970102.84,0.0,PASS,"Exact AED 0.00 drift across Layers 2-4 after excluding PAID_RECONCILED cross-invoice offset (+AED 1,260)"
+Net Recorded Cash Movement (Partial Sub-Ledgers),AED,,-12606581.06,-12606581.06,-12606581.06,0.0,PASS,Exact match across Layers 2-4 (2025 AR inflows - 2025 AP - Mill USD wires - Paid SG&A; <= AED 0.03 peg rounding)
+KSA Export Revenue (Zero-Rated AED),AED,11582257.79,5791128.96,5791128.96,5791128.96,0.0,PASS,"Raw Excel K346 double-counted 5 month-end subtotals (+AED 6,813,092.81); Layers 2-4 match to AED 0.00"
+Open Mill Purchase Orders Weight (OPEN_ORDER),MT,,1790.149,1790.149,1790.149,0.0,PASS,"Exact 1,790.149 MT across Python, SQL, and Dashboard (2 Jun-2026 HR Coil contracts; separate from physical stock)"
+Combined Outstanding Payables (2025 AP + Open Mill),AED,,3110511.01,3110511.01,3110511.02,0.01,PASS,Matches across Layers 2-4 (<= AED 0.04 half-cent peg rounding across 36 USD wire tranches)
+Monthly Revenue 17-Month Parity (Max Monthly Drift),AED,,0.0,0.0,0.0,0.0,PASS,"All 17 monthly revenue buckets (2025-05 to 2026-09*) match to AED 0.00 across Python, SQL, and Dashboard"
+Top 5 Customer Concentration Share,%,,53.88,53.88,53.88,0.0,PASS,"Exact 53.88% across Python, SQL, and Dashboard (PARTY_006, PARTY_064, PARTY_055, PARTY_061, PARTY_005)"
+Top 5 Supplier Concentration Share,%,,75.84,75.84,75.84,0.0,PASS,"Exact 75.84% across Python, SQL, and Dashboard (PARTY_067, PARTY_070, PARTY_006, PARTY_065, PARTY_001)"
+Matched-Lot Blended Physical Margin (32 Lots),%,,7.4,7.4,7.4,0.0,PASS,"Exact 7.40% across Python EDA matched-lot table & Dashboard payload (569.18 MT; partial trading spread, not net profit)"

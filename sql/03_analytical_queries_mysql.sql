@@ -213,7 +213,7 @@ FROM (
             2
         ) AS amount,
         (SELECT SUM(CASE WHEN invoice_balance_reconciled_aed > 0 THEN 1 ELSE 0 END) FROM payables_2025) + 2 AS supporting_count,
-        'AED 1,141,297.46 (2025 domestic AP) + AED 2,518,127.30 (USD 685,671.15 net unpaid on Jun-2026 mill contracts)' AS scope_and_limitation_note
+        'Combined 2025 domestic AP + net unpaid balance on Jun-2026 overseas mill contracts (AED @ 3.6725 peg)' AS scope_and_limitation_note
 ) AS scorecard
 ORDER BY sort_order;
 

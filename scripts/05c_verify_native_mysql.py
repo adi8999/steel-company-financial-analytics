@@ -30,11 +30,12 @@ import pandas as pd
 MYSQL_BIN = "/usr/local/mysql/bin/mysql"
 SQL_SCHEMA = Path("sql/01_schema_mysql.sql")
 SQL_SEED = Path("sql/02_seed_cleaned_data_mysql.sql")
+SQL_CORE = Path("sql/03_analytical_queries_mysql.sql")
 SQL_VAL = Path("sql/04_database_validation_and_advanced_bi_mysql.sql")
 SQL_CSV_DIR = Path("data/processed/sql_tables")
 SQLITE_RESULTS_DIR = Path("reports/sql_results")
 MYSQL_RESULTS_DIR = Path("reports/mysql_native_results")
-REPORT_PATH = Path("phase3_native_mysql_execution_report.md")
+REPORT_PATH = Path("docs/15_native_mysql_execution_and_validation_report.md")
 
 
 def run_mysql(cmd_base: list[str], env: dict, sql_input: str, db: str | None = None) -> str:
@@ -91,26 +92,30 @@ def main() -> int:
     run_mysql(cmd_base, env, SQL_SEED.read_text(encoding="utf-8"), db="steel_company_analytics")
     print(f"[OK] Imported all 18 tables via {SQL_SEED}")
 
-    # 3. Execute V01-V04 & Q13-Q16 natively on MySQL and compare to SQLite outputs
+    # 3. Execute ALL 22 queries (14 in sql/03 + 8 in sql/04) natively on MySQL and compare to SQLite outputs
     MYSQL_RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    queries = parse_tagged_queries(SQL_VAL.read_text(encoding="utf-8"))
+    queries = (
+        parse_tagged_queries(SQL_CORE.read_text(encoding="utf-8"))
+        + parse_tagged_queries(SQL_VAL.read_text(encoding="utf-8"))
+    )
     expected_counts = {p.stem: len(pd.read_csv(p)) for p in sorted(SQL_CSV_DIR.glob("*.csv"))}
+    total_expected_rows = sum(expected_counts.values())
 
     md_sections = [
-        "# Master Phase 3 — Native MySQL Execution Verification Report",
+        "# Phase 2 — Native MySQL Execution & Validation Report",
         "",
         "**Execution Status:** **VERIFIED ON LIVE MYSQL SERVER**  ",
         f"**MySQL Server Version:** `{mysql_ver}`  ",
         f"**Active `sql_mode`:** `{sql_mode}`  ",
-        "**Database:** `steel_company_analytics` (`18` tables, `28` `InnoDB` foreign keys)  ",
+        "**Database:** `steel_company_analytics` (`18` tables, `27` `InnoDB` foreign keys, `1,595` rows)  ",
         "",
         "---",
         "",
         "## 1. Schema Load & Import Evidence",
-        f"- Executed `{SQL_SCHEMA}` cleanly with `0` errors.",
-        f"- Executed `{SQL_SEED}` cleanly inside a single transaction (`1,500` total rows loaded across `18` tables).",
+        f"- Executed `{SQL_SCHEMA}` cleanly with `0` errors (`18` InnoDB tables, `18` PKs, `27` FKs, `3` UNIQUE constraints, `27` secondary indexes).",
+        f"- Executed `{SQL_SEED}` cleanly inside a single transaction (`{total_expected_rows:,}` exact rows loaded across `18` tables).",
         "",
-        "## 2. Query-by-Query Native MySQL Results vs. SQLite Parity",
+        f"## 2. All {len(queries)} SQL Queries — Native MySQL Results vs. SQLite Parity",
     ]
 
     all_passed = True
@@ -148,8 +153,12 @@ def main() -> int:
         if qid == "Q14":
             ar_tot = round(df_my.loc[df_my["subledger_type"].str.contains("AR"), "balance_aed"].sum(), 2)
             ap_tot = round(df_my.loc[df_my["subledger_type"].str.contains("AP"), "balance_aed"].sum(), 2)
+            ar_csv = pd.read_csv(SQL_CSV_DIR / "receivables_2025.csv")
+            ap_csv = pd.read_csv(SQL_CSV_DIR / "payables_2025.csv")
+            exp_ar = round((ar_csv["billed_gross_tranche_aed"] - ar_csv["received_posted_aed"]).sum(), 2)
+            exp_ap = round(ap_csv["invoice_balance_reconciled_aed"].sum(), 2)
             parity_note += f" | AR Aging = AED {ar_tot:,.2f}, AP Aging = AED {ap_tot:,.2f}"
-            if ar_tot != 1868750.72 or ap_tot != 1141297.46:
+            if abs(ar_tot - exp_ar) > 0.05 or abs(ap_tot - exp_ap) > 0.05:
                 all_passed = False
 
         print(f"[OK] [{qid}] MySQL rows={len(df_my)} | {parity_note}")
