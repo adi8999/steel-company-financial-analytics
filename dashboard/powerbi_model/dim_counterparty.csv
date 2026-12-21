@@ -1,0 +1,103 @@
+party_id,party_display_name,primary_role,is_customer,is_domestic_supplier,is_overseas_supplier,is_service_vendor,is_expense_payee,is_dual_role_trader,country,uae_emirate,raw_spelling_variants_merged,dual_role_label
+PARTY_001,PARTY_001 (Dual-Role Steel Trader),Dual-Role Steel Trader (Customer & Supplier),1,1,0,0,0,1,UAE,Dubai,3,Dual-Role (Customer & Supplier)
+PARTY_002,PARTY_002 (Dual-Role Steel Trader),Dual-Role Steel Trader (Customer & Supplier),1,1,0,0,0,1,UAE,Dubai,2,Dual-Role (Customer & Supplier)
+PARTY_003,PARTY_003 (Dual-Role Steel Trader),Dual-Role Steel Trader (Customer & Supplier),1,1,0,0,0,1,UAE,Dubai,1,Dual-Role (Customer & Supplier)
+PARTY_004,PARTY_004 (Domestic Steel Supplier),Domestic Steel Supplier (UAE),0,1,0,0,0,0,UAE,Dubai,1,Single-Role
+PARTY_005,PARTY_005 (Dual-Role Steel Trader),Dual-Role Steel Trader (Customer & Supplier),1,1,0,0,0,1,UAE,Umm Al Quwain,4,Dual-Role (Customer & Supplier)
+PARTY_006,PARTY_006 (Dual-Role Steel Trader),Dual-Role Steel Trader (Customer & Supplier),1,1,0,0,0,1,UAE,Dubai,4,Dual-Role (Customer & Supplier)
+PARTY_007,PARTY_007 (Domestic Steel Supplier),Domestic Steel Supplier (UAE),0,1,0,0,0,0,UAE,Dubai,1,Single-Role
+PARTY_008,PARTY_008 (Dual-Role Steel Trader),Dual-Role Steel Trader (Customer & Supplier),1,1,0,0,0,1,UAE,Abu Dhabi,4,Dual-Role (Customer & Supplier)
+PARTY_009,PARTY_009 (Dual-Role Steel Trader),Dual-Role Steel Trader (Customer & Supplier),1,1,0,0,0,1,UAE,Dubai,2,Dual-Role (Customer & Supplier)
+PARTY_010,PARTY_010 (Domestic Steel Supplier),Domestic Steel Supplier (UAE),0,1,0,0,0,0,UAE,Dubai,1,Single-Role
+PARTY_011,PARTY_011 (Domestic Steel Supplier),Domestic Steel Supplier (UAE),0,1,0,0,0,0,UAE,Sharjah,1,Single-Role
+PARTY_012,PARTY_012 (Domestic Steel Supplier),Domestic Steel Supplier (UAE),0,1,0,0,0,0,UAE,Dubai,2,Single-Role
+PARTY_013,PARTY_013 (Domestic Steel Supplier),Domestic Steel Supplier (UAE),0,1,0,0,0,0,UAE,Sharjah,1,Single-Role
+PARTY_014,PARTY_014 (Dual-Role Steel Trader),Dual-Role Steel Trader (Customer & Supplier),1,1,0,0,0,1,UAE,Umm Al Quwain,3,Dual-Role (Customer & Supplier)
+PARTY_015,PARTY_015 (Domestic Steel Supplier),Domestic Steel Supplier (UAE),0,1,0,0,0,0,UAE,Sharjah,1,Single-Role
+PARTY_016,PARTY_016 (Domestic Steel Supplier),Domestic Steel Supplier (UAE),0,1,0,0,0,0,UAE,Umm Al Quwain,1,Single-Role
+PARTY_017,PARTY_017 (Domestic Steel Supplier),Domestic Steel Supplier (UAE),0,1,0,0,0,0,UAE,Sharjah,1,Single-Role
+PARTY_018,PARTY_018 (Domestic Steel Supplier),Domestic Steel Supplier (UAE),0,1,0,0,0,0,UAE,Ajman,1,Single-Role
+PARTY_019,PARTY_019 (Domestic Steel Supplier),Domestic Steel Supplier (UAE),0,1,0,0,0,0,UAE,Dubai,1,Single-Role
+PARTY_020,PARTY_020 (Domestic Steel Supplier),Domestic Steel Supplier (UAE),0,1,0,0,0,0,UAE,Dubai,1,Single-Role
+PARTY_021,PARTY_021 (Domestic Steel Supplier),Domestic Steel Supplier (UAE),0,1,0,0,0,0,UAE,Ras Al Khaimah,1,Single-Role
+PARTY_022,PARTY_022 (Domestic Steel Supplier),Domestic Steel Supplier (UAE),0,1,0,0,0,0,UAE,Umm Al Quwain,1,Single-Role
+PARTY_023,PARTY_023 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Dubai,2,Single-Role
+PARTY_024,PARTY_024 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Abu Dhabi,4,Single-Role
+PARTY_025,PARTY_025 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Sharjah,2,Single-Role
+PARTY_026,PARTY_026 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Dubai,1,Single-Role
+PARTY_027,PARTY_027 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Sharjah,2,Single-Role
+PARTY_028,PARTY_028 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Dubai,2,Single-Role
+PARTY_029,PARTY_029 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Sharjah,1,Single-Role
+PARTY_030,PARTY_030 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Dubai,1,Single-Role
+PARTY_031,PARTY_031 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Sharjah,2,Single-Role
+PARTY_032,PARTY_032 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Sharjah,1,Single-Role
+PARTY_033,PARTY_033 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Sharjah,1,Single-Role
+PARTY_034,PARTY_034 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,1,0,UAE,Sharjah,2,Single-Role
+PARTY_035,PARTY_035 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Sharjah,2,Single-Role
+PARTY_036,PARTY_036 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Dubai,1,Single-Role
+PARTY_037,PARTY_037 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Dubai,1,Single-Role
+PARTY_038,PARTY_038 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Dubai,2,Single-Role
+PARTY_039,PARTY_039 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Dubai,1,Single-Role
+PARTY_040,PARTY_040 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Dubai,1,Single-Role
+PARTY_041,PARTY_041 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Dubai,1,Single-Role
+PARTY_042,PARTY_042 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Sharjah,1,Single-Role
+PARTY_043,PARTY_043 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Ajman,2,Single-Role
+PARTY_044,PARTY_044 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Dubai,1,Single-Role
+PARTY_045,PARTY_045 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Dubai,2,Single-Role
+PARTY_046,PARTY_046 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Sharjah,1,Single-Role
+PARTY_047,PARTY_047 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Dubai,1,Single-Role
+PARTY_048,PARTY_048 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Umm Al Quwain,1,Single-Role
+PARTY_049,PARTY_049 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Sharjah,1,Single-Role
+PARTY_050,PARTY_050 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Sharjah,1,Single-Role
+PARTY_051,PARTY_051 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Sharjah,1,Single-Role
+PARTY_052,PARTY_052 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Ajman,2,Single-Role
+PARTY_053,PARTY_053 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Umm Al Quwain,1,Single-Role
+PARTY_054,PARTY_054 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Sharjah,1,Single-Role
+PARTY_055,PARTY_055 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Ras Al Khaimah,1,Single-Role
+PARTY_056,PARTY_056 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Dubai,1,Single-Role
+PARTY_057,PARTY_057 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Ras Al Khaimah,1,Single-Role
+PARTY_058,PARTY_058 (Domestic Steel Customer),Domestic Steel Customer (UAE),1,0,0,0,0,0,UAE,Sharjah,1,Single-Role
+PARTY_059,PARTY_059 (Export Steel Customer),Export Steel Customer (KSA),1,0,0,0,0,0,Saudi Arabia,Saudi Arabia,1,Single-Role
+PARTY_060,PARTY_060 (Export Steel Customer),Export Steel Customer (KSA),1,0,0,0,0,0,Saudi Arabia,Saudi Arabia,1,Single-Role
+PARTY_061,PARTY_061 (Export Steel Customer),Export Steel Customer (KSA),1,0,0,0,0,0,Saudi Arabia,Saudi Arabia,1,Single-Role
+PARTY_062,PARTY_062 (Export Steel Customer),Export Steel Customer (KSA),1,0,0,0,0,0,Saudi Arabia,Saudi Arabia,1,Single-Role
+PARTY_063,PARTY_063 (Export Steel Customer),Export Steel Customer (KSA),1,0,0,0,0,0,Saudi Arabia,Saudi Arabia,1,Single-Role
+PARTY_064,PARTY_064 (Export Steel Customer),Export Steel Customer (KSA),1,0,0,0,0,0,Saudi Arabia,Saudi Arabia,1,Single-Role
+PARTY_065,PARTY_065 (Overseas Mill / Exporter),Overseas Mill / Exporter,0,0,1,0,0,0,China,China,1,Single-Role
+PARTY_066,PARTY_066 (Overseas Mill / Exporter),Overseas Mill / Exporter,0,0,1,0,0,0,China,China,1,Single-Role
+PARTY_067,PARTY_067 (Overseas Mill / Exporter),Overseas Mill / Exporter,0,0,1,0,0,0,China,China,1,Single-Role
+PARTY_068,PARTY_068 (Overseas Mill / Exporter),Overseas Mill / Exporter,0,0,1,0,0,0,China,China,1,Single-Role
+PARTY_069,PARTY_069 (Overseas Mill / Exporter),Overseas Mill / Exporter,0,0,1,0,0,0,India,India,1,Single-Role
+PARTY_070,PARTY_070 (Overseas Mill / Exporter),Overseas Mill / Exporter,0,0,1,0,0,0,China,China,1,Single-Role
+PARTY_071,"PARTY_071 (Logistics, Slitting & Clearing Vendor)","Logistics, Slitting & Clearing Vendor",0,0,0,1,0,0,UAE,Dubai,1,Single-Role
+PARTY_072,"PARTY_072 (Logistics, Slitting & Clearing Vendor)","Logistics, Slitting & Clearing Vendor",0,0,0,1,0,0,UAE,Dubai,2,Single-Role
+PARTY_073,"PARTY_073 (Logistics, Slitting & Clearing Vendor)","Logistics, Slitting & Clearing Vendor",0,0,0,1,0,0,UAE,Dubai,3,Single-Role
+PARTY_074,"PARTY_074 (Logistics, Slitting & Clearing Vendor)","Logistics, Slitting & Clearing Vendor",0,0,0,1,0,0,UAE,Dubai,1,Single-Role
+PARTY_075,"PARTY_075 (Logistics, Slitting & Clearing Vendor)","Logistics, Slitting & Clearing Vendor",0,0,0,1,0,0,UAE,Dubai,1,Single-Role
+PARTY_076,"PARTY_076 (Logistics, Slitting & Clearing Vendor)","Logistics, Slitting & Clearing Vendor",0,0,0,1,0,0,UAE,Dubai,1,Single-Role
+PARTY_077,"PARTY_077 (Logistics, Slitting & Clearing Vendor)","Logistics, Slitting & Clearing Vendor",0,0,0,1,0,0,UAE,Abu Dhabi,1,Single-Role
+PARTY_078,"PARTY_078 (Logistics, Slitting & Clearing Vendor)","Logistics, Slitting & Clearing Vendor",0,0,0,1,0,0,UAE,UAE,1,Single-Role
+PARTY_079,"PARTY_079 (Logistics, Slitting & Clearing Vendor)","Logistics, Slitting & Clearing Vendor",0,0,0,1,0,0,UAE,Dubai,1,Single-Role
+PARTY_080,"PARTY_080 (Logistics, Slitting & Clearing Vendor)","Logistics, Slitting & Clearing Vendor",0,0,0,1,0,0,UAE,Dubai,1,Single-Role
+PARTY_081,"PARTY_081 (Logistics, Slitting & Clearing Vendor)","Logistics, Slitting & Clearing Vendor",0,0,0,1,0,0,UAE,Dubai,2,Single-Role
+PARTY_082,"PARTY_082 (Logistics, Slitting & Clearing Vendor)","Logistics, Slitting & Clearing Vendor",0,0,0,1,0,0,UAE,Dubai,1,Single-Role
+PARTY_083,"PARTY_083 (Logistics, Slitting & Clearing Vendor)","Logistics, Slitting & Clearing Vendor",0,0,0,1,0,0,UAE,Dubai,1,Single-Role
+PARTY_084,"PARTY_084 (Logistics, Slitting & Clearing Vendor)","Logistics, Slitting & Clearing Vendor",0,0,0,1,0,0,UAE,Sharjah,1,Single-Role
+PARTY_085,"PARTY_085 (Logistics, Slitting & Clearing Vendor)","Logistics, Slitting & Clearing Vendor",0,0,0,1,0,0,UAE,Dubai,1,Single-Role
+PARTY_086,"PARTY_086 (Logistics, Slitting & Clearing Vendor)","Logistics, Slitting & Clearing Vendor",0,0,0,1,0,0,UAE,Dubai,1,Single-Role
+PARTY_087,"PARTY_087 (Logistics, Slitting & Clearing Vendor)","Logistics, Slitting & Clearing Vendor",0,0,0,1,0,0,UAE,Dubai,1,Single-Role
+PARTY_088,"PARTY_088 (Logistics, Slitting & Clearing Vendor)","Logistics, Slitting & Clearing Vendor",0,0,0,1,0,0,UAE,Dubai,2,Single-Role
+PARTY_089,"PARTY_089 (Logistics, Slitting & Clearing Vendor)","Logistics, Slitting & Clearing Vendor",0,0,0,1,0,0,UAE,Dubai,1,Single-Role
+PARTY_090,"PARTY_090 (Logistics, Slitting & Clearing Vendor)","Logistics, Slitting & Clearing Vendor",0,0,0,1,0,0,UAE,Dubai,1,Single-Role
+PARTY_091,"PARTY_091 (Logistics, Slitting & Clearing Vendor)","Logistics, Slitting & Clearing Vendor",0,0,0,1,0,0,UAE,Dubai,1,Single-Role
+PARTY_092,"PARTY_092 (Logistics, Slitting & Clearing Vendor)","Logistics, Slitting & Clearing Vendor",0,0,0,1,0,0,UAE,Dubai,1,Single-Role
+PARTY_093,"PARTY_093 (Logistics, Slitting & Clearing Vendor)","Logistics, Slitting & Clearing Vendor",0,0,0,1,0,0,UAE,Dubai,1,Single-Role
+PARTY_094,"PARTY_094 (Logistics, Slitting & Clearing Vendor)","Logistics, Slitting & Clearing Vendor",0,0,0,1,0,0,UAE,Dubai,1,Single-Role
+PARTY_095,PARTY_095 (Administrative / Commission Counterparty),Administrative / Commission Counterparty,0,0,0,0,1,0,UAE,UAE,1,Single-Role
+PARTY_096,PARTY_096 (Administrative / Commission Counterparty),Administrative / Commission Counterparty,0,0,0,0,1,0,UAE,UAE,1,Single-Role
+PARTY_097,"PARTY_097 (Logistics, Slitting & Clearing Vendor)","Logistics, Slitting & Clearing Vendor",0,0,0,1,0,0,UAE,UAE,1,Single-Role
+PAYROLL_POOL,PAYROLL_POOL (Aggregated Employee Salaries),Internal Payroll Pool,0,0,0,0,1,0,UAE,UAE,1,Single-Role
+GOVT_VISA_SERVICES,GOVT_VISA_SERVICES (UAE Immigration),Government & Regulatory,0,0,0,0,1,0,UAE,UAE,1,Single-Role
+GOVT_ECONOMIC_DEPT,GOVT_ECONOMIC_DEPT (Trade Licensing),Government & Regulatory,0,0,0,0,1,0,UAE,UAE,1,Single-Role
+COMMISSION_AGENT_01,COMMISSION_AGENT_01 (Sales Agent),External Commission Agent,0,0,0,0,1,0,UAE,UAE,1,Single-Role
+COMMISSION_AGENT_02,COMMISSION_AGENT_02 (Sales Agent),External Commission Agent,0,0,0,0,1,0,UAE,UAE,1,Single-Role

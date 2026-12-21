@@ -1,0 +1,23 @@
+source_sheet,rule_id,action,rows_affected,reason
+PURCHASE,PUR-01,Dropped embedded subtotal rows & unnamed Col Q scratchpad,6,Prevent double-counting section SUM rows and coil-return scratch notes in Q78:Q86
+PURCHASE,PUR-02,Unmerged K10:O12 on Inv 239 into 3 distinct line items,3,"Recovered exact weights (7.540, 8.482, 7.905 MT) from K10 formula '=7.54+8.482+7.905' @ AED 2,100/MT"
+CN PARTY,CNP-01,Excluded 4 subtotal rows (incl. buggy row 22 double-count) & normalized Inv 5 reference,5,"Row 22 summed intermediate subtotals (181,312 vs true 94,846.55); mapped NDGT2026/005 -> supplier_inv_no '5'"
+SALSE,SAL-01,Separated 15 INV-CANCELLED rows into clean_voided_sales_invoices.csv,15,Prevent zero-value voided invoices from distorting active order counts and AOV
+SALSE,SAL-02,"Removed exact cell-for-cell duplicate Row 196 (PFGS/2026/DN/0121 = AED 56,105.24 net)",1,Identical across all columns to Row 194; preserved Row 195 (reused DN/0120) with explicit flag for audit
+SALSE,SAL-03,"Reconstructed missing TOTAL AMOUNT in cell M80 (' ' -> AED 59,292.45)",1,"Cell M80 contained a space instead of =K80+L80 (56,469.00 + 2,823.45)"
+SALSE,SAL-04,Corrected Row 32 decimal weight typo (qty_mt_raw=90.040 -> qty_mt_clean=9.040 MT),1,"8 pcs of 2000x6000x12mm sheet weigh 9.040 MT (1.130 MT/pc per Row 35), not 90.040 MT"
+CN PRIME,CNPR-01,Normalized PFGS2026INV082 -> PFGS/2026/INV/082 & dropped 10 subtotal/placeholder rows,1,Restored 100% foreign-key referential integrity to clean_domestic_sales.document_no
+Export,EXP-01,Eliminated 5 subtotal rows incl. K346 100% double-count (AED 13.63M -> AED 6.81M),5,"K346 summed intermediate subtotals (rows 13, 71, 275); retained 8 verified multi-truck bundle pairs"
+Export,EXP-02,Parsed 53 tab-polluted October 2025 text dates to ISO YYYY-MM-DD,53,Trailing '\t' characters caused Excel to store dates as strings
+Export,EXP-03,Corrected 4 copy-down QTY MT outliers in qty_mt_clean (raw preserved),4,"Rows 142, 158, 172, 201 had copied weight from row above while billing accurate NET AMOUNT"
+Import,IMP-01,Normalized two-tables-in-one layout into 17 shipments + 36 USD payment instalments,53,"Filled down multi-shipment contract headers (rows 23-25, 36-37) and dropped 14 subtotal/shifted-formula rows (incl. buggy rows 57 & 67)"
+Import,IMP-02,Corrected Row 19 CONTRACT DATE month/day inversion (2025-11-04 -> 2025-06-04),1,Contract code ends in 20250604 and advance wire occurred 2025-06-16 prior to 2025-08-25 invoice
+Services,SRV-01,"Split 5 clearing bills into AED 36,405.44 commission OpEx vs AED 2,088,782.43 pass-through cargo base",5,Reconciled with PURCHASE Row 51 & PAYMENT PAYBLE Row 70 to prevent AED 2.09M OpEx overstatement
+Services,SRV-02,"Reclassified Row 117 (AED 133,500 'NEW 6 TON PICKUP') as CAPEX_FIXED_ASSET",1,Fixed-asset vehicle purchase must not inflate period operating expenses
+Expenses,EXPN-01,Deduplicated accounting invoice IN26016 (merged Row 58 PENDING accrual into Row 63 settlement),1,"Prevented AED 1,000 double-counting; flagged Rows 20-21 (same receipt no on 29-Sep & 30-Sep) for review"
+Expenses,EXPN-02,"Anonymized all employee names/salaries, agent names, cheque numbers & bank TT IDs",63,Applied Option A payroll pool privacy & redacted banking references
+PAYMENT RECEIVABLE,AR-01,Excluded accidental copy-paste block below Table1 (rows 58-120) & fixed H18 instalment balance bug,63,"Eliminated duplicate INV/001 and AED 183,835.58 receivable overstatement on INV/013"
+PAYMENT RECEIVABLE,AR-02,Corrected 4 New-Year date typos (2025-01-15 -> 2026-01-15) and rescued 3 dates from CHEQ NO/TT column,7,Receipt dates cannot precede Nov/Dec 2025 invoice dates; rows 21-23 had Jan-2026 dates in Col J
+PAYMENT PAYBLE,AP-01,"Unmerged 8 multi-cheque blocks, rescued AED 169,724 from CHEQUE NO text & computed missing Dec-2025 balances",15,"Rows 61-62 embedded cheque amounts in Col J; rows 90-97 (AED 1,069,437.45 unpaid) had blank BALANCE cells"
+PAYMENT PAYBLE,AP-02,Corrected Row 66 mistyped invoice 40082 -> 40046 and '12-DEP-25' date typo,2,Restored 100% foreign-key match across all 47 numbered service payable rows
+ALL SHEETS,ENT-01,Canonicalized 18 multi-spelling alias rules into 97 unique anonymized counterparties,680,"Stripped tabs/newlines/quotes, unified legal suffixes & typos, and mapped all PII to deterministic tokens"

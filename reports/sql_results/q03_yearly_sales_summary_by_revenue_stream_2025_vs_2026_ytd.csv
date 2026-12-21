@@ -1,0 +1,7 @@
+sales_year,revenue_stream,document_count,known_tonnage_mt,net_revenue_aed,output_vat_aed,gross_billed_aed,share_of_year_net_revenue_pct
+2025,1. UAE Domestic Tax Invoices,35,1354.349,3076986.98,153849.34,3230836.32,37.09
+2025,4. KSA Overland Exports (Zero-Rated),49,2499.744,5219074.3,0.0,5219074.3,62.91
+2026,1. UAE Domestic Tax Invoices,71,270.304,10603061.18,530153.09,11133214.24,70.88
+2026,2. UAE Domestic Delivery Notes (Uninvoiced),37,0.0,2923312.54,146165.63,3069478.16,19.54
+2026,3. Less: UAE Customer Credit Notes (Returns),3,0.0,-160838.0,-8041.9,-168879.9,-1.08
+2026,4. KSA Overland Exports (Zero-Rated),14,742.538,1594018.52,0.0,1594018.52,10.66

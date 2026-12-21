@@ -1,0 +1,15 @@
+stream_group,stream_name,records,native_currency,net_native,vat_aed,gross_aed_equiv,accounting_treatment
+Revenue,Domestic Sales - Tax Invoices (SALSE INV),136,AED,13680048.17,684002.41,14364050.58,Operating Revenue (excl. 5% Output VAT); note M80 blank total fixed
+Revenue,"Domestic Sales - Delivery Notes (SALSE DN, raw before dedup)",39,AED,2979417.78,148970.89,3128388.67,Uninvoiced/provisional dispatches (Aug-Sep 2026); includes 1 exact duplicate row (DN/0121)
+Revenue,Domestic Sales - Cancelled Invoices,15,AED,0.0,0.0,0.0,Voided invoice numbers; exclude from active order counts & AOV
+Contra-Revenue,Customer Tax Credit Notes (CN PRIME),6,AED,-160838.0,-8041.9,-168879.9,Deduct from Domestic Sales Revenue (reverses 3 local invoices)
+Revenue,"Export Sales to KSA (Export, 0% VAT)",271,AED,6813092.81,0.0,6813092.81,Zero-rated Export Revenue (raw cell K346 double-counted to 13.63M!)
+Procurement,Domestic Steel Purchases (PURCHASE),138,AED,13837003.61,640624.03,14477627.64,Domestic inventory/stock purchases (excl. recoverable 5% Input VAT)
+Contra-Procurement,Supplier Credit Notes (CN PARTY),5,AED,-94846.55,-4742.33,-99588.88,Deduct from Domestic Steel Purchases (raw row 22 double-counted to 181.3k!)
+Procurement (USD),Overseas Mill Imports - Commercial Invoices (Import),17,USD,4206659.69,0.0,15448957.71,USD mill shipments converted @ 3.6725 peg; 54% of MT unsold/open as of Jan-Jun 2026!
+Cash Outflow (USD),Overseas Mill Wire Payments Made (Import Col K),36,USD,3520988.54,0.0,12930830.41,"Advance & balance USD wires; USD 685,671.47 remains open on 2 Jun-2026 contracts"
+Direct Operational Cost,"Logistics, Slitting, Port Clearance & Customs Duty (Services)",165,AED,305016.83,7839.73,312856.56,True direct operational service & logistics cost
+Direct Operational Cost,Customs/Trade Clearing Commission Fee Only (5 Clearing Bills),5,AED,36405.44,106259.39,142664.83,Actual ~1.72% clearing agent commission + assessed 5% Import VAT
+Non-Expense Pass-Through,Customs/VAT Valuation Cargo Base on Clearing Bills (EXCLUDE from OpEx),5,AED,2088782.43,0.0,2088782.43,Pass-through cargo principal already counted in PURCHASE/Import - DO NOT double-count as expense!
+Capital Expenditure (CapEx),Vehicle Fixed Asset - 6 Ton Pickup Truck (Services Row 117),1,AED,133500.0,6675.0,140175.0,"Balance-sheet fixed asset (CapEx), NOT period operating expense"
+Operating Overhead (SG&A),"Payroll, Sales Commissions, Visas, PRO/Typing, License, Accounting (Expenses)",64,AED,555181.0,0.0,555181.0,"SG&A Operating Expenses (check 1 potential duplicate accrual IN26016 = AED 1,000 in Phase 3)"

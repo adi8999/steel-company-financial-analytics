@@ -1,0 +1,13 @@
+# Protect raw confidential source data and internal unredacted diagnostic exports
+data/raw/
+data/internal/
+reports/internal/
+*.key_map.csv
+*_pii_*
+
+# Python / Jupyter / OS
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+.venv/
+venv/

@@ -1,0 +1,235 @@
+expense_fact_id,txn_date,document_no,party_id,cost_pool,expense_category,accounting_treatment,payment_method,payment_status,raw_billed_net_aed,verified_opex_aed,passthrough_cargo_base_aed,capex_fixed_asset_aed,vat_aed
+EXP_1,2025-04-28,2567293,GOVT_VISA_SERVICES,"SG&A, Payroll & Commissions",Employee Visa & Immigration,VERIFIED_SG&A_OPEX,Cash,PAID,7936.0,7936.0,0.0,0.0,0.0
+EXP_2,2025-05-01,PAYROLL_BATCH,PAYROLL_POOL,"SG&A, Payroll & Commissions",Payroll & Salaries,VERIFIED_SG&A_OPEX,Cash,PAID,3000.0,3000.0,0.0,0.0,0.0
+EXP_3,2025-06-01,PAYROLL_BATCH,PAYROLL_POOL,"SG&A, Payroll & Commissions",Payroll & Salaries,VERIFIED_SG&A_OPEX,Cash,PAID,3000.0,3000.0,0.0,0.0,0.0
+EXP_4,2025-07-01,PAYROLL_BATCH,PAYROLL_POOL,"SG&A, Payroll & Commissions",Payroll & Salaries,VERIFIED_SG&A_OPEX,Cash,PAID,3000.0,3000.0,0.0,0.0,0.0
+EXP_5,2025-06-26,1901202199846,PARTY_095,"SG&A, Payroll & Commissions",PRO & Typing Fees,VERIFIED_SG&A_OPEX,Cash,PAID,185.0,185.0,0.0,0.0,0.0
+EXP_6,2025-06-26,1901202199847,PARTY_095,"SG&A, Payroll & Commissions",PRO & Typing Fees,VERIFIED_SG&A_OPEX,Cash,PAID,185.0,185.0,0.0,0.0,0.0
+EXP_7,2025-07-11,1901202200218,PARTY_095,"SG&A, Payroll & Commissions",PRO & Typing Fees,VERIFIED_SG&A_OPEX,Cash,PAID,185.0,185.0,0.0,0.0,0.0
+EXP_8,2025-07-11,1901202200219,PARTY_095,"SG&A, Payroll & Commissions",PRO & Typing Fees,VERIFIED_SG&A_OPEX,Cash,PAID,185.0,185.0,0.0,0.0,0.0
+EXP_9,2025-08-01,PAYROLL_BATCH,PAYROLL_POOL,"SG&A, Payroll & Commissions",Payroll & Salaries,VERIFIED_SG&A_OPEX,WPS Bank Payroll,PAID,3000.0,3000.0,0.0,0.0,0.0
+EXP_10,2025-08-15,1901202201009,PARTY_095,"SG&A, Payroll & Commissions",PRO & Typing Fees,VERIFIED_SG&A_OPEX,Cheque,PAID,41.0,41.0,0.0,0.0,0.0
+EXP_11,2025-08-16,1901202201035,PARTY_095,"SG&A, Payroll & Commissions",PRO & Typing Fees,VERIFIED_SG&A_OPEX,Cheque,PAID,250.0,250.0,0.0,0.0,0.0
+EXP_12,2025-08-16,1901202201043,PARTY_095,"SG&A, Payroll & Commissions",PRO & Typing Fees,VERIFIED_SG&A_OPEX,Cheque,PAID,250.0,250.0,0.0,0.0,0.0
+EXP_13,2025-08-18,1901202201060,PARTY_095,"SG&A, Payroll & Commissions",PRO & Typing Fees,VERIFIED_SG&A_OPEX,Cheque,PAID,220.0,220.0,0.0,0.0,0.0
+EXP_14,2025-09-01,PAYROLL_BATCH,PAYROLL_POOL,"SG&A, Payroll & Commissions",Payroll & Salaries,VERIFIED_SG&A_OPEX,WPS Bank Payroll,PAID,3000.0,3000.0,0.0,0.0,0.0
+EXP_15,2025-09-01,PAYROLL_BATCH,PAYROLL_POOL,"SG&A, Payroll & Commissions",Payroll & Salaries,VERIFIED_SG&A_OPEX,WPS Bank Payroll,PAID,30000.0,30000.0,0.0,0.0,0.0
+EXP_16,2025-09-18,1901202201809,PARTY_095,"SG&A, Payroll & Commissions",PRO & Typing Fees,VERIFIED_SG&A_OPEX,Cheque,PAID,155.0,155.0,0.0,0.0,0.0
+EXP_17,2025-09-18,1901202201810,PARTY_095,"SG&A, Payroll & Commissions",PRO & Typing Fees,VERIFIED_SG&A_OPEX,Cheque,PAID,155.0,155.0,0.0,0.0,0.0
+EXP_18,2025-09-29,1901202202019,PARTY_095,"SG&A, Payroll & Commissions",PRO & Typing Fees,VERIFIED_SG&A_OPEX,Cheque,PAID,313.0,313.0,0.0,0.0,0.0
+EXP_19,2025-09-30,1901202202019,PARTY_095,"SG&A, Payroll & Commissions",PRO & Typing Fees,VERIFIED_SG&A_OPEX,Cheque,PAID,313.0,313.0,0.0,0.0,0.0
+EXP_20,2025-10-01,1901202202084,PARTY_095,"SG&A, Payroll & Commissions",PRO & Typing Fees,VERIFIED_SG&A_OPEX,Cheque,PAID,580.0,580.0,0.0,0.0,0.0
+EXP_21,2025-10-01,PAYROLL_BATCH,PAYROLL_POOL,"SG&A, Payroll & Commissions",Payroll & Salaries,VERIFIED_SG&A_OPEX,WPS Bank Payroll,PAID,3000.0,3000.0,0.0,0.0,0.0
+EXP_22,2025-10-01,PAYROLL_BATCH,PAYROLL_POOL,"SG&A, Payroll & Commissions",Payroll & Salaries,VERIFIED_SG&A_OPEX,WPS Bank Payroll,PAID,30000.0,30000.0,0.0,0.0,0.0
+EXP_23,2025-10-09,1901202202287,PARTY_095,"SG&A, Payroll & Commissions",PRO & Typing Fees,VERIFIED_SG&A_OPEX,Cheque,PAID,155.0,155.0,0.0,0.0,0.0
+EXP_24,2025-10-10,1901202202300,PARTY_095,"SG&A, Payroll & Commissions",PRO & Typing Fees,VERIFIED_SG&A_OPEX,Cheque,PAID,155.0,155.0,0.0,0.0,0.0
+EXP_25,2025-10-10,1901202202311,PARTY_095,"SG&A, Payroll & Commissions",PRO & Typing Fees,VERIFIED_SG&A_OPEX,Cheque,PAID,155.0,155.0,0.0,0.0,0.0
+EXP_26,2025-10-11,1901202202329,PARTY_095,"SG&A, Payroll & Commissions",PRO & Typing Fees,VERIFIED_SG&A_OPEX,Cheque,PAID,155.0,155.0,0.0,0.0,0.0
+EXP_27,2025-10-16,1901202202455,PARTY_095,"SG&A, Payroll & Commissions",PRO & Typing Fees,VERIFIED_SG&A_OPEX,Cheque,PAID,155.0,155.0,0.0,0.0,0.0
+EXP_28,2025-10-17,1901202202472,PARTY_095,"SG&A, Payroll & Commissions",PRO & Typing Fees,VERIFIED_SG&A_OPEX,Cheque,PAID,155.0,155.0,0.0,0.0,0.0
+EXP_29,2025-10-17,1901202202473,PARTY_095,"SG&A, Payroll & Commissions",PRO & Typing Fees,VERIFIED_SG&A_OPEX,Cheque,PAID,155.0,155.0,0.0,0.0,0.0
+EXP_30,2025-10-31,1901202202781,PARTY_095,"SG&A, Payroll & Commissions",PRO & Typing Fees,VERIFIED_SG&A_OPEX,Cheque,PAID,155.0,155.0,0.0,0.0,0.0
+EXP_31,2025-11-01,PAYROLL_BATCH,PAYROLL_POOL,"SG&A, Payroll & Commissions",Payroll & Salaries,VERIFIED_SG&A_OPEX,WPS Bank Payroll,PAID,3000.0,3000.0,0.0,0.0,0.0
+EXP_32,2025-11-01,PAYROLL_BATCH,PAYROLL_POOL,"SG&A, Payroll & Commissions",Payroll & Salaries,VERIFIED_SG&A_OPEX,WPS Bank Payroll,PAID,30000.0,30000.0,0.0,0.0,0.0
+EXP_33,2025-11-15,1901202203103,PARTY_095,"SG&A, Payroll & Commissions",PRO & Typing Fees,VERIFIED_SG&A_OPEX,Unpaid / Pending,PENDING,155.0,155.0,0.0,0.0,0.0
+EXP_34,2025-11-19,1901202203272,PARTY_095,"SG&A, Payroll & Commissions",PRO & Typing Fees,VERIFIED_SG&A_OPEX,Unpaid / Pending,PENDING,250.0,250.0,0.0,0.0,0.0
+EXP_35,2025-12-01,PAYROLL_BATCH,PAYROLL_POOL,"SG&A, Payroll & Commissions",Payroll & Salaries,VERIFIED_SG&A_OPEX,WPS Bank Payroll,PAID,3000.0,3000.0,0.0,0.0,0.0
+EXP_36,2025-12-01,PAYROLL_BATCH,PAYROLL_POOL,"SG&A, Payroll & Commissions",Payroll & Salaries,VERIFIED_SG&A_OPEX,WPS Bank Payroll,PAID,30000.0,30000.0,0.0,0.0,0.0
+EXP_37,2025-12-04,1901202203584,PARTY_095,"SG&A, Payroll & Commissions",PRO & Typing Fees,VERIFIED_SG&A_OPEX,Unpaid / Pending,PENDING,105.0,105.0,0.0,0.0,0.0
+EXP_38,2025-12-04,1901202203586,PARTY_095,"SG&A, Payroll & Commissions",PRO & Typing Fees,VERIFIED_SG&A_OPEX,Unpaid / Pending,PENDING,155.0,155.0,0.0,0.0,0.0
+EXP_39,2025-12-05,1901202203597,PARTY_095,"SG&A, Payroll & Commissions",PRO & Typing Fees,VERIFIED_SG&A_OPEX,Unpaid / Pending,PENDING,150.0,150.0,0.0,0.0,0.0
+EXP_40,2026-01-01,PAYROLL_BATCH,PAYROLL_POOL,"SG&A, Payroll & Commissions",Payroll & Salaries,VERIFIED_SG&A_OPEX,WPS Bank Payroll,PAID,3000.0,3000.0,0.0,0.0,0.0
+EXP_41,2026-01-01,PAYROLL_BATCH,PAYROLL_POOL,"SG&A, Payroll & Commissions",Payroll & Salaries,VERIFIED_SG&A_OPEX,WPS Bank Payroll,PAID,30000.0,30000.0,0.0,0.0,0.0
+EXP_42,2026-02-01,PAYROLL_BATCH,PAYROLL_POOL,"SG&A, Payroll & Commissions",Payroll & Salaries,VERIFIED_SG&A_OPEX,WPS Bank Payroll,PAID,3000.0,3000.0,0.0,0.0,0.0
+EXP_43,2026-02-01,PAYROLL_BATCH,PAYROLL_POOL,"SG&A, Payroll & Commissions",Payroll & Salaries,VERIFIED_SG&A_OPEX,WPS Bank Payroll,PAID,30000.0,30000.0,0.0,0.0,0.0
+EXP_44,2026-02-07,1901202204990,PARTY_095,"SG&A, Payroll & Commissions",PRO & Typing Fees,VERIFIED_SG&A_OPEX,Unpaid / Pending,PENDING,155.0,155.0,0.0,0.0,0.0
+EXP_45,2026-02-10,1901202205032,PARTY_095,"SG&A, Payroll & Commissions",PRO & Typing Fees,VERIFIED_SG&A_OPEX,Unpaid / Pending,PENDING,155.0,155.0,0.0,0.0,0.0
+EXP_46,2026-02-10,1901202205030,PARTY_095,"SG&A, Payroll & Commissions",PRO & Typing Fees,VERIFIED_SG&A_OPEX,Unpaid / Pending,PENDING,155.0,155.0,0.0,0.0,0.0
+EXP_47,2026-02-10,1901202205031,PARTY_095,"SG&A, Payroll & Commissions",PRO & Typing Fees,VERIFIED_SG&A_OPEX,Unpaid / Pending,PENDING,155.0,155.0,0.0,0.0,0.0
+EXP_48,2026-02-16,COMM_VOUCHER_1,COMMISSION_AGENT_01,"SG&A, Payroll & Commissions",Sales Commissions,VERIFIED_SG&A_OPEX,Cheque,PAID,12000.0,12000.0,0.0,0.0,0.0
+EXP_49,2026-02-10,PAYROLL_BATCH,PAYROLL_POOL,"SG&A, Payroll & Commissions",Payroll & Salaries,VERIFIED_SG&A_OPEX,WPS Bank Payroll,PAID,30000.0,30000.0,0.0,0.0,0.0
+EXP_50,2026-03-02,26006,PARTY_096,"SG&A, Payroll & Commissions",Accounting & Audit Fees,VERIFIED_SG&A_OPEX,Cash,PAID,1000.0,1000.0,0.0,0.0,0.0
+EXP_51,2026-03-04,25212533,GOVT_ECONOMIC_DEPT,"SG&A, Payroll & Commissions",Trade License & Regulatory,VERIFIED_SG&A_OPEX,Cash,PAID,12890.0,12890.0,0.0,0.0,0.0
+EXP_52,2026-03-04,2567293,GOVT_VISA_SERVICES,"SG&A, Payroll & Commissions",Employee Visa & Immigration,VERIFIED_SG&A_OPEX,Cash,PAID,7851.0,7851.0,0.0,0.0,0.0
+EXP_53,2026-03-10,COMM_VOUCHER_2,PARTY_034,"SG&A, Payroll & Commissions",Sales Commissions,VERIFIED_SG&A_OPEX,Cash,PAID,2700.0,2700.0,0.0,0.0,0.0
+EXP_54,2026-03-11,PAYROLL_BATCH,PAYROLL_POOL,"SG&A, Payroll & Commissions",Payroll & Salaries,VERIFIED_SG&A_OPEX,WPS Bank Payroll,PAID,30000.0,30000.0,0.0,0.0,0.0
+EXP_55,2026-04-05,COMM_VOUCHER_3,COMMISSION_AGENT_02,"SG&A, Payroll & Commissions",Sales Commissions,VERIFIED_SG&A_OPEX,Cash,PAID,2000.0,2000.0,0.0,0.0,0.0
+EXP_56,2026-04-07,COMM_VOUCHER_4,COMMISSION_AGENT_01,"SG&A, Payroll & Commissions",Sales Commissions,VERIFIED_SG&A_OPEX,Cheque,PAID,112750.0,112750.0,0.0,0.0,0.0
+EXP_57,2026-05-07,PAYROLL_BATCH,PAYROLL_POOL,"SG&A, Payroll & Commissions",Payroll & Salaries,VERIFIED_SG&A_OPEX,WPS Bank Payroll,PAID,30000.0,30000.0,0.0,0.0,0.0
+EXP_58,2026-04-17,IN26016,PARTY_096,"SG&A, Payroll & Commissions",Accounting & Audit Fees,VERIFIED_SG&A_OPEX,Cash,PAID,1000.0,1000.0,0.0,0.0,0.0
+EXP_59,2026-06-01,PAYROLL_BATCH,PAYROLL_POOL,"SG&A, Payroll & Commissions",Payroll & Salaries,VERIFIED_SG&A_OPEX,WPS Bank Payroll,PAID,30000.0,30000.0,0.0,0.0,0.0
+EXP_60,2026-07-01,PAYROLL_BATCH,PAYROLL_POOL,"SG&A, Payroll & Commissions",Payroll & Salaries,VERIFIED_SG&A_OPEX,WPS Bank Payroll,PAID,30000.0,30000.0,0.0,0.0,0.0
+EXP_61,2026-06-16,IN26032,PARTY_096,"SG&A, Payroll & Commissions",Accounting & Audit Fees,VERIFIED_SG&A_OPEX,Cash,PAID,1000.0,1000.0,0.0,0.0,0.0
+EXP_62,2026-07-01,IN26036,PARTY_096,"SG&A, Payroll & Commissions",Accounting & Audit Fees,VERIFIED_SG&A_OPEX,Cash,PAID,1000.0,1000.0,0.0,0.0,0.0
+EXP_63,2026-08-01,COMM_VOUCHER_5,COMMISSION_AGENT_01,"SG&A, Payroll & Commissions",Sales Commissions,VERIFIED_SG&A_OPEX,Bank Wire (TT),PAID,26362.0,26362.0,0.0,0.0,0.0
+SRV_1,2025-05-27,242765,PARTY_071,"Direct Logistics, Slitting & Clearing",Coil Slitting & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1715.3,1715.3,0.0,0.0,85.77
+SRV_2,2025-05-27,242765,PARTY_071,"Direct Logistics, Slitting & Clearing",Port Gate Pass & Road Tolls,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,35.75,35.75,0.0,0.0,0.0
+SRV_3,2025-05-27,242766,PARTY_071,"Direct Logistics, Slitting & Clearing",Coil Slitting & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1911.65,1911.65,0.0,0.0,95.58
+SRV_4,2025-05-27,242766,PARTY_071,"Direct Logistics, Slitting & Clearing",Port Gate Pass & Road Tolls,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,35.75,35.75,0.0,0.0,0.0
+SRV_5,2025-05-28,77,PARTY_072,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,850.0,850.0,0.0,0.0,42.5
+SRV_6,2025-05-28,77,PARTY_072,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,40.0,40.0,0.0,0.0,0.0
+SRV_7,2025-05-31,5561,PARTY_073,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,850.0,850.0,0.0,0.0,42.5
+SRV_8,2025-06-03,242790,PARTY_071,"Direct Logistics, Slitting & Clearing",Coil Slitting & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,3625.2,3625.2,0.0,0.0,181.26
+SRV_9,2025-06-30,242841,PARTY_071,"Direct Logistics, Slitting & Clearing",Port Gate Pass & Road Tolls,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,35.75,35.75,0.0,0.0,0.0
+SRV_10,2025-07-02,103,PARTY_072,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,950.0,950.0,0.0,0.0,47.5
+SRV_11,2025-07-02,103,PARTY_072,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,200.0,200.0,0.0,0.0,0.0
+SRV_12,2025-07-25,3496,PARTY_074,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,900.0,900.0,0.0,0.0,45.0
+SRV_13,2025-07-23,INVGCC25070183,PARTY_075,"Direct Logistics, Slitting & Clearing",Cross-Border Export Freight (Riyadh),DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,3227.0,3227.0,0.0,0.0,0.0
+SRV_14,2025-07-23,INVGCC25070184,PARTY_075,"Direct Logistics, Slitting & Clearing",Cross-Border Export Freight (Riyadh),DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,3237.0,3237.0,0.0,0.0,0.0
+SRV_15,2025-08-15,137,PARTY_072,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,850.0,850.0,0.0,0.0,42.5
+SRV_16,2025-09-12,2672,PARTY_076,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1113.28,1113.28,0.0,0.0,55.66
+SRV_17,2025-09-15,M3S/2025-0821,PARTY_077,"Direct Logistics, Slitting & Clearing",Port & Customs Clearance,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1490.0,1490.0,0.0,0.0,12.5
+SRV_18,2025-09-18,243091,PARTY_071,"Direct Logistics, Slitting & Clearing",Warehouse Loading & Storage,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,750.0,750.0,0.0,0.0,37.5
+SRV_19,2025-09-18,57951,PARTY_078,"Direct Logistics, Slitting & Clearing",Port & Customs Clearance,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,713.5,713.5,0.0,0.0,20.0
+SRV_20,2025-10-09,243167,PARTY_071,"Direct Logistics, Slitting & Clearing",Warehouse Loading & Storage,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,600.0,600.0,0.0,0.0,30.0
+SRV_21,2025-10-09,243171,PARTY_071,"Direct Logistics, Slitting & Clearing",Warehouse Loading & Storage,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,290.05,290.05,0.0,0.0,14.5
+SRV_22,2025-10-11,243166,PARTY_071,"Direct Logistics, Slitting & Clearing",Warehouse Loading & Storage,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1200.0,1200.0,0.0,0.0,60.0
+SRV_23,2025-10-11,177,PARTY_072,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,750.0,750.0,0.0,0.0,37.5
+SRV_24,2025-10-16,243180,PARTY_071,"Direct Logistics, Slitting & Clearing",Warehouse Loading & Storage,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,300.0,300.0,0.0,0.0,15.0
+SRV_25,2025-10-17,243193,PARTY_071,"Direct Logistics, Slitting & Clearing",Warehouse Loading & Storage,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1106.69,1106.69,0.0,0.0,55.33
+SRV_26,2025-10-22,243199,PARTY_071,"Direct Logistics, Slitting & Clearing",Port Gate Pass & Road Tolls,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,287.75,287.75,0.0,0.0,0.0
+SRV_27,2025-10-22,40023,PARTY_079,"Direct Logistics, Slitting & Clearing",Cross-Border Export Freight (Riyadh),DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,5330.0,5330.0,0.0,0.0,0.0
+SRV_28,2025-10-22,40024,PARTY_079,"Direct Logistics, Slitting & Clearing",Cross-Border Export Freight (Riyadh),DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,7945.0,7945.0,0.0,0.0,0.0
+SRV_29,2025-10-22,40025,PARTY_079,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,13122.5,13122.5,0.0,0.0,0.0
+SRV_30,2025-10-24,2707,PARTY_076,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,600.0,600.0,0.0,0.0,30.0
+SRV_31,2025-10-27,243215,PARTY_071,"Direct Logistics, Slitting & Clearing",Warehouse Loading & Storage,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1200.0,1200.0,0.0,0.0,60.0
+SRV_32,2025-10-27,243220,PARTY_071,"Direct Logistics, Slitting & Clearing",Warehouse Loading & Storage,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,750.0,750.0,0.0,0.0,37.5
+SRV_33,2025-10-29,243228,PARTY_071,"Direct Logistics, Slitting & Clearing",Warehouse Loading & Storage,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1050.0,1050.0,0.0,0.0,52.5
+SRV_34,2025-10-30,40042,PARTY_079,"Direct Logistics, Slitting & Clearing",Cross-Border Export Freight (Riyadh),DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,7825.0,7825.0,0.0,0.0,0.0
+SRV_35,2025-10-30,40043,PARTY_079,"Direct Logistics, Slitting & Clearing",Cross-Border Export Freight (Riyadh),DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,5330.0,5330.0,0.0,0.0,0.0
+SRV_36,2025-10-31,243236,PARTY_071,"Direct Logistics, Slitting & Clearing",Port Gate Pass & Road Tolls,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,250.0,250.0,0.0,0.0,0.0
+SRV_37,2025-10-31,40046,PARTY_079,"Direct Logistics, Slitting & Clearing",Cross-Border Export Freight (Riyadh),DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,7945.0,7945.0,0.0,0.0,0.0
+SRV_38,2025-11-01,243244,PARTY_071,"Direct Logistics, Slitting & Clearing",Warehouse Loading & Storage,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,540.3,540.3,0.0,0.0,27.02
+SRV_39,2025-11-04,243247,PARTY_071,"Direct Logistics, Slitting & Clearing",Coil Slitting & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,6525.35,6525.35,0.0,0.0,318.33
+SRV_40,2025-11-06,C0061125033,PARTY_080,"Direct Logistics, Slitting & Clearing",Customs/VAT Clearing Commission,OPEX_AND_PASSTHROUGH_CLEARING,Vendor Invoice / AP,BILLED_TO_AP,147554.8,2537.76,145017.04,0.0,7377.74
+SRV_41,2025-11-08,2728,PARTY_076,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,2152.0,2152.0,0.0,0.0,107.6
+SRV_42,2025-11-08,243256,PARTY_071,"Direct Logistics, Slitting & Clearing",Coil Slitting & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,2470.5,2470.5,0.0,0.0,123.53
+SRV_43,2025-11-10,INVGCC25110041,PARTY_075,"Direct Logistics, Slitting & Clearing",Cross-Border Export Freight (Riyadh),DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,4900.0,4900.0,0.0,0.0,0.0
+SRV_44,2025-11-10,219,PARTY_072,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,2550.0,2550.0,0.0,0.0,127.5
+SRV_45,2025-11-10,219,PARTY_072,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,160.0,160.0,0.0,0.0,0.0
+SRV_46,2025-11-10,220,PARTY_072,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,340.0,340.0,0.0,0.0,15.0
+SRV_47,2025-11-10,221,PARTY_072,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,890.0,890.0,0.0,0.0,42.5
+SRV_48,2025-11-13,243280,PARTY_071,"Direct Logistics, Slitting & Clearing",Cross-Border Export Freight (Riyadh),DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,537.2,537.2,0.0,0.0,22.5
+SRV_49,2025-11-14,224,PARTY_072,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1350.0,1350.0,0.0,0.0,67.5
+SRV_50,2025-11-22,24173,PARTY_081,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,474.44,474.44,0.0,0.0,23.72
+SRV_51,2025-11-24,40082,PARTY_079,"Direct Logistics, Slitting & Clearing",Cross-Border Export Freight (Riyadh),DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,5330.0,5330.0,0.0,0.0,0.0
+SRV_52,2025-11-26,239,PARTY_072,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,500.0,500.0,0.0,0.0,25.0
+SRV_53,2025-11-26,239,PARTY_072,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,40.0,40.0,0.0,0.0,0.0
+SRV_54,2025-11-27,40083,PARTY_079,"Direct Logistics, Slitting & Clearing",Cross-Border Export Freight (Riyadh),DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,14025.0,14025.0,0.0,0.0,0.0
+SRV_55,2025-12-03,243348,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,509.35,509.35,0.0,0.0,25.47
+SRV_56,2025-12-03,243348,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,51.5,51.5,0.0,0.0,0.0
+SRV_57,2025-12-04,2758,PARTY_076,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,5337.63,5337.63,0.0,0.0,266.88
+SRV_58,2025-12-05,243349,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,300.0,300.0,0.0,0.0,15.0
+SRV_59,2025-12-06,243351,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,300.0,300.0,0.0,0.0,15.0
+SRV_60,2025-12-08,243356,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1350.0,1350.0,0.0,0.0,67.5
+SRV_61,2025-12-09,243360,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,750.0,750.0,0.0,0.0,37.5
+SRV_62,2025-12-09,243361,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1350.0,1350.0,0.0,0.0,67.5
+SRV_63,2025-12-12,243387,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,750.0,750.0,0.0,0.0,37.5
+SRV_64,2025-12-12,243388,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,380.95,380.95,0.0,0.0,19.05
+SRV_65,2025-12-12,243389,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,2097.08,2097.08,0.0,0.0,104.85
+SRV_66,2025-12-12,243389,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,78.75,78.75,0.0,0.0,0.0
+SRV_67,2025-12-15,243391,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,300.0,300.0,0.0,0.0,15.0
+SRV_68,2025-12-15,243391,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,31.5,31.5,0.0,0.0,0.0
+SRV_69,2025-12-15,258,PARTY_072,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1000.0,1000.0,0.0,0.0,50.0
+SRV_70,2025-12-17,243412,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1421.36,1421.36,0.0,0.0,71.07
+SRV_71,2025-12-17,967,PARTY_077,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,250.0,250.0,0.0,0.0,12.5
+SRV_72,2025-12-17,967,PARTY_077,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,525.0,525.0,0.0,0.0,0.0
+SRV_73,2025-12-17,968,PARTY_077,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,250.0,250.0,0.0,0.0,12.5
+SRV_74,2025-12-17,968,PARTY_077,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1100.0,1100.0,0.0,0.0,0.0
+SRV_75,2025-12-17,972,PARTY_077,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,250.0,250.0,0.0,0.0,12.5
+SRV_76,2025-12-17,972,PARTY_077,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1205.0,1205.0,0.0,0.0,0.0
+SRV_77,2025-12-18,265,PARTY_072,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,600.0,600.0,0.0,0.0,30.0
+SRV_78,2025-12-18,266,PARTY_072,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,850.0,850.0,0.0,0.0,42.5
+SRV_79,2025-12-24,9302014475,PARTY_082,"Direct Logistics, Slitting & Clearing",Coil Slitting & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,4156.18,4156.18,0.0,0.0,207.81
+SRV_80,2025-12-25,243443,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1341.9,1341.9,0.0,0.0,67.09
+SRV_81,2025-12-25,243443,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,15.75,15.75,0.0,0.0,0.0
+SRV_82,2025-12-25,997,PARTY_077,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,250.0,250.0,0.0,0.0,12.5
+SRV_83,2025-12-25,997,PARTY_077,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,525.0,525.0,0.0,0.0,0.0
+SRV_84,2026-01-09,243493,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,600.0,600.0,0.0,0.0,30.0
+SRV_85,2026-01-12,C0120126-35,PARTY_080,"Direct Logistics, Slitting & Clearing",Customs/VAT Clearing Commission,OPEX_AND_PASSTHROUGH_CLEARING,Vendor Invoice / AP,BILLED_TO_AP,647673.58,11139.35,636534.23,0.0,32383.68
+SRV_86,2026-01-12,243495,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,600.0,600.0,0.0,0.0,30.0
+SRV_87,2026-01-12,243495,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,7.0,7.0,0.0,0.0,0.0
+SRV_88,2026-01-13,243497,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,300.0,300.0,0.0,0.0,15.0
+SRV_89,2026-01-14,243500,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,466.39,466.39,0.0,0.0,23.32
+SRV_90,2026-01-14,243500,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,91.75,91.75,0.0,0.0,0.0
+SRV_91,2026-01-14,243501,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,750.0,750.0,0.0,0.0,37.5
+SRV_92,2026-01-15,C0150126-38,PARTY_080,"Direct Logistics, Slitting & Clearing",Customs/VAT Clearing Commission,OPEX_AND_PASSTHROUGH_CLEARING,Vendor Invoice / AP,BILLED_TO_AP,205057.03,3526.78,201530.25,0.0,10252.85
+SRV_93,2026-01-15,C0150126-37,PARTY_080,"Direct Logistics, Slitting & Clearing",Customs/VAT Clearing Commission,OPEX_AND_PASSTHROUGH_CLEARING,Vendor Invoice / AP,BILLED_TO_AP,274324.02,4618.1,269705.92,0.0,13716.2
+SRV_94,2026-01-19,243518,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,939.41,939.41,0.0,0.0,46.97
+SRV_95,2026-01-19,243518,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,73.5,73.5,0.0,0.0,0.0
+SRV_96,2026-01-14,294,PARTY_072,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,900.0,900.0,0.0,0.0,45.0
+SRV_97,2026-01-14,294,PARTY_072,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,800.0,800.0,0.0,0.0,0.0
+SRV_98,2026-01-14,295,PARTY_072,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,3300.0,3300.0,0.0,0.0,165.0
+SRV_99,2026-01-14,296,PARTY_072,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1500.0,1500.0,0.0,0.0,75.0
+SRV_100,2026-01-31,556,PARTY_083,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,890.0,890.0,0.0,0.0,44.5
+SRV_101,2026-01-31,2820,PARTY_076,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,2054.38,2054.38,0.0,0.0,102.72
+SRV_102,2026-02-05,243589,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,87.22,87.22,0.0,0.0,4.36
+SRV_103,2026-02-05,243589,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,20.0,20.0,0.0,0.0,0.0
+SRV_104,2026-02-06,C0150126-39,PARTY_080,"Direct Logistics, Slitting & Clearing",Customs/VAT Clearing Commission,OPEX_AND_PASSTHROUGH_CLEARING,Vendor Invoice / AP,BILLED_TO_AP,850578.44,14583.45,835994.99,0.0,42528.92
+SRV_105,2026-02-07,243606,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,655.86,655.86,0.0,0.0,32.79
+SRV_106,2026-02-07,243598,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,900.0,900.0,0.0,0.0,45.0
+SRV_107,2026-02-09,243607,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,232.55,232.55,0.0,0.0,11.63
+SRV_108,2026-02-09,243601,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,224.12,224.12,0.0,0.0,11.21
+SRV_109,2026-02-10,243619,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1191.92,1191.92,0.0,0.0,59.6
+SRV_110,2026-02-10,243619,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,20.0,20.0,0.0,0.0,0.0
+SRV_111,2026-02-18,243642,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,2575.0,2575.0,0.0,0.0,128.75
+SRV_112,2026-02-13,243623,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,300.24,300.24,0.0,0.0,15.01
+SRV_113,2026-02-16,7701001032,PARTY_084,"Direct Logistics, Slitting & Clearing",Vehicle Purchase (6-Ton Pickup),CAPEX_FIXED_ASSET,Vendor Invoice / AP,BILLED_TO_AP,133500.0,0.0,0.0,133500.0,6675.0
+SRV_114,2026-02-27,HS-02-0085/2026,PARTY_085,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,4500.0,4500.0,0.0,0.0,225.0
+SRV_115,2026-02-27,2602-261000873,PARTY_086,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,2185.0,2185.0,0.0,0.0,0.0
+SRV_116,2026-02-28,HS-02-00150/2026,PARTY_085,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,3162.54,3162.54,0.0,0.0,158.13
+SRV_117,2026-02-28,324,PARTY_072,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,850.0,850.0,0.0,0.0,42.5
+SRV_118,2026-03-02,243758,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,686.76,686.76,0.0,0.0,34.34
+SRV_119,2026-03-02,243777,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,542.35,542.35,0.0,0.0,27.12
+SRV_120,2026-03-03,243697,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,229.5,229.5,0.0,0.0,0.0
+SRV_121,2026-03-05,5870,PARTY_073,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,2400.0,2400.0,0.0,0.0,120.0
+SRV_122,2026-03-11,243718,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,700.0,700.0,0.0,0.0,35.0
+SRV_123,2026-03-17,243778,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1131.35,1131.35,0.0,0.0,56.57
+SRV_124,2026-03-17,243779,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,297.78,297.78,0.0,0.0,14.89
+SRV_125,2026-03-18,243780,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1500.0,1500.0,0.0,0.0,75.0
+SRV_126,2026-03-18,156,PARTY_087,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1285.0,1285.0,0.0,0.0,27.5
+SRV_127,2026-03-18,157,PARTY_087,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1285.0,1285.0,0.0,0.0,27.5
+SRV_128,2026-03-23,HS-03-0054/2026,PARTY_085,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,4114.45,4114.45,0.0,0.0,205.72
+SRV_129,2026-03-23,158,PARTY_087,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1324.0,1324.0,0.0,0.0,27.95
+SRV_130,2026-03-23,159,PARTY_087,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1189.0,1189.0,0.0,0.0,27.95
+SRV_131,2026-03-24,243772,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,158.53,158.53,0.0,0.0,7.93
+SRV_132,2026-03-25,243781,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,948.31,948.31,0.0,0.0,47.42
+SRV_133,2026-03-30,243783,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1983.25,1983.25,0.0,0.0,99.16
+SRV_134,2026-03-30,243786,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,4922.82,4922.82,0.0,0.0,246.14
+SRV_135,2026-03-31,HS-03-0264/2026,PARTY_085,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,850.0,850.0,0.0,0.0,42.5
+SRV_136,2026-03-31,3577-2026,PARTY_088,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1500.0,1500.0,0.0,0.0,75.0
+SRV_137,2026-03-31,243796,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1650.0,1650.0,0.0,0.0,82.5
+SRV_138,2026-03-31,243797,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,436.75,436.75,0.0,0.0,0.0
+SRV_139,2026-03-31,570,PARTY_083,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,5299.0,5299.0,0.0,0.0,264.95
+SRV_140,2026-04-01,243800,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,832.8,832.8,0.0,0.0,41.64
+SRV_141,2026-04-09,243865,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,454.66,454.66,0.0,0.0,22.73
+SRV_142,2026-04-24,243871,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,51.5,51.5,0.0,0.0,0.0
+SRV_143,2026-04-25,PNIA/INV/26/0084,PARTY_089,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,109.28,109.28,0.0,0.0,0.0
+SRV_144,2026-04-25,PNIA/INV/26/0084,PARTY_089,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,375.0,375.0,0.0,0.0,18.75
+SRV_145,2026-04-27,243881,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,20.0,20.0,0.0,0.0,0.0
+SRV_146,2026-04-30,545,PARTY_090,"Direct Logistics, Slitting & Clearing",Port & Customs Clearance,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1180.0,1180.0,0.0,0.0,0.0
+SRV_147,2026-04-30,552,PARTY_091,"Direct Logistics, Slitting & Clearing",Port & Customs Clearance,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1100.0,1100.0,0.0,0.0,0.0
+SRV_148,2026-04-30,560,PARTY_090,"Direct Logistics, Slitting & Clearing",Port & Customs Clearance,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,775.0,775.0,0.0,0.0,0.0
+SRV_149,2026-04-30,1431,PARTY_092,"Direct Logistics, Slitting & Clearing",Port & Customs Clearance,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,763.0,763.0,0.0,0.0,0.0
+SRV_150,2026-04-30,RAIF-7293,PARTY_093,"Direct Logistics, Slitting & Clearing",Warehouse Loading & Storage,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1350.0,1350.0,0.0,0.0,0.0
+SRV_151,2026-05-02,PNIA/INV/26/0194,PARTY_089,"Direct Logistics, Slitting & Clearing",Import Customs Duty,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,49044.0,49044.0,0.0,0.0,0.0
+SRV_152,2026-05-06,PNIA/INV/26/0242,PARTY_089,"Direct Logistics, Slitting & Clearing",Port Gate Pass & Road Tolls,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,40.0,40.0,0.0,0.0,2.0
+SRV_153,2026-05-12,243926,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,396.77,396.77,0.0,0.0,19.84
+SRV_154,2026-05-14,3607,PARTY_088,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,8512.9,8512.9,0.0,0.0,425.64
+SRV_155,2026-05-16,243942,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,300.0,300.0,0.0,0.0,15.0
+SRV_156,2026-05-20,3610,PARTY_088,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,2304.75,2304.75,0.0,0.0,115.24
+SRV_157,2026-05-20,5945,PARTY_073,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,2300.0,2300.0,0.0,0.0,115.0
+SRV_158,2026-05-25,243939,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,107.25,107.25,0.0,0.0,0.0
+SRV_159,2026-05-30,243945,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,35.75,35.75,0.0,0.0,0.0
+SRV_160,2026-06-01,BRISL/260029,PARTY_094,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,4625.0,4625.0,0.0,0.0,231.25
+SRV_161,2026-06-01,BRISL/260029,PARTY_094,"Direct Logistics, Slitting & Clearing",Port Gate Pass & Road Tolls,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,840.0,840.0,0.0,0.0,0.0
+SRV_162,2026-06-03,243959,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,300.0,300.0,0.0,0.0,15.0
+SRV_163,2026-06-03,243959,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,71.5,71.5,0.0,0.0,0.0
+SRV_164,2026-06-06,243971,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,300.0,300.0,0.0,0.0,15.0
+SRV_165,2026-06-06,243971,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,35.75,35.75,0.0,0.0,0.0
+SRV_166,2026-06-12,243975,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,510.03,510.03,0.0,0.0,25.5
+SRV_167,2026-06-12,243975,PARTY_071,"Direct Logistics, Slitting & Clearing",Service Center Handling & Processing,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,35.75,35.75,0.0,0.0,0.0
+SRV_168,2026-06-17,591,PARTY_083,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,4450.0,4450.0,0.0,0.0,222.5
+SRV_169,2026-06-30,HS-06-00272-2026,PARTY_085,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,7800.0,7800.0,0.0,0.0,390.0
+SRV_170,2026-06-30,HS-06-00272-2026,PARTY_085,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1261.5,1261.5,0.0,0.0,0.0
+SRV_171,2026-07-14,605,PARTY_083,"Direct Logistics, Slitting & Clearing",Domestic & Port Freight,DIRECT_LOGISTICS_OPEX,Vendor Invoice / AP,BILLED_TO_AP,1600.0,1600.0,0.0,0.0,80.0
