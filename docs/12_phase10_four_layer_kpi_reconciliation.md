@@ -49,25 +49,25 @@ If a bug sneaks into a SQL `JOIN`, a Pandas `groupby()`, or a JavaScript KPI car
 |---:|---|---|---:|---:|---:|---:|---:|:---:|
 | 1 | Row Count: Active Domestic Sales Lines | rows | 175 | 174 | 174 | 174 | 0 | **PASS** |
 | 2 | Row Count: Export Invoice Lines | rows | 271 | 271 | 271 | 271 | 0 | **PASS** |
-| 3 | Total Net Sales Revenue (Dom + Exp − CN) | AED | 25,606,091.54 | 19,767,273.19 | 19,767,273.19 | 19,767,273.19 | 0.00 | **PASS** |
-| 4 | Net Domestic Steel Purchases (Net of CN) | AED | 13,655,691.61 | 13,742,157.06 | 13,742,157.06 | 13,742,157.06 | 0.00 | **PASS** |
-| 5 | Overseas Mill Import Shipments (CIF) | USD | 4,206,659.69 | 4,206,659.69 | 4,206,659.69 | 4,206,659.69 | 0.00 | **PASS** |
-| 6 | Combined Steel Procurement (UAE + Import Peg) | AED | 24,738,951.92 | 24,812,447.55 | 24,812,447.55 | 24,812,447.55 | 0.00 | **PASS** |
-| 7 | Total Verified Operating Expenses | AED | 2,651,052.85 | 761,262.78 | 761,262.78 | 761,262.78 | 0.00 | **PASS** |
-| 8 | Customer Payments Received (2025 AR Posted) | AED | 1,362,085.64 | 1,362,085.64 | 1,362,085.64 | 1,362,085.64 | 0.00 | **PASS** |
-| 9 | Unposted 2025 Customer Receivables Balance | AED | 1,588,438.11 | 1,588,438.11 | 1,588,438.11 | 1,588,438.11 | 0.00 | **PASS** |
-| 10 | 2025 Domestic AP Reconciled Payments Made | AED | 2,540,057.07 | 2,709,781.07 | 2,709,781.07 | 2,709,781.07 | 0.00 | **PASS** |
+| 3 | Total Net Sales Revenue (Dom + Exp − CN) | AED | 25,606,091.54 | 19,767,273.22 | 19,767,273.22 | 19,767,273.22 | 0.00 | **PASS** |
+| 4 | Net Domestic Steel Purchases (Net of CN) | AED | 11,607,337.87 | 11,680,833.49 | 11,680,833.49 | 11,680,833.49 | 0.00 | **PASS** |
+| 5 | Overseas Mill Import Shipments (CIF) | USD | 3,575,660.74 | 3,575,660.73 | 3,575,660.73 | 3,575,660.73 | 0.00 | **PASS** |
+| 6 | Combined Steel Procurement (UAE + Import Peg) | AED | 24,738,951.92 | 24,812,447.51 | 24,812,447.51 | 24,812,447.51 | 0.00 | **PASS** |
+| 7 | Total Verified Operating Expenses | AED | 2,651,052.85 | 761,262.82 | 761,262.82 | 761,262.82 | 0.00 | **PASS** |
+| 8 | Customer Payments Received (2025 AR Posted) | AED | 1,157,772.79 | 1,157,772.80 | 1,157,772.80 | 1,157,772.80 | 0.00 | **PASS** |
+| 9 | Unposted 2025 Customer Receivables Balance | AED | 1,588,438.11 | 1,588,438.12 | 1,588,438.12 | 1,588,438.12 | 0.00 | **PASS** |
+| 10 | 2025 Domestic AP Reconciled Payments Made | AED | 2,159,048.51 | 2,303,313.91 | 2,303,313.91 | 2,303,313.91 | 0.00 | **PASS** |
 | 11 | 2025 Domestic AP Outstanding Payables | AED | N/A (blank) | 970,102.84 | 970,102.84 | 970,102.84 | 0.00 | **PASS** |
-| 12 | Overseas Mill USD Wire Payments Made | USD | 3,520,988.54 | 3,520,988.54 | 3,520,988.54 | 3,520,988.53 | 0.01 | **PASS** |
-| 13 | Open Overseas Mill Contract Payables (Peg) | AED | 2,518,127.30 | 2,518,127.31 | 2,518,127.31 | 2,518,127.27 | 0.04 | **PASS** |
-| 14 | Top Customer Total (`PARTY_006` Net Sales) | AED | N/A (aliases) | 3,877,133.62 | 3,877,133.62 | 3,877,133.62 | 0.00 | **PASS** |
-| 15 | Top Supplier Total (`PARTY_067` Mill Imports) | AED | N/A (USD/AED) | 6,336,383.90 | 6,336,383.90 | 6,336,383.90 | 0.00 | **PASS** |
+| 12 | Overseas Mill USD Wire Payments Made | USD | 2,992,840.26 | 2,992,840.26 | 2,992,840.26 | 2,992,840.26 | 0.00 | **PASS** |
+| 13 | Open Overseas Mill Contract Payables (Peg) | AED | 2,140,408.20 | 2,140,408.17 | 2,140,408.17 | 2,140,408.18 | 0.01 | **PASS** |
+| 14 | Top Customer Total (`PARTY_006` Net Sales) | AED | N/A (aliases) | 3,295,563.58 | 3,295,563.58 | 3,295,563.58 | 0.00 | **PASS** |
+| 15 | Top Supplier Total (`PARTY_067` Mill Imports) | AED | N/A (USD/AED) | 5,385,926.28 | 5,385,926.28 | 5,385,926.28 | 0.00 | **PASS** |
 | 16 | Imported Stock Snapshot Value (`IN STOCK JAN-26`) | AED | N/A (text tag) | 5,815,599.24 | 5,815,599.24 | 5,815,599.24 | 0.00 | **PASS** |
 | 17 | Imported Stock Snapshot Weight (`IN STOCK JAN-26`) | MT | N/A (text tag) | 2,603.654 | 2,603.654 | 2,603.654 | 0.000 | **PASS** |
 | 18 | Open Mill Import Orders Value (`OPEN_ORDER`) | AED | N/A (text tag) | 4,045,786.67 | 4,045,786.67 | 4,045,786.67 | 0.00 | **PASS** |
-| 19 | Invoice-Level AR Aging Total (2025 Domestic AR) | AED | 1,588,438.11 | 1,588,438.11 | 1,588,438.11 | 1,588,438.11 | 0.00 | **PASS** |
+| 19 | Invoice-Level AR Aging Total (2025 Domestic AR) | AED | 1,588,438.11 | 1,588,438.12 | 1,588,438.12 | 1,588,438.12 | 0.00 | **PASS** |
 | 20 | Invoice-Level AP Aging Total (2025 Domestic AP) | AED | N/A (blank) | 970,102.84 | 970,102.84 | 970,102.84 | 0.00 | **PASS** |
-| 21 | Net Recorded Cash Movement (Partial Sub-Ledgers) | AED | N/A (multi-tab) | −14,831,271.82 | −14,831,271.82 | −14,831,271.82 | 0.00 | **PASS** |
+| 21 | Net Recorded Cash Movement (Partial Sub-Ledgers) | AED | N/A (multi-tab) | −12,606,581.06 | −12,606,581.06 | −12,606,581.06 | 0.00 | **PASS** |
 
 ---
 
@@ -81,7 +81,7 @@ Every difference between **Layer 1 (Raw Excel)** and **Layers 2–4 (Clean Analy
 3. **Rounding Check:** `6,813,092.81 + 56,105.24 = 6,869,198.05` (with `AED 0.01` Excel display rounding on `Export!K346`). Note also that raw Excel `SALSE!M80` contained a literal space character `" "` that caused Excel's own `M` total to understate gross sales by `AED 50,407.46`, which our clean dataset recalculated cleanly from `net_amount_aed × 1.05`.
 
 ### 4.2 Net Domestic Steel Purchases (`AED 11,607,337.87` Raw → `AED 11,680,833.50` Clean; Diff = `+AED 73,495.63`)
-- **Purchase Credit Note Double-Counting (`+AED 73,495.63`):** Cell `CN PARTY!M22` used `=SUM(M5:M18)`, summing both the 5 supplier credit-note rows (`AED 80,619.57`) and embedded subtotals (`AED 73,495.63`), displaying `AED 154,115.20` instead of `AED 80,619.57`. Removing the subtotal double-count restores `+AED 73,495.63` to Net Domestic Purchases (`13,655,691.61 + 86,465.45 = 13,742,157.06` exact!).
+- **Purchase Credit Note Double-Counting (`+AED 73,495.63`):** Cell `CN PARTY!M22` used `=SUM(M5:M18)`, summing both the 5 supplier credit-note rows (`AED 80,619.57`) and embedded subtotals (`AED 73,495.63`), displaying `AED 154,115.20` instead of `AED 80,619.57`. Removing the subtotal double-count restores `+AED 73,495.63` to Net Domestic Purchases (`11,607,337.87 + 73,495.62 = 11,680,833.49` Option B generalized!).
 
 ### 4.3 Total Verified Operating Expenses (`AED 2,651,052.85` Raw → `AED 761,262.78` Clean; Diff = `−AED 1,889,790.07`)
 1. **Pass-Through Customs Cargo Valuation Base (`−AED 1,775,465.07`):** `Services` recorded the customs-declared value of imported steel cargo on `29` clearing rows rather than an operating expense (the actual customs duty/clearing charges of `AED 290,208.93` are kept in Verified OpEx).

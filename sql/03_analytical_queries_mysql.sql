@@ -17,7 +17,7 @@
 --   2. Multi-child tables (lines, credit notes, payments) are pre-aggregated in
 --      CTEs before joining across sibling tables to guarantee zero M-to-N fan-out.
 --   3. Sales minus Purchases is NEVER reported as Gross or Net Profit because
---      closing inventory (AED 6.84M+ Jan-2026 stock + open orders), warehouse
+--      closing inventory (Jan-2026 physical stock snapshot + open orders), warehouse
 --      rent, depreciation, and bank/FX charges are outside the workbook scope.
 --   4. All counterparty, payroll, and payment identifiers remain anonymized.
 -- ============================================================================
@@ -112,7 +112,7 @@ FROM (
         'USD' AS currency,
         ROUND(SUM(inv_value_usd), 2) AS amount,
         COUNT(*) AS supporting_count,
-        '17 shipments across 12 contracts (7,539.543 MT from China & India); equals AED 15,448,957.71 @ 3.6725 peg' AS scope_and_limitation_note
+        '17 shipments across 12 contracts (China & India); AED equivalent computed dynamically @ 3.6725 peg' AS scope_and_limitation_note
     FROM import_shipments
 
     UNION ALL

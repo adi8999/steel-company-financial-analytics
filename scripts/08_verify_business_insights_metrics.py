@@ -104,7 +104,7 @@ def main() -> None:
     print(f"Total Dual-Role Sales = {bilateral['net_sales_aed'].sum():,.2f} | Dual-Role Steel Purchases = {bilateral['net_purchases_aed'].sum():,.2f}")
     print(f"Gross Two-Way Cash/Cheque Flow = {bilateral['gross_two_way_flow_aed'].sum():,.2f} -> Eliminated via Contra Netting = {bilateral['offsettable_contra_volume_aed'].sum():,.2f} ({100*bilateral['offsettable_contra_volume_aed'].sum()/bilateral['gross_two_way_flow_aed'].sum():.2f}% cash-float reduction!)")
 
-    # Check exact Top 5 supplier share against total AED 29,191,114.77 procurement
+    # Check exact Top 5 supplier share against total combined steel procurement
     all_sup = pd.concat([
         dom_pur_by_p[["supplier_party_id", "net_purchases_aed"]].rename(columns={"supplier_party_id": "party_id", "net_purchases_aed": "spend"}),
         imp_ships.groupby("supplier_party_id", as_index=False)["inv_value_aed_peg"].sum().rename(columns={"supplier_party_id": "party_id", "inv_value_aed_peg": "spend"}),

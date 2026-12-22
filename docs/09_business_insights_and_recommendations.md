@@ -29,7 +29,7 @@ Every insight in this report is derived exclusively from the verified transactio
 | **5** | **Inventory & Mill Payables** | `75.10%` (`AED 9.86M` / `4,393.8 MT`) of imports tagged unsold/open; `\$582.8k` (`AED 2.14M`) mill wires due | High USD wire outflow concentration on `PARTY_070` paired with static post-Jan stock tags | **High (P1)** |
 | **6** | **Market & Channel Pivot** | KSA Exports fell from `62.91%` of 2025 sales (`AED 4.44M`) to `AED 0` in Feb–Sep 2026; UAE domestic surged `4.34×` | Shift from `0%` VAT standardized 2-trailer export lots to `5%` VAT credit-heavy local sales | **Strategic (P2)** |
 | **7** | **Concentration & Returns** | Top 12 buyers = `79.21%` sales; `PARTY_003` has **`8.12%`** purchase return rate; `PARTY_037` CNs delayed 84–105d | High revenue/supply concentration + cross-quarter VAT distortion (`Q2 -> Q3`) on delayed CNs | **Operational (P2)** |
-| **8** | **Data & Accounting Hygiene** | `77.48%` of domestic sales lack `MT` post-Jan 2026; raw `Services` overstated OpEx **`3.48×`** (`AED 2.65M` vs `895.6k`) | Loss of per-ton COGS/shrinkage tracking in 2026 + severe spreadsheet `=SUM()` distortion risk | **Foundational (P1)** |
+| **8** | **Data & Accounting Hygiene** | `77.48%` of domestic sales lack `MT` post-Jan 2026; raw `Services` overstated OpEx **`3.48×`** (`AED 2.65M` vs `AED 761.3k`) | Loss of per-ton COGS/shrinkage tracking in 2026 + severe spreadsheet `=SUM()` distortion risk | **Foundational (P1)** |
 
 ---
 
@@ -42,7 +42,7 @@ Every insight in this report is derived exclusively from the verified transactio
 - **What Happened:**
   Formal UAE Tax Invoice issuance (`SAL_INV_xxx`) stopped after **`2026-07`**. Across August 2026 and September 1–15, 2026, **100% of domestic dispatches (`37` unique Delivery Notes across `38` active rows)** were recorded only on Delivery Notes (`SAL_DN_xxx`). In addition, manual sequence numbering allowed **`SAL_DN_034`** to be assigned to two completely separate dispatches to `PARTY_055` eight days apart (`AED 156,108.38` on `2026-09` and `AED 492,150.00` on `2026-09`), and produced an exact duplicate entry on `SAL_DN_035` (`AED 47,689.45`, removed during cleaning).
 - **Supporting Calculation:**
-  $$\text{Uninvoiced DN Net Revenue} = \text{AED } 1,361,570.38 \text{ (Aug, 26 DNs)} + \text{AED } 1,561,742.16 \text{ (Sep 1–15, 11 DNs)} = \text{AED } 2,923,312.54$$
+  $$\text{Uninvoiced DN Net Revenue} = \text{AED } 1,157,334.83 \text{ (Aug, 26 DNs)} + \text{AED } 1,327,480.83 \text{ (Sep 1–15, 11 DNs)} = \text{AED } 2,484,815.66$$
   - **Associated 5% UAE Output VAT:** `AED 124,240.79` (**Gross Receivable Exposure = `AED 2,609,056.44`**).
   - **Share of Domestic Business:** `2,923,312.54 / 16,442,522.70 = 17.78%` of lifetime net domestic revenue, and **`21.87%`** of 2026 YTD net domestic revenue (`AED 11,360,705.36`).
 - **Why It Matters:**

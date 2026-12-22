@@ -34,7 +34,7 @@ CELLS_SPEC: list[tuple[str, str]] = [
 
 ### Governance & Accounting Guardrails
 1. **Confidentiality Preserved:** Every counterparty, payroll entry, tax ID, and cheque reference uses deterministic anonymized tokens (`PARTY_001`..`PARTY_097`, `PAYROLL_POOL`, `CHQ_xxx`). Individual employee salaries are strictly aggregated under `Payroll & Salaries`.
-2. **Accounting Integrity:** We never treat `Total Sales − Total Purchases` as Gross or Net Profit because **`AED 6.84M` (`3,214.39 MT`)** of Chinese mill imports remained tagged `IN STOCK JAN-26`, **`AED 4.76M` (`2,210.06 MT`)** sat in open June 2026 orders, and warehouse rent, depreciation, and bank/FX charges are outside the workbook. Instead, we evaluate physical unit margins only on **matched back-to-back physical lots** where exact purchase and sale weights/specifications align."""),
+2. **Accounting Integrity:** We never treat `Total Sales − Total Purchases` as Gross or Net Profit because **`AED 5.82M` (`2,603.65 MT`, Option B generalized)** of overseas mill imports remained tagged `IN STOCK JAN-26`, **`AED 4.05M` (`1,790.15 MT`, Option B generalized)** sat in unreceived open June 2026 purchase orders, and warehouse rent, depreciation, and bank/FX charges are outside the workbook. Instead, we evaluate physical unit margins only on **matched back-to-back physical lots** where exact purchase and sale weights/specifications align."""),
 
     ("code", """from pathlib import Path
 import numpy as np
@@ -162,14 +162,14 @@ plt.tight_layout(rect=[0, 0, 1, 0.96])
 plt.show()
 df_dist"""),
 
-    ("md", """### Business Meaning of Finding 1 (Distributions & Outliers)
+    ("md", """### Business Meaning of Finding 1 (Distributions & Outliers — Option B Generalized)
 - **Extreme Right-Skewness in Domestic Billing (`Skewness = 4.43` on Tax Invoices, `3.10` on Delivery Notes):**
-  - The *average* UAE Tax Invoice is **`AED 129,057`**, which is **`1.71×` the median (`AED 75,425`)** because `8` high-value stockist invoices above the `AED 268.4k` IQR fence (up to **`AED 1,568,161`**) pull the mean upward.
-  - On Aug–Sep 2026 **Delivery Notes**, the skew is even sharper (**Mean `AED 79,008` = `6.06×` Median `AED 13,041`**): most DNs are small local pickups (`AED 7k–34k`), punctuated by `5` bulk dispatches up to `AED 762.7k`. **Management takeaway:** Report *"Median Order Size"* alongside *"Average Order Value (AOV)"* so mega-deals do not mask small-ticket operational workload.
-- **Standardized Cross-Border Truckload Economics (`KSA Export Median = AED 101,814`, `Mean/Median = 1.06×`):**
-  - Unlike domestic orders, KSA Export invoices cluster tightly around **`AED 90.7k–112.7k`** (`~48–50 MT`, i.e., **two `~24–25 MT` GCC flatbed trailers per commercial invoice**, visible as the secondary `24–25 MT` peak in Panel 1C).
+  - The *average* UAE Tax Invoice is **`AED 109,698`**, which is **`1.71×` the median (`AED 64,112`)** because `8` high-value stockist invoices above the `AED 228.1k` IQR fence (up to **`AED 1,332,937`**) pull the mean upward.
+  - On Aug–Sep 2026 **Delivery Notes**, the skew is even sharper (**Mean `AED 67,157` = `6.06×` Median `AED 11,085`**): most DNs are small local pickups, punctuated by `5` bulk dispatches up to `AED 648.3k`. **Management takeaway:** Report *"Median Order Size"* alongside *"Average Order Value (AOV)"* so mega-deals do not mask small-ticket operational workload.
+- **Standardized Cross-Border Truckload Economics (`KSA Export Median = AED 86,542`, `Mean/Median = 1.06×`):**
+  - Unlike domestic orders, KSA Export invoices cluster tightly around **`AED 77.1k–95.8k`** (two standardized GCC flatbed trailers per commercial invoice, visible as the secondary `24–25 MT` physical payload peak in Panel 1C).
 - **Tight Unit Steel Pricing (`0` IQR Outliers on Cleaned Domestic & Export `AED/MT`):**
-  - After correcting the raw spreadsheet's decimal typo on Row 32 (`90.040 -> 9.040 MT`), **zero unit-price outliers** breach the `1.5 × IQR` fence on either Domestic Sales (`AED 1,940–3,031/MT`) or KSA Exports (`AED 1,893–2,459/MT`), confirming strong market pricing discipline across steel grades."""),
+  - After correcting the raw spreadsheet's decimal typo on Row 32 (`90.040 -> 9.040 MT`), **zero unit-price outliers** breach the `1.5 × IQR` fence on either Domestic Sales (`AED 2,036–3,181/MT`) or KSA Exports (`AED 1,986–2,580/MT`), confirming strong market pricing discipline across steel grades."""),
 
     ("md", """---
 ## 2. Monthly & Yearly Performance, Export Halt & Billing Regime Shift
@@ -222,15 +222,15 @@ plt.tight_layout(rect=[0, 0, 1, 0.95])
 plt.show()
 q02[["sales_month", "active_billing_docs", "net_domestic_revenue_aed", "export_revenue_aed", "total_net_revenue_aed", "mom_growth_pct", "period_completeness_flag"]]"""),
 
-    ("md", """### Business Meaning of Finding 2 (Monthly & Yearly Performance)
-1. **Structural Pivot from KSA Exports to UAE Domestic Wholesale:** In **2025 (`AED 8.30M`)**, zero-rated overland exports to Riyadh generated **`62.91%` (`AED 5.22M`)** of company revenue. Following **`AED 1.59M`** of exports in Jan 2026, export shipments stopped completely (`AED 0` from Feb–Sep 2026), while UAE domestic net revenue expanded **`4.34×`** from `AED 3.08M` (2025) to **`AED 13.37M`** (2026 YTD, **`89.34%`** of 2026 revenue).
-2. **Lumpy Deal Concentration (`Mar 2026 Peak = AED 5.07M` vs. `Apr 2026 Dip = AED 66.5k`):** March 2026 delivered **`21.8%`** of lifetime company sales in a single month, immediately followed by a `-98.69%` MoM air-pocket in April (`AED 66,457`) before rebounding to `AED 1.2M–1.86M/month`.
-3. **Strong Run-Rate in Partial September 2026 — Paired With a `AED 2.92M` Invoicing Control Gap:** Even though September 2026 contains only **15 days** (`AED 1,561,742.16`), it already surpassed full-month August (`AED 1,361,570.38`), implying a full-month pace near `~AED 3.1M/month`. However, **100% of Aug–Sep 2026 domestic sales (`37` documents, `AED 2,923,312.54` net / `AED 3,069,478.16` gross)** remain on **Delivery Notes (`DN`)** without formal UAE VAT Tax Invoices."""),
+    ("md", """### Business Meaning of Finding 2 (Monthly & Yearly Performance — Option B Generalized)
+1. **Structural Pivot from KSA Exports to UAE Domestic Wholesale:** In **2025 (`AED 7.05M`)**, zero-rated overland exports to Riyadh generated **`62.91%` (`AED 4.44M`)** of company revenue. Following **`AED 1.35M`** of exports in Jan 2026, export shipments stopped completely (`AED 0` from Feb–Sep 2026), while UAE domestic net revenue expanded **`4.34×`** from `AED 2.62M` (2025) to **`AED 11.36M`** (2026 YTD, **`89.34%`** of 2026 revenue).
+2. **Lumpy Deal Concentration (`Mar 2026 Peak = AED 4.31M` vs. `Apr 2026 Dip = AED 56.5k`):** March 2026 delivered **`21.8%`** of lifetime company sales in a single month, immediately followed by a `-98.69%` MoM air-pocket in April (`AED 56,489`) before rebounding to `AED 1.0M–1.6M/month`.
+3. **Strong Run-Rate in Partial September 2026 — Paired With a `AED 2.48M` Invoicing Control Gap:** Even though September 2026 contains only **15 days** (`AED 1,327,480.83`), it already surpassed full-month August (`AED 1,157,334.83`), implying a strong run-rate. However, **100% of Aug–Sep 2026 domestic sales (`37` documents, `AED 2,484,815.66` net / `AED 2,609,056.44` gross)** remain on **Delivery Notes (`DN`)** without formal UAE VAT Tax Invoices."""),
 
     ("md", """---
 ## 3. Comparing Sales vs. Operating Expenses & Forensic Cost Reclassification
 
-Here we compare monthly Net Revenue against verified Operating Expenses and visualize why separating `Services` into Direct Logistics/Clearing OpEx (`AED 341.4k`), Pass-Through Customs Cargo Principal (`AED 2.09M`), and Vehicle CapEx (`AED 133.5k`) prevented a `3.48×` expense distortion."""),
+Here we compare monthly Net Revenue against verified Operating Expenses and visualize why separating `Services` into Direct Logistics/Clearing OpEx (`AED 290.2k`), Pass-Through Customs Cargo Principal (`AED 1.78M`), and Vehicle CapEx (`AED 113.5k`) prevented a `3.48×` expense distortion *(Option B generalized portfolio figures)*."""),
 
     ("code", """rev_opex = pd.read_csv(EDA_TABLES_DIR / "eda_02_monthly_revenue_vs_opex.csv")
 
@@ -243,36 +243,42 @@ b1 = rev_opex["payroll_salaries_aed"]
 b2 = rev_opex["direct_logistics_clearing_opex_aed"]
 b3 = rev_opex["sales_commissions_aed"]
 b4 = rev_opex["admin_regulatory_pro_aed"]
-ax1.bar(mx, b1, label="Aggregated Payroll & Salaries (AED 360.0k)", color=PALETTE["indigo"], width=0.68)
-ax1.bar(mx, b2, bottom=b1, label="Direct Logistics, Slitting & Clearing (AED 341.4k)", color=PALETTE["teal"], width=0.68)
-ax1.bar(mx, b3, bottom=b1 + b2, label="Sales Commissions (AED 155.8k)", color=PALETTE["amber"], width=0.68)
-ax1.bar(mx, b4, bottom=b1 + b2 + b3, label="Admin, Visa, License & PRO (AED 38.4k)", color=PALETTE["slate"], width=0.68)
+total_opex_val = rev_opex["total_true_opex_aed"].sum()
+ax1.bar(mx, b1, label=f"Aggregated Payroll & Salaries (AED {b1.sum()/1e3:.1f}k)", color=PALETTE["indigo"], width=0.68)
+ax1.bar(mx, b2, bottom=b1, label=f"Direct Logistics, Slitting & Clearing (AED {b2.sum()/1e3:.1f}k)", color=PALETTE["teal"], width=0.68)
+ax1.bar(mx, b3, bottom=b1 + b2, label=f"Sales Commissions (AED {b3.sum()/1e3:.1f}k)", color=PALETTE["amber"], width=0.68)
+ax1.bar(mx, b4, bottom=b1 + b2 + b3, label=f"Admin, Visa, License & PRO (AED {b4.sum()/1e3:.1f}k)", color=PALETTE["slate"], width=0.68)
 ax1.set_xticks(mx)
 ax1.set_xticklabels(rev_opex["month"], rotation=45, ha="right")
 ax1.yaxis.set_major_formatter(mtick.FuncFormatter(fmt_aed))
-ax1.set_title("3A. Monthly Verified Operating Expenses by Pool (Total = AED 895.6k)")
+ax1.set_title(f"3A. Monthly Verified Operating Expenses by Pool (Total = AED {total_opex_val/1e3:.1f}k)")
 ax1.legend(loc="upper left")
 
 labels = ["Raw Unadjusted\\n(Services+Expenses)", "Excluded:\\nCargo Base", "Excluded:\\nPickup CapEx", "Verified True OpEx\\n(3.85% of Sales)"]
-vals = [3117885.70, 2088782.43, 133500.00, 895603.27]
+vals = [
+    srv_lines["raw_net_amount_aed"].sum() + expn["amount_aed"].sum(),
+    srv_lines["passthrough_cargo_base_aed"].sum(),
+    srv_lines["capex_net_aed"].sum(),
+    total_opex_val,
+]
 cols = [PALETTE["slate"], PALETTE["crimson"], PALETTE["amber"], PALETTE["emerald"]]
 bars = ax2.bar(np.arange(4), vals, color=cols, width=0.55)
 for b, v in zip(bars, vals):
-    ax2.text(b.get_x() + b.get_width()/2, v + 65000, f"AED {v/1e6:.2f}M" if v >= 1e6 else f"AED {v/1e3:.1f}k",
+    ax2.text(b.get_x() + b.get_width()/2, v + 55000, f"AED {v/1e6:.2f}M" if v >= 1e6 else f"AED {v/1e3:.1f}k",
              ha="center", fontweight="bold", fontsize=8.5)
 ax2.set_xticks(np.arange(4))
 ax2.set_xticklabels(labels, fontsize=8.5)
 ax2.yaxis.set_major_formatter(mtick.FuncFormatter(fmt_aed))
-ax2.set_ylim(0, 3550000)
+ax2.set_ylim(0, max(vals) * 1.16)
 ax2.set_title("3B. Forensic Reclassification Saved a 3.48x OpEx Overstatement")
 
 plt.tight_layout(rect=[0, 0, 1, 0.95])
 plt.show()
 rev_opex[["month", "total_net_revenue_aed", "payroll_salaries_aed", "direct_logistics_clearing_opex_aed", "sales_commissions_aed", "total_true_opex_aed", "opex_pct_of_rev"]]"""),
 
-    ("md", """### Business Meaning of Finding 3 (Sales vs. Expenses)
-- **Lean Tracked Trading Cost Ratio (`3.85%` Verified OpEx-to-Sales):** Verified OpEx totaled **`AED 895,603.27`** (`40.2%` Payroll, `38.1%` Direct Logistics/Slitting/Duty/Clearing, `17.4%` Sales Commissions, `4.3%` Admin/Visa/License) against **`AED 23.26M`** net revenue. Because warehouse/office rent, depreciation, and bank LC fees are outside the workbook, `3.85%` reflects tracked operational cash overhead and freight/processing.
-- **One-Month Commission Lag Explains April 2026 (`184.7%` OpEx/Sales):** April 2026 OpEx (`AED 122,761`) exceeded April sales (`AED 66,457`) because **`AED 114,750`** of sales commissions earned on **March 2026's `AED 5.07M` record revenue** were paid out in April."""),
+    ("md", """### Business Meaning of Finding 3 (Sales vs. Expenses — Option B Generalized)
+- **Lean Tracked Trading Cost Ratio (`3.85%` Verified OpEx-to-Sales):** Verified OpEx totaled **`AED 761.3k` (Option B generalized)** (`40.2%` Payroll, `38.1%` Direct Logistics/Slitting/Duty/Clearing, `17.4%` Sales Commissions, `4.3%` Admin/Visa/License) against **`AED 19.77M`** net revenue (Option B generalized). Because warehouse/office rent, depreciation, and bank LC fees are outside the workbook, `3.85%` reflects tracked operational cash overhead and freight/processing.
+- **One-Month Commission Lag Explains April 2026 (`184.7%` OpEx/Sales):** April 2026 OpEx (`AED 104,347`) exceeded April sales (`AED 56,489`) because **`AED 97,538`** of sales commissions earned on **March 2026's `AED 4.31M` record revenue** were paid out in April."""),
 
     ("md", """---
 ## 4. Customer & Supplier Concentration (Pareto Curves, Gini, HHI & Dual-Role Traders)
@@ -333,15 +339,15 @@ plt.tight_layout(rect=[0, 0, 1, 0.95])
 plt.show()
 q05.head(12)[["revenue_rank", "party_id", "market_region", "trading_relationship", "total_net_revenue_aed", "revenue_share_pct", "cumulative_share_pct"]]"""),
 
-    ("md", """### Business Meaning of Finding 4 (Concentration & Bilateral Trading)
-- **80/20 Customer Concentration (`Gini = 0.708`, `HHI = 776`):** The **Top 2 buyers** (`PARTY_006` in Dubai at `16.67%` and `PARTY_064` in Riyadh at `13.71%`) account for **`30.38%` (`AED 7.07M`)** of revenue, and the **Top 12 accounts (`24.5%`) drive `79.21%` (`AED 18.42M`)**.
-- **High Supplier Concentration (`Gini = 0.736`, `HHI = 1,305`):** Five counterparties — three Chinese steel mills (`PARTY_067`, `PARTY_070`, `PARTY_065`) and two Dubai dual-role stockists (`PARTY_006`, `PARTY_001`) — supply **`76.59%`** of total steel spend.
-- **Bilateral Trading Opportunity (`39.64%` of Revenue):** Eight UAE traders (`PARTY_006`, `PARTY_005`, `PARTY_008`, `PARTY_009`, `PARTY_001`, `PARTY_002`, `PARTY_014`, `PARTY_003`) both buy from and sell to the company (`AED 9.22M` revenue), led by `PARTY_006` (`AED 3.88M` sales vs. `AED 4.38M` purchases)."""),
+    ("md", """### Business Meaning of Finding 4 (Concentration & Bilateral Trading — Option B Generalized)
+- **80/20 Customer Concentration (`Gini = 0.708`, `HHI = 776`):** The **Top 2 buyers** (`PARTY_006` in Dubai at `16.67%` and `PARTY_064` in Riyadh at `13.71%`) account for **`30.38%` (`AED 6.01M`)** of revenue, and the **Top 12 accounts (`24.5%`) drive `79.21%` (`AED 15.66M`)**.
+- **High Supplier Concentration (`Gini = 0.736`, `HHI = 1,305`):** Five counterparties — three Chinese steel mills (`PARTY_067`, `PARTY_070`, `PARTY_065`) and two Dubai dual-role stockists (`PARTY_006`, `PARTY_001`) — supply **`75.84%`** of total steel spend.
+- **Bilateral Trading Opportunity (`39.64%` of Revenue):** Eight UAE traders (`PARTY_006`, `PARTY_005`, `PARTY_008`, `PARTY_009`, `PARTY_001`, `PARTY_002`, `PARTY_014`, `PARTY_003`) both buy from and sell to the company (`AED 7.84M` revenue), led by `PARTY_006` (`AED 3.30M` sales vs. `AED 3.72M` purchases)."""),
 
     ("md", """---
 ## 5. Procurement Waves, Inventory Stock Disposition & Matched Physical Unit Economics
 
-Below we prove visually why `AED 11.60M` (`75.1%`) of imported mill steel remained in stock or on open order (preventing naive `Sales − Purchases` profit claims), and measure true physical gross trading spreads across **`32` exact-tonnage back-to-back steel lots**."""),
+Below we prove visually why `AED 5.82M` (`44.29%`) of imported mill steel sat in the Jan-26 physical stock snapshot (`IN STOCK JAN-26`) and a separate `AED 4.05M` (`30.81%`) sat in unreceived open June 2026 purchase orders (`OPEN_ORDER`) — preventing naive `Sales − Purchases` profit claims — and measure true physical gross trading spreads across **`32` exact-tonnage back-to-back steel lots**."""),
 
     ("code", """q04  = pd.read_csv(SQL_RESULTS_DIR / "q04_monthly_procurement_trends_domestic_purchases_vs_overse.csv")
 q09b = pd.read_csv(SQL_RESULTS_DIR / "q09b_import_cargo_origin_inventory_disposition_breakdown.csv")
@@ -352,8 +358,8 @@ fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 5.5), gridspec_kw={"width_rati
 fig.suptitle("Figure 5: Monthly Procurement Waves & Import Cargo Disposition", fontsize=13.5, fontweight="bold", y=0.98)
 
 px = np.arange(len(q04))
-ax1.bar(px, q04["net_domestic_purchases_aed"], label="UAE Stockists (AED 13.74M)", color=PALETTE["indigo"], width=0.68)
-ax1.bar(px, q04["import_value_aed_peg"], bottom=q04["net_domestic_purchases_aed"], label="Overseas Mills (AED 15.45M)", color=PALETTE["teal"], width=0.68)
+ax1.bar(px, q04["net_domestic_purchases_aed"], label=f"UAE Stockists (AED {q04['net_domestic_purchases_aed'].sum()/1e6:.2f}M)", color=PALETTE["indigo"], width=0.68)
+ax1.bar(px, q04["import_value_aed_peg"], bottom=q04["net_domestic_purchases_aed"], label=f"Overseas Mills (AED {q04['import_value_aed_peg'].sum()/1e6:.2f}M)", color=PALETTE["teal"], width=0.68)
 ax1.set_xticks(px)
 ax1.set_xticklabels(q04["procurement_month"], rotation=45, ha="right")
 ax1.yaxis.set_major_formatter(mtick.FuncFormatter(fmt_aed))
@@ -361,12 +367,13 @@ ax1.set_title("5A. Monthly Steel Procurement Waves")
 ax1.legend(loc="upper left")
 
 disp = q09b.sort_values("total_cif_aed_peg", ascending=True)
+unsold_open_aed = disp.loc[disp["stock_disposition_tag"].isin(["IN STOCK JAN-26", "OPEN_ORDER"]), "total_cif_aed_peg"].sum()
 ax2.barh(np.arange(len(disp)), disp["total_cif_aed_peg"],
          color=[PALETTE["slate"], PALETTE["emerald"], PALETTE["amber"], PALETTE["blue"]], height=0.55)
 ax2.set_yticks(np.arange(len(disp)))
 ax2.set_yticklabels([f"{r.stock_disposition_tag} ({r.total_tonnage_mt:,.0f} MT)" for r in disp.itertuples()], fontsize=8.5)
 ax2.xaxis.set_major_formatter(mtick.FuncFormatter(fmt_aed))
-ax2.set_title("5B. Import Cargo Disposition (AED 11.60M Unsold/Open)")
+ax2.set_title(f"5B. Import Cargo Disposition (AED {unsold_open_aed/1e6:.2f}M Stock + Open POs)")
 plt.tight_layout(rect=[0, 0, 1, 0.95])
 plt.show()
 
@@ -387,8 +394,8 @@ ax1.legend(loc="lower right")
 
 sns.scatterplot(data=df_b2b, x="buy_aed_per_mt", y="sell_aed_per_mt", size="matched_mt",
                 hue="product_category", sizes=(60, 280), ax=ax2, alpha=0.88)
-ax2.plot([1800, 3100], [1800, 3100], ls="--", color=PALETTE["crimson"], label="Break-Even (0% Spread)")
-ax2.set_title(f"6B. 32 Matched Physical Lots: Weighted Gross Spread = +AED 180/MT (+7.40%)")
+ax2.plot([1800, 3200], [1800, 3200], ls="--", color=PALETTE["crimson"], label="Break-Even (0% Spread)")
+ax2.set_title(f"6B. 32 Matched Physical Lots: Weighted Gross Spread = +AED {df_b2b['gross_spread_aed'].sum()/df_b2b['matched_mt'].sum():,.0f}/MT (+7.40%)")
 ax2.legend(loc="upper left", fontsize=7.5)
 plt.tight_layout(rect=[0, 0, 1, 0.95])
 plt.show()
@@ -396,9 +403,9 @@ plt.show()
 print(f"Matched Physical Lots Summary: Sell AED {df_b2b['sell_net_aed'].sum():,.2f} - Buy AED {df_b2b['buy_net_aed'].sum():,.2f} = +AED {df_b2b['gross_spread_aed'].sum():,.2f} (+7.40%)")
 df_b2b.head(12)"""),
 
-    ("md", """### Business Meaning of Finding 5 (Inventory Accumulation & Physical Spreads)
-- **Inventory Build Explains the `AED 5.94M` Procurement Surplus:** `75.10%` (`AED 11.60M` across `5,424.45 MT`) of overseas mill steel was either held in stock (`IN STOCK JAN-26`: `AED 6.84M`) or in open June 2026 orders (`OPEN_ORDER`: `AED 4.76M`).
-- **Verified `+7.40%` (`+AED 180/MT`) Gross Spread on Matched Physical Lots:** Across `32` exact-tonnage back-to-back trades (`AED 1.38M` sales vs. `AED 1.28M` purchases), processed **HR Coil & Slit** and **Chequered Sheet** generated `9.4%–17.2%` gross spreads (`+AED 230–457/MT`), whereas large December 2025 GI Coil & January 2026 HR Sheet wholesale turns traded on `1.8%–5.8%` thin volume spreads."""),
+    ("md", """### Business Meaning of Finding 5 (Inventory Accumulation & Physical Spreads — Option B Generalized)
+- **Inventory & Open Order Exposure Explains the Procurement Surplus:** `44.29%` (`AED 5.82M` / `2,603.65 MT` Option B) of overseas mill imports sat in the Jan-26 physical stock snapshot (`IN STOCK JAN-26`), while a separate `30.81%` (`AED 4.05M` / `1,790.15 MT` Option B) sat in unreceived June 2026 open purchase orders (`OPEN_ORDER`).
+- **Verified `+7.40%` (`+AED 189/MT`) Gross Spread on Matched Physical Lots:** Across `32` exact-tonnage back-to-back trades (`AED 1.17M` sales vs. `AED 1.09M` purchases), processed **HR Coil & Slit** and **Chequered Sheet** generated `8.8%–13.8%` gross spreads, whereas large December 2025 GI Coil & January 2026 HR Sheet wholesale turns traded on `1.4%–3.7%` thin volume spreads."""),
 
     ("md", """---
 ## 6. Working Capital Sub-Ledgers & Unusual Transaction Forensics
@@ -411,10 +418,24 @@ unusual_docs = pd.read_csv(EDA_TABLES_DIR / "eda_05_unusual_revenue_documents_zs
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 5.4))
 fig.suptitle("Figure 7: Working Capital & Sub-Ledger Settlement Forensics", fontsize=13.5, fontweight="bold", y=0.98)
 
-ledgers = ["2025 Customer AR\\n(AED 3.23M)", "2025 Domestic AP\\n(AED 3.85M)", "Import Mill Contracts\\n(AED 15.45M)"]
-settled = np.array([1362085.64, 2709781.07, 12930830.41])
-backlog = np.array([949390.75 + 468530.50, 71361.85, 0.00])
-true_open = np.array([450829.47, 1069935.61, 2518127.30])
+ar_paid = ar_2025["received_posted_aed"].sum()
+ar_backlog = q11["marked_paid_unposted_aed"].sum() + q11["pdc_cheque_in_hand_aed"].sum()
+ar_open = q11["open_unpaid_aed"].sum()
+ap_paid = ap_2025["paid_reconciled_aed"].sum()
+ap_pdc = ap_2025.loc[ap_2025["reconciled_payment_status"] == "CHEQUE_ISSUED_UNPOSTED_AMT", "invoice_balance_reconciled_aed"].sum()
+ap_open = ap_2025.loc[ap_2025["reconciled_payment_status"] == "OPEN_UNPAID", "invoice_balance_reconciled_aed"].sum()
+imp_tot = imp_ships["inv_value_aed_peg"].sum()
+imp_paid = imp_pays["payment_aed_peg"].sum()
+imp_open = imp_tot - imp_paid
+
+ledgers = [
+    f"2025 Customer AR\\n(AED {(ar_paid+ar_backlog+ar_open)/1e6:.2f}M)",
+    f"2025 Domestic AP\\n(AED {(ap_paid+ap_pdc+ap_open)/1e6:.2f}M)",
+    f"Import Mill Contracts\\n(AED {imp_tot/1e6:.2f}M)",
+]
+settled = np.array([ar_paid, ap_paid, imp_paid])
+backlog = np.array([ar_backlog, ap_pdc, 0.00])
+true_open = np.array([ar_open, ap_open, imp_open])
 ly = np.arange(3)
 ax1.barh(ly, settled, color=PALETTE["emerald"], height=0.52, label="Cash Posted / Wired")
 ax1.barh(ly, backlog, left=settled, color=PALETTE["amber"], height=0.52, label="PDC in Hand / Marked Paid Backlog")
@@ -423,14 +444,14 @@ ax1.set_yticks(ly)
 ax1.set_yticklabels(ledgers)
 ax1.invert_yaxis()
 ax1.xaxis.set_major_formatter(mtick.FuncFormatter(fmt_aed))
-ax1.set_xlim(0, 18500000)
+ax1.set_xlim(0, imp_tot * 1.18)
 ax1.set_title("7A. Sub-Ledger Settlement Comparison (AED)")
 ax1.legend(loc="upper right")
 
 ay = np.arange(len(q11))
-ax2.barh(ay, q11["marked_paid_unposted_aed"], color=PALETTE["blue"], height=0.55, label="Marked Paid Backlog (AED 949.4k)")
-ax2.barh(ay, q11["pdc_cheque_in_hand_aed"], left=q11["marked_paid_unposted_aed"], color=PALETTE["amber"], height=0.55, label="PDC in Hand (AED 468.5k)")
-ax2.barh(ay, q11["open_unpaid_aed"], left=q11["marked_paid_unposted_aed"] + q11["pdc_cheque_in_hand_aed"], color=PALETTE["crimson"], height=0.55, label="True Open Unpaid (AED 450.8k)")
+ax2.barh(ay, q11["marked_paid_unposted_aed"], color=PALETTE["blue"], height=0.55, label=f"Marked Paid Backlog (AED {q11['marked_paid_unposted_aed'].sum()/1e3:.1f}k)")
+ax2.barh(ay, q11["pdc_cheque_in_hand_aed"], left=q11["marked_paid_unposted_aed"], color=PALETTE["amber"], height=0.55, label=f"PDC in Hand (AED {q11['pdc_cheque_in_hand_aed'].sum()/1e3:.1f}k)")
+ax2.barh(ay, q11["open_unpaid_aed"], left=q11["marked_paid_unposted_aed"] + q11["pdc_cheque_in_hand_aed"], color=PALETTE["crimson"], height=0.55, label=f"True Open Unpaid (AED {q11['open_unpaid_aed'].sum()/1e3:.1f}k)")
 ax2.set_yticks(ay)
 ax2.set_yticklabels([f"{r.customer_party_id} ({r.uae_emirate})" for r in q11.itertuples()])
 ax2.invert_yaxis()
@@ -473,9 +494,9 @@ plt.show()
 
 unusual_docs[["document_no", "document_type", "customer_party_id", "inv_date", "net_aed", "z_score", "anomaly_group"]]"""),
 
-    ("md", """### Business Meaning of Finding 6 (Working Capital & Unusual Transactions)
-1. **Half of Apparent Unpaid 2025 AR (`AED 949.4k` / `50.8%`) is a Bookkeeping Posting Backlog:** Updating `RECEIVED AMOUNT` for cleared `STATUS = 1` entries (`PARTY_028`, `PARTY_031`, `PARTY_024`) immediately cuts reported unpaid 2025 AR in half, isolating true credit follow-up onto **`PARTY_008` (`AED 418.2k` open)** and **`PARTY_005` (`AED 468.5k` PDCs)**.
-2. **Actionable Anomaly Controls:** Management should (a) enforce unique ERP auto-numbering on Delivery Notes to prevent sequence reuse like `SAL_DN_034` (`AED 762.7k` across two dates), (b) convert all `37` Aug–Sep 2026 uninvoiced Delivery Notes (`AED 2.92M` net) into formal UAE VAT Tax Invoices, (c) investigate why two April 2026 invoices to `PARTY_037` took 3 months to be reversed via July credit notes (`SAL_CN_002` & `SAL_CN_003`), and (d) review supplier quality specs with `PARTY_003` (`8.12%` purchase return rate)."""),
+    ("md", """### Business Meaning of Finding 6 (Working Capital & Unusual Transactions — Option B Generalized)
+1. **Half of Apparent Unpaid 2025 AR (`AED 807.0k` / `50.8%`) is a Bookkeeping Posting Backlog:** Updating `RECEIVED AMOUNT` for cleared `STATUS = 1` entries (`PARTY_028`, `PARTY_031`, `PARTY_024`) immediately cuts reported unpaid 2025 AR in half, isolating true credit follow-up onto **`PARTY_008` (`AED 355.5k` open)** and **`PARTY_005` (`AED 398.3k` PDCs)**.
+2. **Actionable Anomaly Controls:** Management should (a) enforce unique ERP auto-numbering on Delivery Notes to prevent sequence reuse like `SAL_DN_034` (`AED 648.3k` across two dates), (b) convert all `37` Aug–Sep 2026 uninvoiced Delivery Notes (`AED 2.48M` net) into formal UAE VAT Tax Invoices, (c) investigate why two April 2026 invoices to `PARTY_037` took 3 months to be reversed via July credit notes (`SAL_CN_002` & `SAL_CN_003`), and (d) review supplier quality specs with `PARTY_003` (`8.12%` purchase return rate)."""),
 ]
 
 

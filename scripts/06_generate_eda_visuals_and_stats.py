@@ -338,19 +338,21 @@ def main() -> None:
     b2 = rev_opex["direct_logistics_clearing_opex_aed"]
     b3 = rev_opex["sales_commissions_aed"]
     b4 = rev_opex["admin_regulatory_pro_aed"]
-    ax1.bar(mx, b1, label="Aggregated Payroll & Salaries (AED 360.0k)", color=PALETTE["indigo"], width=0.68)
-    ax1.bar(mx, b2, bottom=b1, label="Direct Logistics, Slitting & Clearing (AED 341.4k)", color=PALETTE["teal"], width=0.68)
-    ax1.bar(mx, b3, bottom=b1 + b2, label="Sales Commissions (AED 155.8k)", color=PALETTE["amber"], width=0.68)
-    ax1.bar(mx, b4, bottom=b1 + b2 + b3, label="Admin, Visa, License & PRO (AED 38.4k)", color=PALETTE["slate"], width=0.68)
+    ax1.bar(mx, b1, label=f"Aggregated Payroll & Salaries (AED {b1.sum()/1e3:.1f}k)", color=PALETTE["indigo"], width=0.68)
+    ax1.bar(mx, b2, bottom=b1, label=f"Direct Logistics, Slitting & Clearing (AED {b2.sum()/1e3:.1f}k)", color=PALETTE["teal"], width=0.68)
+    ax1.bar(mx, b3, bottom=b1 + b2, label=f"Sales Commissions (AED {b3.sum()/1e3:.1f}k)", color=PALETTE["amber"], width=0.68)
+    ax1.bar(mx, b4, bottom=b1 + b2 + b3, label=f"Admin, Visa, License & PRO (AED {b4.sum()/1e3:.1f}k)", color=PALETTE["slate"], width=0.68)
 
+    total_opex_val = rev_opex["total_true_opex_aed"].sum()
+    apr_row = rev_opex.loc[rev_opex["month"] == "2026-04"].iloc[0]
     ax1.set_xticks(mx)
     ax1.set_xticklabels(rev_opex["month"], rotation=45, ha="right")
     ax1.yaxis.set_major_formatter(mtick.FuncFormatter(fmt_aed_m))
-    ax1.set_title("3A. Monthly Verified Operating Expenses by Pool (Total = AED 895.6k)")
+    ax1.set_title(f"3A. Monthly Verified Operating Expenses by Pool (Total = AED {total_opex_val/1e3:.1f}k)")
     ax1.set_ylabel("Monthly True OpEx (AED)")
     ax1.legend(loc="upper left", frameon=True)
-    ax1.annotate("Apr-26: AED 114.8k\nCommission Paid\n(on Mar-26 Sales Peak)",
-                 xy=(12, 122761), xytext=(7.8, 113000),
+    ax1.annotate(f"Apr-26: AED {apr_row['sales_commissions_aed']/1e3:.1f}k\nCommission Paid\n(on Mar-26 Sales Peak)",
+                 xy=(12, apr_row["total_true_opex_aed"]), xytext=(7.8, apr_row["total_true_opex_aed"] * 0.92),
                  arrowprops=dict(arrowstyle="->", color=PALETTE["amber"]), fontsize=8, fontweight="bold")
 
     # Panel 3B: Raw Unadjusted vs Cleaned Reclassified Cost Pools
@@ -360,7 +362,11 @@ def main() -> None:
         "Excluded: Fixed Asset\n6-Ton Pickup CapEx",
         "Verified True OpEx\n(3.85% of Net Sales)",
     ]
-    pool_vals = [3117885.70, -2088782.43, -133500.00, 895603.27]
+    srv_raw = srv_lines["raw_net_amount_aed"].sum()
+    srv_pass = srv_lines["passthrough_cargo_base_aed"].sum()
+    srv_capex = srv_lines["capex_net_aed"].sum()
+    expn_raw = expn["amount_aed"].sum()
+    pool_vals = [srv_raw + expn_raw, -srv_pass, -srv_capex, total_opex_val]
     pool_colors = [PALETTE["slate"], PALETTE["crimson"], PALETTE["amber"], PALETTE["emerald"]]
     bars = ax2.bar(np.arange(4), [abs(v) for v in pool_vals], color=pool_colors, width=0.55)
     for bar, val in zip(bars, pool_vals):
@@ -490,7 +496,8 @@ def main() -> None:
     ax2.set_yticklabels(d_labels, fontsize=8.5)
     ax2.xaxis.set_major_formatter(mtick.FuncFormatter(fmt_aed_m))
     ax2.set_xlim(0, 9400000)
-    ax2.set_title("5B. Import Cargo Disposition (AED 11.60M Unsold/Open!)")
+    unsold_open_aed = disp.loc[disp["stock_disposition_tag"].isin(["IN STOCK JAN-26", "OPEN_ORDER"]), "total_cif_aed_peg"].sum()
+    ax2.set_title(f"5B. Import Cargo Disposition (AED {unsold_open_aed/1e6:.2f}M Stock + Open POs)")
     ax2.set_xlabel("CIF Value (AED @ 3.6725 Peg)")
 
     plt.tight_layout(rect=[0, 0, 1, 0.95])

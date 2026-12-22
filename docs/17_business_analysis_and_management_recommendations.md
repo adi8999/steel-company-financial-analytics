@@ -50,13 +50,13 @@ Using transaction history across all `49` net-positive buyers (`May 2025 – Sep
 
 | Product Category | Matched Lots | Matched Qty (MT) | Avg Buy (AED/MT) | Avg Sell (AED/MT) | Spread (AED/MT) | Gross Spread (AED) | Realized Matched-Lot Margin % |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Hot-Rolled (HR) Coil & Slit** | 4 | 153.690 | 2,121.94 | 2,461.51 | **+339.56** | **52,187.65** | **+13.79%** *(~11.9% post ~AED 40/MT slitting)* |
-| **Hot-Rolled Chequered Sheet** | 4 | 99.670 | 2,141.96 | 2,348.14 | +206.18 | 20,549.98 | +8.78% |
-| **Galvanized (GI) Coil & Slit** | 8 | 171.247 | 2,450.00 | 2,543.38 | +93.38 | 15,990.25 | +3.67% |
-| **Structural Beams & Angles** | 6 | 50.068 | 2,639.08 | 2,862.33 | +223.25 | 11,177.65 | +7.80% |
-| **Hot-Rolled (HR) Sheet** | 7 | 86.808 | 1,947.53 | 1,975.66 | +28.13 | 2,441.81 | +1.42% |
-| **Tubes & Hollow Sections** | 3 | 7.157 | 2,715.52 | 2,715.52 | 0.00 | 0.00 | 0.00% *(accommodation turn on `SAL_INV_005`)* |
-| **Total Verified Matched Lots** | **32** | **568.640** | **2,250.62** | **2,430.61** | **+179.99** | **102,347.34** | **+7.40%** *(Partial Spread Only)* |
+| **Hot-Rolled (HR) Coil & Slit** | 4 | 124.489 | 2,226.73 | 2,583.06 | **+356.33** | **44,359.50** | **+13.79%** *(~11.9% post ~AED 40/MT slitting)* |
+| **Hot-Rolled Chequered Sheet** | 4 | 80.733 | 2,247.73 | 2,464.09 | +216.36 | 17,467.49 | +8.78% |
+| **Galvanized (GI) Coil & Slit** | 8 | 138.709 | 2,571.01 | 2,668.99 | +97.99 | 13,591.71 | +3.67% |
+| **Structural Beams & Angles** | 6 | 40.556 | 2,769.34 | 3,003.61 | +234.27 | 9,501.01 | +7.80% |
+| **Hot-Rolled (HR) Sheet** | 7 | 70.314 | 2,043.72 | 2,073.23 | +29.52 | 2,075.55 | +1.42% |
+| **Tubes & Hollow Sections** | 3 | 5.797 | 2,849.71 | 2,849.71 | 0.00 | 0.00 | 0.00% *(accommodation turn on `SAL_INV_005`)* |
+| **Total Verified Matched Lots** | **32** | **460.598** | **2,361.77** | **2,550.64** | **+188.87** | **86,995.26** | **+7.40%** *(Partial Spread Only)* |
 
 - **Key Mix Insight:** Value-added **HR Coil & Slit** generated **`51.0%`** (`AED 44,359.50`) of all matched gross spread dollars on just **`27.0%`** (`124.489 MT`) of matched tonnage — nearly **10×** the percentage spread of plain **HR Sheet** (`+1.42%`).
 

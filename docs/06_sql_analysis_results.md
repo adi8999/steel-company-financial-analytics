@@ -36,7 +36,7 @@ Every query in [03_analytical_queries_mysql.sql](../sql/03_analytical_queries_my
 | `KPI_01B` | Domestic Sales Returns (`CN PRIME` Excl. VAT) | AED | `-160,838.00` | 3 CNs | Reverses 100% of July 2026 invoices `INV/045`, `INV/055`, and `INV/082` |
 | `KPI_01C` | Export Sales Revenue (Zero-Rated KSA Overland) | AED | `6,813,092.82` | 63 docs | `2,626.248 MT` clean shipped overland to Riyadh, Saudi Arabia (`0%` VAT) |
 | **`KPI_01_TOTAL`** | **Total Net Sales Revenue (Domestic Net + Export)** | **AED** | **`19,767,273.19`** | **206 docs** | **May 2025 – Sep 15, 2026 active top-line revenue (excl. 5% UAE output VAT)** |
-| `KPI_02A` | Net Domestic Steel Purchases (Net of `CN PARTY`) | AED | `13,742,157.06` | 102 bills | `13,837,003.61` gross net-of-VAT purchases minus `94,846.55` supplier CNs |
+| `KPI_02A` | Net Domestic Steel Purchases (Net of `CN PARTY`) | AED | `11,680,833.49` | 102 bills | `11,761,453.06` gross net-of-VAT purchases minus `80,619.57` supplier CNs *(Option B generalized)* |
 | `KPI_02B_USD` | Overseas Mill Import Shipments (CIF/CFR Value) | USD | `4,206,659.69` | 17 ships | `6,107.030 MT` across 12 contracts (`AED 13,131,614.05` at `3.6725` USD peg) |
 | `KPI_03A` | Direct Logistics, Slitting, Duty & Clearing OpEx | AED | `341,422.27` | 170 lines | Excludes `AED 1,775,465.07` customs cargo valuation base & `AED 113,475` vehicle CapEx |
 | `KPI_03B` | General, Admin, Aggregated Payroll & Commissions | AED | `554,181.00` | 63 rows | Payroll (`360,000`) + Commissions (`155,812`) + Admin/Visa/License (`38,369`) |
