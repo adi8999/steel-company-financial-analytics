@@ -1,0 +1,5 @@
+supplier_party_id,source_ledger,vendor_region,dual_role_trader,ap_tranche_count,fk_verified_headers,avg_pdc_credit_days,total_2025_billed_aed,total_paid_reconciled_aed,open_unpaid_aed,cheque_issued_unposted_aed,total_outstanding_ap_aed
+PARTY_001,PURCHASE,Dubai,YES,35,35,25.1,2515915.42,1571577.37,909021.83,35316.22,944338.05
+PARTY_003,PURCHASE,Dubai,YES,8,8,56.0,398192.02,377551.17,0.0,20640.85,20640.85
+PARTY_097,SERVICES,UAE,NO,1,0,0.0,4700.5,0.0,0.0,4700.5,4700.5
+PARTY_081,SERVICES,Dubai,NO,1,1,0.0,423.44,0.0,423.44,0.0,423.44

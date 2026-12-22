@@ -1,0 +1,14 @@
+kpi_code,kpi_name,currency,amount,supporting_count,scope_and_limitation_note
+KPI_01A,"Gross Domestic Revenue (Excl. VAT, Pre-Returns)",AED,14112856.56,143,106 UAE Tax Invoices + 37 Aug-Sep 2026 Uninvoiced Delivery Notes (excludes 5% UAE VAT)
+KPI_01B,Domestic Sales Returns (Credit Notes Excl. VAT),AED,-136712.3,3,"3 Jul-2026 Tax Credit Notes reversing SAL_INV_045, SAL_INV_055, and SAL_INV_082"
+KPI_01C,Export Sales Revenue (Zero-Rated KSA Overland),AED,5791128.96,63,"63 commercial invoices shipped to Riyadh, Saudi Arabia (0% zero-rated export VAT)"
+KPI_01_TOTAL,Total Net Sales Revenue (Domestic Net + Export),AED,19767273.22,206,"May 2025 - Sep 15, 2026 active net top-line revenue (excludes 5% UAE output VAT)"
+KPI_02A,"Net Domestic Steel Purchases (Excl. VAT, Net of CNs)",AED,11680833.49,102,102 UAE supplier purchase invoices minus 5 supplier credit note lines (excl. 5% input VAT)
+KPI_02B_USD,Overseas Mill Import Shipments (CIF/CFR Value),USD,3575660.73,17,17 shipments across 12 contracts (China & India); AED equivalent computed dynamically @ 3.6725 peg
+KPI_03A,"Direct Logistics, Slitting, Duty & Clearing OpEx",AED,290208.97,170,Excludes pass-through customs cargo principal and 6-ton pickup truck CapEx reclassified from Services
+KPI_03B,"General, Administrative, Payroll & Commission OpEx",AED,471053.85,63,Includes aggregated Payroll & Sales Commissions; excludes unrecorded office/yard rent & depreciation
+KPI_03_TOTAL,Total Verified Operating Expenses (Direct + SG&A),AED,761262.82,233,"3.85% of Total Net Revenue; partial OpEx (rent, utilities, depreciation, bank fees not in workbook)"
+KPI_10,Customer Payments Received (Cash-Posted 2025 AR),AED,1157772.8,25,Covers 2025 domestic invoices only; 2026 AR sub-ledger not present in source workbook
+KPI_11,Verified Payments Made (2025 AP + Import Wires + Paid SG&A),AED,13764353.86,174,Combined 2025 domestic AP payments + overseas mill USD wires (@ 3.6725 peg) + paid SG&A expenses
+KPI_12,Outstanding 2025 Customer Receivables (Unposted Balance),AED,1588438.12,20,Includes Open Unpaid + PDC in Hand + Marked Paid (Unposted Amount) net of minor customer credit offset
+KPI_13,Outstanding Supplier Payables (2025 AP + Open Import Contracts),AED,3110511.01,15,Combined 2025 domestic AP + net unpaid balance on Jun-2026 overseas mill contracts (AED @ 3.6725 peg)

@@ -121,12 +121,13 @@ def main() -> int:
     all_passed = True
     for qid, slug, stmt in queries:
         raw_tsv = run_mysql(cmd_base, env, stmt + ";", db="steel_company_analytics")
-        df_my = pd.read_csv(io.StringIO(raw_tsv), sep="\t")
+        df_my = pd.read_csv(io.StringIO(raw_tsv), sep="\t", na_values=["\\N", "NULL"])
         df_my.to_csv(MYSQL_RESULTS_DIR / f"{qid.lower()}_{slug}.csv", index=False)
 
-        # Compare to SQLite reference CSV
-        sq_csv = SQLITE_RESULTS_DIR / f"{qid.lower()}_{slug}.csv"
-        df_sq = pd.read_csv(sq_csv) if sq_csv.exists() else None
+        # Compare to SQLite reference CSV (match by query ID prefix so all 22 queries get verified)
+        sq_matches = sorted(SQLITE_RESULTS_DIR.glob(f"{qid.lower()}_*.csv"))
+        sq_csv = sq_matches[0] if sq_matches else None
+        df_sq = pd.read_csv(sq_csv) if sq_csv and sq_csv.exists() else None
         parity_note = "N/A"
         if df_sq is not None:
             same_shape = df_my.shape == df_sq.shape

@@ -1,0 +1,16 @@
+overall_supplier_rank,channel_rank,party_id,supplier_channel,origin_region,dual_role_trader,order_or_shipment_count,net_known_mt,gross_spend_aed,credit_note_returns_aed,net_spend_aed,avg_order_value_aed,return_rate_pct,total_procurement_share_pct,avg_2025_pdc_credit_days
+1,1,PARTY_067,Overseas Direct Import,China,NO,8,2673.094,5385926.28,0.0,5385926.28,673240.79,0.0,22.0,
+2,2,PARTY_070,Overseas Direct Import,China,NO,2,1790.149,4045786.67,0.0,4045786.67,2022893.34,0.0,16.53,
+3,1,PARTY_006,Domestic Stockist (UAE),Dubai,YES,8,0.0,3718750.5,0.0,3718750.5,464843.81,0.0,15.19,
+4,3,PARTY_065,Overseas Direct Import,China,NO,4,1279.97,2986090.8,0.0,2986090.8,746522.7,0.0,12.2,
+5,2,PARTY_001,Domestic Stockist (UAE),Dubai,YES,33,1162.269,2699255.04,19114.08,2680140.96,81216.39,0.71,10.95,25.1
+6,3,PARTY_014,Domestic Stockist (UAE),Umm Al Quwain,YES,13,0.0,1556111.08,0.0,1556111.08,119700.85,0.0,6.36,
+7,4,PARTY_010,Domestic Stockist (UAE),Dubai,NO,3,0.0,972396.43,0.0,972396.43,324132.14,0.0,3.97,
+8,5,PARTY_021,Domestic Stockist (UAE),Ras Al Khaimah,NO,3,0.0,733232.24,0.0,733232.24,244410.75,0.0,3.0,
+9,6,PARTY_003,Domestic Stockist (UAE),Dubai,YES,11,243.021,757910.58,61505.49,696405.09,63309.55,8.12,2.84,56.0
+10,4,PARTY_066,Overseas Direct Import,China,NO,1,279.454,538488.1,0.0,538488.1,538488.1,0.0,2.2,
+11,7,PARTY_022,Domestic Stockist (UAE),Umm Al Quwain,NO,1,0.0,492150.0,0.0,492150.0,492150.0,0.0,2.01,
+12,8,PARTY_016,Domestic Stockist (UAE),Umm Al Quwain,NO,5,0.0,235611.75,0.0,235611.75,47122.35,0.0,0.96,
+13,5,PARTY_068,Overseas Direct Import,China,NO,1,84.362,170686.56,0.0,170686.56,170686.56,0.0,0.7,
+14,9,PARTY_004,Domestic Stockist (UAE),Dubai,NO,2,69.503,156459.79,0.0,156459.79,78229.9,0.0,0.64,45.0
+15,10,PARTY_005,Domestic Stockist (UAE),Umm Al Quwain,YES,3,5.797,111820.1,0.0,111820.1,37273.37,0.0,0.46,

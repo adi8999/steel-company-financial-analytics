@@ -10,7 +10,7 @@
 **Source Workbook Integrity:** `data/raw/2-ALL REPORT.xlsx` — **UNCHANGED** (`SHA-256: 27c3e0e441263d1435f9f1f88eeadd0c975d2943db8e3ddbb5aae6f33e1d0ca0`)
 
 > [!NOTE]
-> **Layer 3 Scope Note:** Layer 3 SQL verification executed against the verified SQLite 3.53 mirror (`data/processed/steel_analytics.db`, `18` tables, `27` FKs, `1,595` rows); live native MySQL execution remains **`PENDING`** pending local authentication (see [`15_native_mysql_execution_and_validation_report.md`](15_native_mysql_execution_and_validation_report.md)). All reconciliation below validates the **exact underlying cleaned datasets** prior to producing the Option B public-safe portfolio edition in Phases 6–8.
+> **Layer 3 Verification Note:** Layer 3 SQL verification passed `100%` on **BOTH** live **MySQL Community Server `26.10.0`** (`steel_company_analytics`, `18` InnoDB tables, `27` FKs, `1,595` rows, `22 / 22` queries with `0` numeric variances — see [`15_native_mysql_execution_and_validation_report.md`](15_native_mysql_execution_and_validation_report.md)) and the portable SQLite 3.53 mirror (`data/processed/steel_analytics.db`).
 
 ---
 

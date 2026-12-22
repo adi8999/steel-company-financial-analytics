@@ -1,0 +1,2 @@
+audit_domain,document_identifier,occurrence_count,distinct_dates,total_net_aed,audit_classification
+Operating Expenses (Consecutive-Day Same Voucher),EXP_VCH_012,2,1,532.1,FLAGGED_SAME_VOUCHER_TWO_DATES (Preserved for Audit)

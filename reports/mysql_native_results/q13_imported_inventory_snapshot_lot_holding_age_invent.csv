@@ -1,0 +1,9 @@
+stock_disposition_tag,product_category,shipment_lots,total_tonnage_mt,total_cif_usd,total_cif_aed_peg,earliest_receipt_or_inv_date,avg_days_held_to_cutoff,inventory_classification
+IN STOCK JAN-26,Hot-Rolled (HR) Sheet,4,1112.338,614441.12,2256535.02,2026-01-01,213,AVAILABLE_IMPORT_SNAPSHOT (Static Jan-26 Tag)
+IN STOCK JAN-26,Galvanized (GI) Coil & Slit,2,828.877,539696.9,1982036.86,2026-01-01,228,AVAILABLE_IMPORT_SNAPSHOT (Static Jan-26 Tag)
+IN STOCK JAN-26,Seamless & Line Pipe,2,578.077,382938.27,1406340.8,2026-01-01,242,AVAILABLE_IMPORT_SNAPSHOT (Static Jan-26 Tag)
+IN STOCK JAN-26,Hot-Rolled (HR) Coil & Slit,1,84.362,46476.94,170686.56,2025-12-01,288,AVAILABLE_IMPORT_SNAPSHOT (Static Jan-26 Tag)
+OPEN_ORDER,Hot-Rolled (HR) Coil & Slit,2,1790.149,1101643.75,4045786.67,2026-06-01,106,OPEN_PURCHASE_ORDER (Exclude from On-Hand Stock)
+RECEIVED_UNSPECIFIED,Industrial Tooling (Saw Blade),1,0.0,1262.25,4635.61,2026-04-01,167,COMPLETED_OR_SOLD
+SOLD,Hot-Rolled (HR) Sheet,4,1563.598,806767.52,2962853.71,2025-10-01,318,COMPLETED_OR_SOLD
+SOLD,Hot-Rolled Chequered Sheet,1,149.628,82433.98,302738.79,2025-09-01,379,COMPLETED_OR_SOLD

@@ -1,0 +1,6 @@
+domain,currency,header_total,line_total,variance,status
+Domestic Sales (Net),AED,14112856.56,14112856.56,0.0,PASS (Exact Match)
+Export Sales (Net),AED,5791128.96,5791128.96,0.0,PASS (Exact Match)
+Domestic Purchases (Net),AED,11761453.06,11761453.06,0.0,PASS (Exact Match)
+Overseas Import Contracts (CIF),USD,3575660.73,3575660.73,0.0,PASS (Exact Match)
+Direct Services (Verified OpEx),AED,290208.97,290208.97,0.0,PASS (Exact Match)

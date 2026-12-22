@@ -1,0 +1,15 @@
+sales_channel,product_category,granularity_class,line_count,total_pieces,known_tonnage_mt,gross_line_revenue_aed,channel_revenue_share_pct,weighted_avg_price_per_mt_aed
+KSA Export,Hot-Rolled (HR) Sheet,ITEMIZED_STEEL_PRODUCT,232,4976,2266.396,4917569.4,84.92,2169.78
+KSA Export,Mild Steel (MS) Sheet,ITEMIZED_STEEL_PRODUCT,13,247,147.011,351729.36,6.07,2392.54
+KSA Export,Seamless & Line Pipe,ITEMIZED_STEEL_PRODUCT,13,1968,80.117,206703.53,3.57,2580.02
+KSA Export,Hot-Rolled Chequered Sheet,ITEMIZED_STEEL_PRODUCT,10,1317,85.031,204228.47,3.53,2401.81
+KSA Export,Hot-Rolled Heavy Plate,ITEMIZED_STEEL_PRODUCT,3,20,47.69,110898.2,1.91,2325.4
+UAE Domestic,Unspecified (Invoice Summary),SUMMARY_ONLY_NO_LINE_WEIGHT,101,0,0.0,10934386.41,77.48,
+UAE Domestic,Hot-Rolled (HR) Sheet,ITEMIZED_STEEL_PRODUCT,28,1099,494.034,1068660.41,7.57,2163.13
+UAE Domestic,Hot-Rolled (HR) Coil & Slit,ITEMIZED_STEEL_PRODUCT,8,12,350.178,837387.48,5.93,2391.32
+UAE Domestic,Galvanized (GI) Coil & Slit,ITEMIZED_STEEL_PRODUCT,12,29,191.836,566218.66,4.01,2678.9
+UAE Domestic,Hot-Rolled Chequered Sheet,ITEMIZED_STEEL_PRODUCT,10,2065,148.84,354412.45,2.51,2381.16
+UAE Domestic,Hot-Rolled Heavy Plate,ITEMIZED_STEEL_PRODUCT,4,29,66.764,154635.13,1.1,2316.15
+UAE Domestic,Structural Beams & Angles,ITEMIZED_STEEL_PRODUCT,6,163,40.556,121814.35,0.86,3003.61
+UAE Domestic,Tubes & Hollow Sections,ITEMIZED_STEEL_PRODUCT,4,420,23.758,65524.29,0.46,2757.99
+UAE Domestic,Transport & Handling Recharge,ANCILLARY_RECHARGE,1,0,0.0,9817.38,0.07,

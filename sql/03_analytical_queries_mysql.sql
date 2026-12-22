@@ -45,7 +45,7 @@ FROM (
         'AED' AS currency,
         ROUND(SUM(doc_net_aed), 2) AS amount,
         COUNT(*) AS supporting_count,
-        '106 Tax Invoices (AED 13,680,048.16) + 37 Aug-Sep 2026 Delivery Notes (AED 2,923,312.54)' AS scope_and_limitation_note
+        '106 UAE Tax Invoices + 37 Aug-Sep 2026 Uninvoiced Delivery Notes (excludes 5% UAE VAT)' AS scope_and_limitation_note
     FROM domestic_sales_documents
 
     UNION ALL
@@ -57,7 +57,7 @@ FROM (
         'AED' AS currency,
         ROUND(-SUM(net_credit_aed), 2) AS amount,
         COUNT(DISTINCT credit_note_no) AS supporting_count,
-        '3 Jul-2026 Tax Credit Notes reversing INV/045, INV/055, and INV/082' AS scope_and_limitation_note
+        '3 Jul-2026 Tax Credit Notes reversing SAL_INV_045, SAL_INV_055, and SAL_INV_082' AS scope_and_limitation_note
     FROM sales_credit_notes
 
     UNION ALL
@@ -69,7 +69,7 @@ FROM (
         'AED' AS currency,
         ROUND(SUM(invoice_net_aed), 2) AS amount,
         COUNT(*) AS supporting_count,
-        '63 commercial invoices (3,242.282 MT clean) shipped to Riyadh, Saudi Arabia (0% VAT)' AS scope_and_limitation_note
+        '63 commercial invoices shipped to Riyadh, Saudi Arabia (0% zero-rated export VAT)' AS scope_and_limitation_note
     FROM export_invoices
 
     UNION ALL
@@ -101,7 +101,7 @@ FROM (
             2
         ) AS amount,
         (SELECT COUNT(*) FROM purchase_invoices) AS supporting_count,
-        '102 UAE supplier invoices (AED 13,837,003.61) minus 5 supplier CN lines (AED 94,846.55)' AS scope_and_limitation_note
+        '102 UAE supplier purchase invoices minus 5 supplier credit note lines (excl. 5% input VAT)' AS scope_and_limitation_note
 
     UNION ALL
 
@@ -124,7 +124,7 @@ FROM (
         'AED' AS currency,
         ROUND(SUM(opex_net_aed), 2) AS amount,
         COUNT(*) AS supporting_count,
-        'Excludes AED 2,088,782.43 pass-through customs cargo base and AED 133,500.00 pickup truck CapEx' AS scope_and_limitation_note
+        'Excludes pass-through customs cargo principal and 6-ton pickup truck CapEx reclassified from Services' AS scope_and_limitation_note
     FROM service_lines
     WHERE opex_net_aed > 0
 
@@ -137,7 +137,7 @@ FROM (
         'AED' AS currency,
         ROUND(SUM(amount_aed), 2) AS amount,
         COUNT(*) AS supporting_count,
-        'Includes aggregated Payroll (AED 360k) & Commissions (AED 155.8k); excludes unrecorded office/yard rent' AS scope_and_limitation_note
+        'Includes aggregated Payroll & Sales Commissions; excludes unrecorded office/yard rent & depreciation' AS scope_and_limitation_note
     FROM operating_expenses
 
     UNION ALL
@@ -164,7 +164,7 @@ FROM (
         'AED' AS currency,
         ROUND(SUM(received_posted_aed), 2) AS amount,
         SUM(CASE WHEN received_posted_aed > 0 THEN 1 ELSE 0 END) AS supporting_count,
-        'Covers 2025 domestic invoices only (AED 3.23M gross billed); 2026 AR sub-ledger not in workbook' AS scope_and_limitation_note
+        'Covers 2025 domestic invoices only; 2026 AR sub-ledger not present in source workbook' AS scope_and_limitation_note
     FROM receivables_2025
 
     UNION ALL
@@ -183,7 +183,7 @@ FROM (
         (SELECT SUM(CASE WHEN paid_reconciled_aed > 0 THEN 1 ELSE 0 END) FROM payables_2025)
             + (SELECT COUNT(*) FROM import_payments)
             + (SELECT COUNT(*) FROM operating_expenses WHERE payment_status = 'PAID') AS supporting_count,
-        'AED 2,709,781.07 (2025 AP) + AED 12,930,830.41 (USD 3.52M import wires) + AED 552,746.00 (paid SG&A)' AS scope_and_limitation_note
+        'Combined 2025 domestic AP payments + overseas mill USD wires (@ 3.6725 peg) + paid SG&A expenses' AS scope_and_limitation_note
 
     UNION ALL
 
@@ -194,7 +194,7 @@ FROM (
         'AED' AS currency,
         ROUND(SUM(billed_gross_tranche_aed - received_posted_aed), 2) AS amount,
         SUM(CASE WHEN billed_gross_tranche_aed > received_posted_aed THEN 1 ELSE 0 END) AS supporting_count,
-        'AED 464.6k Open Unpaid + AED 468.5k PDC in Hand + AED 949.4k Marked Paid (Unposted Amt) - AED 13.8k overpayment' AS scope_and_limitation_note
+        'Includes Open Unpaid + PDC in Hand + Marked Paid (Unposted Amount) net of minor customer credit offset' AS scope_and_limitation_note
     FROM receivables_2025
 
     UNION ALL
@@ -958,7 +958,7 @@ SELECT
     cash_settled_aed,
     unsettled_or_unposted_aed
 FROM payment_flows
-ORDER BY flow_direction, source_subledger, cash_settled_aed DESC;
+ORDER BY flow_direction, source_subledger, cash_settled_aed DESC, gross_obligation_aed DESC, settlement_method, settlement_status;
 
 
 -- ============================================================================

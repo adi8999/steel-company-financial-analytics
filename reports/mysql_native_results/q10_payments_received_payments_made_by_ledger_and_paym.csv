@@ -1,0 +1,21 @@
+flow_direction,source_subledger,settlement_method,settlement_status,record_count,gross_obligation_aed,cash_settled_aed,unsettled_or_unposted_aed
+INFLOW (Customer Receipts),2025 Domestic Accounts Receivable,Direct Receipt / Unspecified,COLLECTED_POSTED,20,829668.92,841369.6,-11700.68
+INFLOW (Customer Receipts),2025 Domestic Accounts Receivable,Customer Cheque / PDC,COLLECTED_POSTED,5,316403.2,316403.2,0.0
+INFLOW (Customer Receipts),2025 Domestic Accounts Receivable,Customer Cheque / PDC,MARKED_PAID_UNPOSTED_AMOUNT,5,706490.65,0.0,706490.65
+INFLOW (Customer Receipts),2025 Domestic Accounts Receivable,Customer Cheque / PDC,PDC_CHEQUE_IN_HAND,3,398250.93,0.0,398250.93
+INFLOW (Customer Receipts),2025 Domestic Accounts Receivable,Direct Receipt / Unspecified,OPEN_UNPAID,7,394905.73,0.0,394905.73
+INFLOW (Customer Receipts),2025 Domestic Accounts Receivable,Direct Receipt / Unspecified,MARKED_PAID_UNPOSTED_AMOUNT,1,100491.49,0.0,100491.49
+OUTFLOW (SG&A & Payroll),Operating Expenses Register,WPS Bank Payroll,PAID,18,298350.0,298350.0,0.0
+OUTFLOW (SG&A & Payroll),Operating Expenses Register,Cheque,PAID,19,109026.95,109026.95,0.0
+OUTFLOW (SG&A & Payroll),Operating Expenses Register,Cash,PAID,16,40049.45,40049.45,0.0
+OUTFLOW (SG&A & Payroll),Operating Expenses Register,Bank Wire (TT),PAID,1,22407.7,22407.7,0.0
+OUTFLOW (SG&A & Payroll),Operating Expenses Register,Unpaid / Pending,PENDING,9,1219.75,0.0,1219.75
+OUTFLOW (Supplier & Vendor),2025 AP - PURCHASE,Settled/Offset,PAID_RECONCILED,16,1093517.12,1103402.14,-1071.0
+OUTFLOW (Supplier & Vendor),2025 AP - PURCHASE,Cheque,PAID_RECONCILED,21,1096804.89,1086919.87,1071.0
+OUTFLOW (Supplier & Vendor),2025 AP - PURCHASE,Unpaid,OPEN_UNPAID,8,909021.83,0.0,909021.83
+OUTFLOW (Supplier & Vendor),2025 AP - PURCHASE,Cheque,CHEQUE_ISSUED_UNPOSTED_AMT,2,55957.07,0.0,55957.07
+OUTFLOW (Supplier & Vendor),2025 AP - SERVICES,Cheque,PAID_RECONCILED,47,112991.9,112991.9,0.0
+OUTFLOW (Supplier & Vendor),2025 AP - SERVICES,Cheque,CHEQUE_ISSUED_UNPOSTED_AMT,1,4700.5,0.0,4700.5
+OUTFLOW (Supplier & Vendor),2025 AP - SERVICES,Cash (Pending),OPEN_UNPAID,1,423.44,0.0,423.44
+OUTFLOW (Supplier & Vendor),Overseas Import Mill Wires (USD @ 3.6725),USD Bank Wire - BALANCE_SETTLEMENT,WIRED_SETTLED,13,6611677.59,6611677.59,0.0
+OUTFLOW (Supplier & Vendor),Overseas Import Mill Wires (USD @ 3.6725),USD Bank Wire - ADVANCE,WIRED_SETTLED,23,4379528.26,4379528.26,0.0
