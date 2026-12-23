@@ -73,43 +73,79 @@ def main() -> None:
 <title>Steel Company Financial &amp; Operational Analytics — 11-Page Interactive BI Dashboard</title>
 <style>
   :root {
-    --bg: #F1F5F9; --card: #FFFFFF; --navy: #0F172A; --ink: #1E293B; --slate: #475569;
-    --muted: #94A3B8; --border: #E2E8F0;
+    --bg: #F1F5F9; --card: #FFFFFF; --surface: #F8FAFC; --navy: #0F172A; --ink: #1E293B; --slate: #475569;
+    --muted: #94A3B8; --border: #E2E8F0; --gridline: #E2E8F0; --track: #EEF2F6; --row-hover: #F8FAFC;
     --sales: #0284C7; --export: #0D9488; --purchase: #4F46E5; --expense: #0F766E;
     --inflow: #059669; --warn: #D97706; --alert: #DC2626;
+    --shadow-sm: 0 1px 3px rgba(15,23,42,0.05), 0 1px 2px rgba(15,23,42,0.03);
+    --shadow-md: 0 6px 18px rgba(15,23,42,0.09);
+  }
+  [data-theme="dark"] {
+    --bg: #0B1120; --card: #111827; --surface: #1E293B; --navy: #F8FAFC; --ink: #E2E8F0; --slate: #94A3B8;
+    --muted: #64748B; --border: #1F2937; --gridline: #1F2937; --track: #1E293B; --row-hover: rgba(56,189,248,0.08);
+    --shadow-sm: 0 1px 4px rgba(0,0,0,0.35);
+    --shadow-md: 0 8px 24px rgba(0,0,0,0.45);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { max-width: 100%; overflow-x: hidden; }
-  body { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif; background: var(--bg); color: var(--navy); line-height: 1.4; }
-  header { background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%); color: #fff; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-  header h1 { font-size: 17px; font-weight: 700; letter-spacing: 0.2px; }
+  body { font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif; background: var(--bg); color: var(--navy); line-height: 1.45; transition: background 0.2s, color 0.2s; -webkit-font-smoothing: antialiased; }
+  header { background: linear-gradient(135deg, #090F1E 0%, #152238 55%, #1E293B 100%); color: #fff; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid rgba(56,189,248,0.22); }
+  header h1 { font-size: 17.5px; font-weight: 700; letter-spacing: -0.15px; }
   header .sub { font-size: 11.8px; color: #CBD5E1; margin-top: 2px; }
-  .hdr-badges { display: flex; gap: 8px; flex-wrap: wrap; }
-  header, .guardrail, .slicers, main, .gov-footer { width: 100%; max-width: 100%; }
+  .hdr-right { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; }
+  .hdr-badges { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .hdr-tools { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .tool-btn { background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.22); color: #F1F5F9; padding: 5px 10px; border-radius: 6px; font-size: 11.2px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: background 0.15s, border-color 0.15s, transform 0.12s; }
+  .tool-btn:hover { background: rgba(56,189,248,0.24); border-color: #38BDF8; transform: translateY(-1px); }
+  .tool-btn:active { transform: translateY(0); }
+  header, .guardrail, .slicers, .preset-bar, .chip-bar, main, .gov-footer { width: 100%; max-width: 100%; }
   .badge { background: rgba(14,165,233,0.18); border: 1px solid #38BDF8; color: #E0F2FE; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; max-width: 100%; white-space: normal; }
   .badge-ok { background: rgba(5,150,105,0.2); border-color: #34D399; color: #D1FAE5; }
 
-  nav.tabs { background: #1E293B; display: flex; overflow-x: auto; max-width: 100%; padding: 0 16px; gap: 2px; border-bottom: 2px solid var(--sales); scrollbar-width: thin; }
+  nav.tabs { position: sticky; top: 0; z-index: 40; background: #111827; display: flex; overflow-x: auto; max-width: 100%; padding: 0 16px; gap: 2px; border-bottom: 2px solid var(--sales); scrollbar-width: thin; box-shadow: 0 2px 10px rgba(0,0,0,0.14); }
   nav.tabs button { background: transparent; color: #CBD5E1; border: none; padding: 10px 12px; font-size: 12px; font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; transition: 0.15s; flex-shrink: 0; }
-  nav.tabs button:hover { color: #fff; background: rgba(255,255,255,0.06); }
-  nav.tabs button.active { color: #fff; border-bottom-color: #38BDF8; background: rgba(2,132,199,0.22); }
+  nav.tabs button:hover { color: #fff; background: rgba(255,255,255,0.07); }
+  nav.tabs button.active { color: #fff; border-bottom-color: #38BDF8; background: rgba(2,132,199,0.28); }
   nav.tabs .tag-new { font-size: 9px; background: #0D9488; color: #fff; padding: 1px 5px; border-radius: 4px; margin-left: 4px; vertical-align: middle; }
 
-  .slicers { background: #fff; border-bottom: 1px solid var(--border); padding: 10px 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; align-items: end; }
+  .slicers { background: var(--card); border-bottom: 1px solid var(--border); padding: 10px 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; align-items: end; }
   .slicer { display: flex; flex-direction: column; gap: 3px; }
   .slicer label { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--slate); letter-spacing: 0.45px; }
-  .slicer select { padding: 6px 8px; border: 1px solid #CBD5E1; border-radius: 6px; font-size: 12px; color: var(--navy); background: #F8FAFC; width: 100%; }
+  .slicer select { padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; color: var(--navy); background: var(--surface); width: 100%; transition: border-color 0.15s; }
+  .slicer select:focus { outline: none; border-color: var(--sales); }
   .slicer-actions { display: flex; gap: 8px; align-items: center; }
-  .btn-reset { padding: 7px 12px; background: var(--navy); color: #fff; border: none; border-radius: 6px; font-size: 11.8px; font-weight: 600; cursor: pointer; width: 100%; }
+  .btn-reset { padding: 7px 12px; background: #0F172A; color: #fff; border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; font-size: 11.8px; font-weight: 600; cursor: pointer; width: 100%; transition: background 0.15s; }
+  [data-theme="dark"] .btn-reset { background: var(--sales); }
   .btn-reset:hover { background: var(--sales); }
 
+  .preset-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 7px 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .preset-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .preset-lbl { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--slate); margin-right: 2px; }
+  .preset-btn { background: var(--card); border: 1px solid var(--border); color: var(--ink); padding: 4px 10px; border-radius: 999px; font-size: 11.2px; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+  .preset-btn:hover { border-color: var(--sales); color: var(--sales); }
+  .preset-btn.active { background: var(--sales); border-color: var(--sales); color: #fff; }
+  .filter-hint { font-size: 11px; color: var(--slate); display: flex; align-items: center; gap: 6px; }
+  .filter-hint kbd { background: var(--card); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; font-size: 10px; font-family: ui-monospace, monospace; color: var(--ink); }
+
+  .chip-bar { background: rgba(2,132,199,0.08); border-bottom: 1px solid rgba(2,132,199,0.22); padding: 6px 22px; display: none; align-items: center; flex-wrap: wrap; gap: 7px; font-size: 11.3px; }
+  .chip-bar.visible { display: flex; }
+  .f-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--sales); color: var(--navy); padding: 3px 9px; border-radius: 999px; font-weight: 600; font-size: 11px; }
+  .f-chip button { background: none; border: none; color: var(--alert); font-weight: 800; cursor: pointer; font-size: 13px; line-height: 1; padding: 0 2px; }
+  .chip-clear { background: transparent; border: none; color: var(--sales); font-weight: 700; font-size: 11.2px; cursor: pointer; text-decoration: underline; margin-left: 4px; }
+
   .guardrail { background: #FFFBEB; border-bottom: 1px solid #FDE68A; color: #92400E; padding: 7px 22px; font-size: 11.3px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  [data-theme="dark"] .guardrail { background: rgba(217,119,6,0.13); border-bottom-color: rgba(245,158,11,0.3); color: #FDE68A; }
   .alert-banner { border-radius: 8px; padding: 11px 14px; margin-bottom: 14px; font-size: 12px; display: flex; gap: 10px; align-items: flex-start; border: 1px solid; }
   .alert-warn { background: #FFFBEB; border-color: #FCD34D; color: #92400E; }
   .alert-danger { background: #FEF2F2; border-color: #FCA5A5; color: #991B1B; }
   .alert-info { background: #EFF6FF; border-color: #93C5FD; color: #1E40AF; }
+  [data-theme="dark"] .alert-warn { background: rgba(217,119,6,0.14); border-color: rgba(245,158,11,0.35); color: #FDE68A; }
+  [data-theme="dark"] .alert-danger { background: rgba(220,38,38,0.14); border-color: rgba(248,113,113,0.35); color: #FECACA; }
+  [data-theme="dark"] .alert-info { background: rgba(2,132,199,0.15); border-color: rgba(56,189,248,0.35); color: #BAE6FD; }
 
+  @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
   main { padding: 16px 22px 34px; max-width: 1520px; margin: 0 auto; }
+  .view-anim { animation: fadeSlideIn 0.22s ease-out; }
   .section-hdr { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
   .section-hdr h2 { font-size: 16px; font-weight: 700; color: var(--navy); }
   .section-hdr .sub { font-size: 12px; color: var(--slate); }
@@ -117,21 +153,24 @@ def main() -> None:
   .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 15px; }
   .kpi-grid-exec { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 15px; }
   @media (max-width: 1120px) { .kpi-grid-exec { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .kpi { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--sales); border-radius: 8px; padding: 12px 14px; box-shadow: 0 1px 2px rgba(15,23,42,0.03); transition: box-shadow 0.15s, border-color 0.15s; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--sales); border-radius: 10px; padding: 12px 14px; box-shadow: var(--shadow-sm); transition: box-shadow 0.16s, transform 0.16s, border-color 0.16s; position: relative; }
+  .kpi:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
   .kpi[data-tip] { cursor: help; }
-  .kpi[data-tip]:hover { box-shadow: 0 4px 12px rgba(15,23,42,0.08); }
   .kpi.teal { border-left-color: var(--export); }
   .kpi.indigo { border-left-color: var(--purchase); }
   .kpi.amber { border-left-color: var(--warn); }
   .kpi.crimson { border-left-color: var(--alert); }
   .kpi.emerald { border-left-color: var(--inflow); }
-  .kpi.muted { border-left-color: var(--muted); background: #F8FAFC; }
+  .kpi.muted { border-left-color: var(--muted); background: var(--surface); }
   .kpi .lbl { font-size: 10.5px; font-weight: 700; color: var(--slate); text-transform: uppercase; letter-spacing: 0.3px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .kpi .val-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; }
   .kpi .val { font-size: 20px; font-weight: 700; margin: 4px 0 3px; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .kpi .spark { flex-shrink: 0; opacity: 0.92; }
   .kpi .note { font-size: 11px; color: var(--slate); line-height: 1.38; }
 
   .mgmt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 12px; margin-top: 8px; }
-  .mgmt-card { background: #F8FAFC; border: 1px solid var(--border); border-left: 4px solid var(--sales); border-radius: 7px; padding: 11px 13px; display: flex; flex-direction: column; gap: 5px; }
+  .mgmt-card { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--sales); border-radius: 8px; padding: 11px 13px; display: flex; flex-direction: column; gap: 5px; transition: border-color 0.15s, box-shadow 0.15s; }
+  .mgmt-card:hover { box-shadow: var(--shadow-sm); }
   .mgmt-card.warn { border-left-color: var(--warn); }
   .mgmt-card.alert { border-left-color: var(--alert); }
   .mgmt-card.indigo { border-left-color: var(--purchase); }
@@ -140,36 +179,48 @@ def main() -> None:
   .mgmt-line strong { color: var(--navy); }
 
   .growth-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 15px; }
-  .growth-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .growth-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; box-shadow: var(--shadow-sm); }
   .growth-card .g-title { font-size: 10.8px; font-weight: 700; text-transform: uppercase; color: var(--slate); }
   .growth-card .g-detail { font-size: 11.2px; color: var(--slate); margin-top: 2px; }
   .growth-pill { font-size: 13.5px; font-weight: 700; padding: 4px 10px; border-radius: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .gp-up { background: #D1FAE5; color: #065F46; }
   .gp-down { background: #FEE2E2; color: #991B1B; }
-  .gp-flat { background: #F1F5F9; color: #475569; }
+  .gp-flat { background: var(--track); color: var(--slate); }
 
   .grid-2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; margin-bottom: 14px; }
   .grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px; }
   @media (max-width: 1024px) { .grid-2, .grid-2-eq, .grid-3 { grid-template-columns: 1fr; } }
 
-  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow: hidden; margin-bottom: 14px; min-width: 0; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; overflow: hidden; margin-bottom: 14px; min-width: 0; box-shadow: var(--shadow-sm); }
   .grid-2 .panel, .grid-2-eq .panel, .grid-3 .panel { margin-bottom: 0; }
-  .panel h3 { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .panel h3 { font-size: 13.2px; font-weight: 700; color: var(--navy); margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
   .panel h3 span { font-size: 11px; font-weight: 500; color: var(--slate); }
   .panel .p-desc { font-size: 11.2px; color: var(--slate); margin-bottom: 10px; }
 
-  .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; font-size: 11.5px; cursor: default; }
+  .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 11.5px; padding: 3px 5px; border-radius: 6px; transition: background 0.14s, transform 0.12s; }
+  .bar-row[data-xfilter] { cursor: pointer; }
+  .bar-row[data-xfilter]:hover { background: var(--row-hover); }
+  .bar-row.xf-active { background: rgba(2,132,199,0.14); outline: 1px solid rgba(2,132,199,0.45); }
   .bar-lbl { width: 195px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--navy); font-weight: 500; }
-  .bar-track { flex: 1; background: #F1F5F9; height: 15px; border-radius: 4px; overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 4px; transition: width 0.2s; }
+  .bar-track { flex: 1; background: var(--track); height: 15px; border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; transition: width 0.25s ease; }
   .bar-val { width: 145px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--navy); font-size: 11.2px; }
+
+  .tbl-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 7px; }
+  .tbl-filter-input { padding: 5px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 11.5px; background: var(--surface); color: var(--navy); min-width: 210px; }
+  .tbl-filter-input:focus { outline: none; border-color: var(--sales); }
+  .tbl-count { font-size: 11px; color: var(--slate); font-weight: 600; }
 
   .tbl-wrap { width: 100%; overflow-x: auto; }
   table.tbl { width: 100%; border-collapse: collapse; font-size: 11.6px; }
-  table.tbl th { text-align: left; background: #F8FAFC; color: var(--slate); padding: 7px 8px; border-bottom: 2px solid var(--border); font-weight: 700; white-space: nowrap; }
-  table.tbl td { padding: 6px 8px; border-bottom: 1px solid #F1F5F9; }
-  table.tbl tr:hover td { background: #F8FAFC; }
+  table.tbl th { text-align: left; background: var(--surface); color: var(--slate); padding: 7px 8px; border-bottom: 2px solid var(--border); font-weight: 700; white-space: nowrap; user-select: none; }
+  table.tbl th.sortable { cursor: pointer; transition: color 0.12s, background 0.12s; }
+  table.tbl th.sortable:hover { color: var(--sales); background: var(--row-hover); }
+  table.tbl th.sort-asc::after { content: " ▲"; font-size: 9px; color: var(--sales); }
+  table.tbl th.sort-desc::after { content: " ▼"; font-size: 9px; color: var(--sales); }
+  table.tbl td { padding: 6px 8px; border-bottom: 1px solid var(--border); color: var(--ink); }
+  table.tbl tr:hover td { background: var(--row-hover); }
   table.tbl td.num, table.tbl th.num { text-align: right; font-variant-numeric: tabular-nums; }
 
   .pill { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; white-space: nowrap; }
@@ -180,30 +231,55 @@ def main() -> None:
   .pill-info { background: #E0F2FE; color: #0369A1; }
 
   .drill-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
-  .drill-search { padding: 5px 10px; border: 1px solid #CBD5E1; border-radius: 6px; font-size: 11.8px; min-width: 230px; }
-  .toggle-group { display: inline-flex; background: #F1F5F9; padding: 3px; border-radius: 6px; gap: 3px; }
-  .toggle-btn { border: none; background: transparent; padding: 5px 10px; font-size: 11.3px; font-weight: 600; color: var(--slate); border-radius: 5px; cursor: pointer; }
-  .toggle-btn.active { background: var(--navy); color: #fff; }
+  .drill-search { padding: 5px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 11.8px; min-width: 230px; background: var(--surface); color: var(--navy); }
+  .toggle-group { display: inline-flex; background: var(--track); padding: 3px; border-radius: 6px; gap: 3px; }
+  .toggle-btn { border: none; background: transparent; padding: 5px 10px; font-size: 11.3px; font-weight: 600; color: var(--slate); border-radius: 5px; cursor: pointer; transition: 0.14s; }
+  .toggle-btn.active { background: #0F172A; color: #fff; }
+  [data-theme="dark"] .toggle-btn.active { background: var(--sales); color: #fff; }
+
+  .sim-panel { background: var(--card); border: 1px solid var(--sales); border-top: 4px solid var(--sales); border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; box-shadow: var(--shadow-sm); }
+  .sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 12px 0 14px; }
+  .sim-ctrl { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .sim-ctrl-top { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .sim-ctrl-top span { color: var(--sales); font-variant-numeric: tabular-nums; }
+  .sim-ctrl input[type="range"] { width: 100%; accent-color: var(--sales); cursor: pointer; }
+  .sim-ctrl .sim-sub { font-size: 10.6px; color: var(--slate); margin-top: 4px; }
+  .sim-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+  .sim-kpi { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--inflow); border-radius: 8px; padding: 10px 12px; }
+  .sim-kpi.warn { border-left-color: var(--warn); }
+  .sim-kpi.indigo { border-left-color: var(--purchase); }
+  .sim-kpi.sales { border-left-color: var(--sales); }
+  .sim-kpi .sk-lbl { font-size: 10.2px; font-weight: 700; text-transform: uppercase; color: var(--slate); }
+  .sim-kpi .sk-val { font-size: 17px; font-weight: 800; color: var(--navy); margin: 3px 0 2px; font-variant-numeric: tabular-nums; }
+  .sim-kpi .sk-sub { font-size: 10.7px; color: var(--slate); }
 
   .insight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 14px; margin-bottom: 16px; }
-  .insight-card { background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--sales); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 7px; }
+  .insight-card { background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--sales); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 7px; box-shadow: var(--shadow-sm); }
   .insight-card.p0 { border-top-color: var(--alert); }
   .insight-card.p1 { border-top-color: var(--warn); }
   .insight-card.p2 { border-top-color: var(--purchase); }
   .insight-card h4 { font-size: 13.5px; color: var(--navy); display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; }
   .insight-row { font-size: 11.9px; color: var(--ink); line-height: 1.44; }
   .insight-row strong { color: var(--navy); }
-  .insight-fig { background: #F8FAFC; border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; font-size: 11.7px; font-weight: 600; color: var(--navy); }
+  .insight-fig { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; font-size: 11.7px; font-weight: 600; color: var(--navy); }
   .insight-lim { background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 6px; padding: 6px 10px; font-size: 11.2px; color: #92400E; }
+  [data-theme="dark"] .insight-lim { background: rgba(217,119,6,0.14); border-color: rgba(245,158,11,0.35); color: #FDE68A; }
 
   .gov-footer { max-width: 1520px; margin: 0 auto 24px; padding: 12px 22px; }
-  .gov-box { background: #FFFFFF; border: 1px solid var(--border); border-left: 4px solid var(--slate); border-radius: 8px; padding: 11px 15px; font-size: 11.2px; color: var(--slate); line-height: 1.5; }
+  .gov-box { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--slate); border-radius: 8px; padding: 11px 15px; font-size: 11.2px; color: var(--slate); line-height: 1.5; }
   .gov-box strong { color: var(--navy); }
+
+  svg rect[data-tip], svg circle[data-tip] { transition: opacity 0.14s, filter 0.14s; }
+  svg rect[data-tip]:hover, svg circle[data-tip]:hover { opacity: 0.85; filter: brightness(1.08); }
+  svg rect[data-xmonth] { cursor: pointer; }
 
   @media (max-width: 768px) {
     header { padding: 12px 14px; }
     header h1 { font-size: 15px; }
-    .slicers { padding: 10px 14px; grid-template-columns: 1fr; }
+    .hdr-right { align-items: flex-start; width: 100%; }
+    .hdr-badges { justify-content: flex-start; }
+    .slicers, .preset-bar, .chip-bar { padding: 9px 14px; }
+    .slicers { grid-template-columns: 1fr; }
     .guardrail { padding: 8px 14px; font-size: 10.8px; }
     main { padding: 12px 14px 24px; }
     .kpi-grid, .kpi-grid-exec { grid-template-columns: 1fr; gap: 9px; }
@@ -211,15 +287,22 @@ def main() -> None:
     .mgmt-grid, .insight-grid { grid-template-columns: 1fr; }
     .bar-lbl { width: 110px; font-size: 10.8px; }
     .bar-val { width: 100px; font-size: 10.6px; }
-    .drill-search { min-width: 100%; }
+    .drill-search, .tbl-filter-input { min-width: 100%; }
     .gov-footer { padding: 10px 14px; }
+  }
+
+  @media print {
+    nav.tabs, .slicers, .preset-bar, .chip-bar, .hdr-tools, .tbl-toolbar, .sim-ctrl input, #chartTooltip { display: none !important; }
+    body { background: #fff !important; color: #000 !important; }
+    .panel, .kpi, .insight-card, .sim-panel { box-shadow: none !important; break-inside: avoid; }
+    header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
 
   .svg-wrap { width: 100%; overflow-x: auto; }
   .legend-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 6px; font-size: 11px; color: var(--slate); }
   .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
 
-  #chartTooltip { position: fixed; pointer-events: none; z-index: 9999; background: rgba(15,23,42,0.96); color: #F8FAFC; padding: 8px 11px; border-radius: 6px; font-size: 11.5px; line-height: 1.45; box-shadow: 0 6px 20px rgba(0,0,0,0.22); max-width: 290px; display: none; border: 1px solid #334155; }
+  #chartTooltip { position: fixed; pointer-events: none; z-index: 9999; background: rgba(15,23,42,0.96); color: #F8FAFC; padding: 8px 11px; border-radius: 7px; font-size: 11.5px; line-height: 1.45; box-shadow: 0 8px 24px rgba(0,0,0,0.3); max-width: 300px; display: none; border: 1px solid #38BDF8; }
 </style>
 </head>
 <body>
@@ -230,9 +313,16 @@ def main() -> None:
     <h1>Steel Company Financial &amp; Operational Analytics Dashboard</h1>
     <div class="sub">11-Page Interactive BI Suite &bull; Option B Public-Safe Portfolio Edition (2025-03 &ndash; 2026-09* &bull; Generalized Scaled Figures)</div>
   </div>
-  <div class="hdr-badges">
-    <span class="badge">Public-Safe Scaled Edition &bull; YYYY-MM Dates &bull; No Fabricated Profit</span>
-    <span class="badge badge-ok">Direct Identifiers Removed &mdash; Privacy Checks Completed</span>
+  <div class="hdr-right">
+    <div class="hdr-badges">
+      <span class="badge">Public-Safe Scaled Edition &bull; YYYY-MM Dates &bull; No Fabricated Profit</span>
+      <span class="badge badge-ok">Direct Identifiers Removed &mdash; Privacy Checks Completed</span>
+    </div>
+    <div class="hdr-tools">
+      <button type="button" class="tool-btn" id="btnTheme" title="Toggle Light / Dark Theme (Shortcut: D)">🌙 Dark Mode</button>
+      <button type="button" class="tool-btn" id="btnExportPageCsv" title="Export visible tables on this page to CSV">📥 Export CSV</button>
+      <button type="button" class="tool-btn" id="btnPrint" title="Print or Save Executive PDF Report">🖨️ Print / PDF</button>
+    </div>
   </div>
 </header>
 
@@ -289,6 +379,27 @@ def main() -> None:
     <button class="btn-reset" id="btnReset">Reset Filters</button>
   </div>
 </section>
+
+<div class="preset-bar" aria-label="Quick Period Presets">
+  <div class="preset-group" id="presetGroup">
+    <span class="preset-lbl">Quick Periods:</span>
+    <button type="button" class="preset-btn active" data-preset="ALL">All Periods</button>
+    <button type="button" class="preset-btn" data-preset="2025">2025 Full</button>
+    <button type="button" class="preset-btn" data-preset="2026">2026 YTD</button>
+    <button type="button" class="preset-btn" data-preset="YOY26">May–Aug 2026 (Matched YoY)</button>
+    <button type="button" class="preset-btn" data-preset="LAST3">Last 3 Full Months</button>
+    <button type="button" class="preset-btn" data-preset="SEP26">Sep-26 Partial (15d)</button>
+  </div>
+  <div class="filter-hint">
+    <span>Click any <strong>bar</strong> or <strong>month</strong> to cross-filter</span>
+    <span>&bull;</span>
+    <span><kbd>D</kbd> Theme</span>
+    <span><kbd>R</kbd> Reset</span>
+    <span><kbd>&larr;</kbd><kbd>&rarr;</kbd> Pages</span>
+  </div>
+</div>
+
+<div class="chip-bar" id="activeChips" aria-label="Active Filters"></div>
 
 <div class="guardrail">
   <span><strong>Public-Safe Portfolio Disclosure (Option B):</strong> All AED, USD &amp; MT figures are <strong>uniformly scaled generalized portfolio values</strong> (not exact company financials), daily dates are generalized to <code>YYYY-MM</code>, and transaction-level drill-downs are omitted to prevent indirect re-identification. All percentage shares, YoY/MoM growth rates, Gini/HHI indices &amp; matched-lot margins match the verified source analysis.</span>
@@ -439,27 +550,59 @@ function renderGrowthStrip(metricName, stats) {
   </div>`;
 }
 
-// Reusable chart components with custom floating tooltips
+const prodSet = new Set(DATA.products.map(p => p.product_category));
+
+function renderSparklineSvg(values, color) {
+  const arr = (values || []).map(v => Number(v) || 0);
+  if (arr.length < 2) return "";
+  const W = 74, H = 26, pad = 2.5;
+  const maxV = Math.max(...arr, 1), minV = Math.min(...arr, 0);
+  const span = Math.max(maxV - minV, 1);
+  const pts = arr.map((v, i) => {
+    const x = pad + (i / (arr.length - 1)) * (W - 2 * pad);
+    const y = H - pad - ((v - minV) / span) * (H - 2 * pad);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  });
+  const area = `${pad},${H - pad} ${pts.join(" ")} ${(W - pad).toFixed(1)},${H - pad}`;
+  const lastPt = pts[pts.length - 1].split(",");
+  return `<svg class="spark" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">
+    <polygon points="${area}" fill="${color}" fill-opacity="0.14"/>
+    <polyline fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="${pts.join(" ")}"/>
+    <circle cx="${lastPt[0]}" cy="${lastPt[1]}" r="2.3" fill="${color}"/>
+  </svg>`;
+}
+
+// Reusable chart components with custom floating tooltips & click-to-cross-filter
 function renderHBarList(entries, color, maxItems = 10, fmtFn = fmtShort, denomForPct = null) {
   const slice = entries.slice(0, maxItems);
-  if (!slice.length) return "<div style='color:#64748B;font-size:12px;padding:12px 0;'>No matching records for active filter selection.</div>";
+  if (!slice.length) return "<div style='color:var(--slate);font-size:12px;padding:12px 0;'>No matching records for active filter selection.</div>";
   const maxV = Math.max(...slice.map(e => Math.abs(e[1])), 1);
   const tot = denomForPct !== null ? denomForPct : entries.reduce((s, e) => s + Math.max(0, e[1]), 0);
+  const curF = getFilters();
   return slice.map(([lbl, val]) => {
     const w = Math.max(2, Math.round(100 * Math.abs(val) / maxV));
     const c = val < 0 ? COLORS.alert : color;
     const pctTxt = tot > 0 ? ` (${(100 * val / tot).toFixed(1)}%)` : "";
-    const tip = escHtml(`${lbl}<br><strong>${fmtFn(val)}</strong>${pctTxt}`);
-    return `<div class="bar-row" data-tip="${tip}">
+    let xfType = "", xfVal = "", isAct = false;
+    const partyMatch = String(lbl).match(/^(PARTY_\d+)/);
+    if (partyMatch) {
+      xfType = "party"; xfVal = partyMatch[1]; isAct = (curF.party === xfVal);
+    } else if (prodSet.has(lbl)) {
+      xfType = "prod"; xfVal = lbl; isAct = (curF.prod === xfVal);
+    }
+    const xfAttr = xfType ? ` data-xfilter="${xfType}" data-xval="${escHtml(xfVal)}"` : "";
+    const xfHint = xfType ? `<br><span style="color:#38BDF8;font-size:10.5px;">${isAct ? "Click to clear filter" : "Click bar to cross-filter"}</span>` : "";
+    const tip = escHtml(`${lbl}<br><strong>${fmtFn(val)}</strong>${pctTxt}${xfHint}`);
+    return `<div class="bar-row${isAct ? " xf-active" : ""}" data-tip="${tip}"${xfAttr}>
       <div class="bar-lbl">${escHtml(lbl)}</div>
       <div class="bar-track"><div class="bar-fill" style="width:${w}%;background:${c};"></div></div>
-      <div class="bar-val">${fmtFn(val)}${tot > 0 ? `<span style="color:#64748B;font-weight:500;">${pctTxt}</span>` : ""}</div>
+      <div class="bar-val">${fmtFn(val)}${tot > 0 ? `<span style="color:var(--slate);font-weight:500;">${pctTxt}</span>` : ""}</div>
     </div>`;
   }).join("");
 }
 
 function renderStackedMonthlySvg(monthKeys, seriesList, height = 228) {
-  if (!monthKeys.length) return "<div style='color:#64748B;font-size:12px;padding:10px 0;'>No monthly trend data for current filters.</div>";
+  if (!monthKeys.length) return "<div style='color:var(--slate);font-size:12px;padding:10px 0;'>No monthly trend data for current filters.</div>";
   const W = Math.max(580, monthKeys.length * 42 + 72), H = height, padL = 58, padB = 48, padT = 16, padR = 16;
   const plotW = W - padL - padR, plotH = H - padT - padB;
   const totals = monthKeys.map((_, idx) => seriesList.reduce((s, sr) => s + Math.max(0, sr.values[idx] || 0), 0));
@@ -470,8 +613,8 @@ function renderStackedMonthlySvg(monthKeys, seriesList, height = 228) {
   for (let g = 0; g <= 4; g++) {
     const y = padT + plotH - (g / 4) * plotH;
     const v = (g / 4) * maxY;
-    svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E2E8F0" stroke-dasharray="3,3"/>`;
-    svg += `<text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="9.5" fill="#64748B">${fmtShort(v).replace("AED ","")}</text>`;
+    svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--gridline)" stroke-dasharray="3,3"/>`;
+    svg += `<text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="9.5" fill="var(--slate)">${fmtShort(v).replace("AED ","")}</text>`;
   }
   monthKeys.forEach((m, idx) => {
     const cx = padL + (idx + 0.5) * (plotW / monthKeys.length);
@@ -483,13 +626,13 @@ function renderStackedMonthlySvg(monthKeys, seriesList, height = 228) {
       const val = Math.max(0, sr.values[idx] || 0);
       const bh = (val / maxY) * plotH;
       if (bh > 0.4) {
-        const tip = escHtml(`<strong>${m}${m==="2026-09"?" (15d Partial)":""}</strong><br>${sr.label}: <strong>${fmtAED(val)}</strong><br>Month Total: ${fmtAED(mTot)}${momTxt}`);
-        svg += `<rect data-tip="${tip}" x="${cx - bw/2}" y="${yCursor - bh}" width="${bw}" height="${bh}" fill="${sr.color}" rx="1.5"/>`;
+        const tip = escHtml(`<strong>${m}${m==="2026-09"?" (15d Partial)":""}</strong><br>${sr.label}: <strong>${fmtAED(val)}</strong><br>Month Total: ${fmtAED(mTot)}${momTxt}<br><span style="color:#38BDF8;font-size:10.5px;">Click bar to filter month</span>`);
+        svg += `<rect data-tip="${tip}" data-xmonth="${escHtml(m)}" x="${cx - bw/2}" y="${yCursor - bh}" width="${bw}" height="${bh}" fill="${sr.color}" rx="2"/>`;
         yCursor -= bh;
       }
     });
     const lbl = m === "2026-09" ? "2026-09*" : m;
-    svg += `<text x="${cx}" y="${padT + plotH + 13}" transform="rotate(-35 ${cx} ${padT + plotH + 13})" text-anchor="end" font-size="9.5" fill="${m==="2026-09"?"#B45309":"#334155"}">${lbl}</text>`;
+    svg += `<text x="${cx}" y="${padT + plotH + 13}" transform="rotate(-35 ${cx} ${padT + plotH + 13})" text-anchor="end" font-size="9.5" fill="${m==="2026-09"?"#D97706":"var(--slate)"}">${lbl}</text>`;
   });
   svg += `</svg></div><div class="legend-row">` +
     seriesList.map(sr => `<span><span class="legend-dot" style="background:${sr.color};"></span>${escHtml(sr.label)}</span>`).join("") +
@@ -498,7 +641,7 @@ function renderStackedMonthlySvg(monthKeys, seriesList, height = 228) {
 }
 
 function renderGroupedMonthlySvg(monthKeys, seriesList, height = 228) {
-  if (!monthKeys.length) return "<div style='color:#64748B;font-size:12px;padding:10px 0;'>No period comparison data for current filters.</div>";
+  if (!monthKeys.length) return "<div style='color:var(--slate);font-size:12px;padding:10px 0;'>No period comparison data for current filters.</div>";
   const W = Math.max(580, monthKeys.length * 46 + 72), H = height, padL = 58, padB = 48, padT = 16, padR = 16;
   const plotW = W - padL - padR, plotH = H - padT - padB;
   const maxY = Math.max(...seriesList.flatMap(s => s.values.map(v => Math.max(0, v || 0))), 1);
@@ -508,22 +651,22 @@ function renderGroupedMonthlySvg(monthKeys, seriesList, height = 228) {
   let svg = `<div class="svg-wrap"><svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}">`;
   for (let g = 0; g <= 4; g++) {
     const y = padT + plotH - (g / 4) * plotH;
-    svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E2E8F0" stroke-dasharray="3,3"/>`;
-    svg += `<text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="9.5" fill="#64748B">${fmtShort((g/4)*maxY).replace("AED ","")}</text>`;
+    svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--gridline)" stroke-dasharray="3,3"/>`;
+    svg += `<text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="9.5" fill="var(--slate)">${fmtShort((g/4)*maxY).replace("AED ","")}</text>`;
   }
   monthKeys.forEach((m, idx) => {
     const gx = padL + (idx + 0.5) * (plotW / monthKeys.length) - groupW / 2;
     seriesList.forEach((sr, sIdx) => {
       const val = Math.max(0, sr.values[idx] || 0);
       const bh = (val / maxY) * plotH;
-      const tip = escHtml(`<strong>${m}</strong><br>${sr.label}: <strong>${fmtAED(val)}</strong>`);
+      const tip = escHtml(`<strong>${m}</strong><br>${sr.label}: <strong>${fmtAED(val)}</strong><br><span style="color:#38BDF8;font-size:10.5px;">Click bar to filter month</span>`);
       if (bh > 0.4) {
-        svg += `<rect data-tip="${tip}" x="${gx + sIdx * (bw + 1.5)}" y="${padT + plotH - bh}" width="${bw}" height="${bh}" fill="${sr.color}" rx="1.5"/>`;
+        svg += `<rect data-tip="${tip}" data-xmonth="${escHtml(m)}" x="${gx + sIdx * (bw + 1.5)}" y="${padT + plotH - bh}" width="${bw}" height="${bh}" fill="${sr.color}" rx="2"/>`;
       }
     });
     const cx = padL + (idx + 0.5) * (plotW / monthKeys.length);
     const lbl = m === "2026-09" ? "2026-09*" : m;
-    svg += `<text x="${cx}" y="${padT + plotH + 13}" transform="rotate(-35 ${cx} ${padT + plotH + 13})" text-anchor="end" font-size="9.5" fill="#334155">${lbl}</text>`;
+    svg += `<text x="${cx}" y="${padT + plotH + 13}" transform="rotate(-35 ${cx} ${padT + plotH + 13})" text-anchor="end" font-size="9.5" fill="var(--slate)">${lbl}</text>`;
   });
   svg += `</svg></div><div class="legend-row">` +
     seriesList.map(sr => `<span><span class="legend-dot" style="background:${sr.color};"></span>${escHtml(sr.label)}</span>`).join("") + `</div>`;
@@ -531,7 +674,7 @@ function renderGroupedMonthlySvg(monthKeys, seriesList, height = 228) {
 }
 
 function renderMultiLineSvg(monthKeys, lines, height = 232) {
-  if (!monthKeys.length || !lines.length) return "<div style='color:#64748B;font-size:12px;padding:10px 0;'>No multi-month trend data available.</div>";
+  if (!monthKeys.length || !lines.length) return "<div style='color:var(--slate);font-size:12px;padding:10px 0;'>No multi-month trend data available.</div>";
   const W = Math.max(580, monthKeys.length * 42 + 72), H = height, padL = 58, padB = 48, padT = 18, padR = 18;
   const plotW = W - padL - padR, plotH = H - padT - padB;
   const maxY = Math.max(...lines.flatMap(l => l.values), 1);
@@ -541,8 +684,8 @@ function renderMultiLineSvg(monthKeys, lines, height = 232) {
   let svg = `<div class="svg-wrap"><svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}">`;
   for (let g = 0; g <= 4; g++) {
     const y = padT + plotH - (g / 4) * plotH;
-    svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E2E8F0" stroke-dasharray="3,3"/>`;
-    svg += `<text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="9.5" fill="#64748B">${fmtShort((g/4)*maxY).replace("AED ","")}</text>`;
+    svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--gridline)" stroke-dasharray="3,3"/>`;
+    svg += `<text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="9.5" fill="var(--slate)">${fmtShort((g/4)*maxY).replace("AED ","")}</text>`;
   }
   lines.forEach(ln => {
     const pts = monthKeys.map((_, i) => `${xAt(i).toFixed(1)},${yAt(ln.values[i]).toFixed(1)}`).join(" ");
@@ -557,7 +700,7 @@ function renderMultiLineSvg(monthKeys, lines, height = 232) {
   });
   monthKeys.forEach((m, i) => {
     const x = xAt(i);
-    svg += `<text x="${x}" y="${padT + plotH + 13}" transform="rotate(-35 ${x} ${padT + plotH + 13})" text-anchor="end" font-size="9.5" fill="#334155">${m==="2026-09"?"2026-09*":m}</text>`;
+    svg += `<text x="${x}" y="${padT + plotH + 13}" transform="rotate(-35 ${x} ${padT + plotH + 13})" text-anchor="end" font-size="9.5" fill="var(--slate)">${m==="2026-09"?"2026-09*":m}</text>`;
   });
   svg += `</svg></div><div class="legend-row">` +
     lines.map(l => `<span><span class="legend-dot" style="background:${l.color};"></span>${escHtml(l.label)}</span>`).join("") + `</div>`;
@@ -760,21 +903,25 @@ function render() {
       },
     ];
 
+    const mProcSpark = monthsOf(proc).map(m => sumBy(proc.filter(r => ymOf(r.txn_date) === m), "net_purchases_aed"));
+    const mOpexSpark = monthsOf(exp).map(m => sumBy(exp.filter(r => ymOf(r.txn_date) === m), "verified_opex_aed"));
+    const mSalesSpark = mKeys.map((_, i) => (sInv[i] || 0) + (sDn[i] || 0) + (sExp[i] || 0));
+
     root.innerHTML = `
       <div class="kpi-grid-exec">
         <div class="kpi" data-tip="<strong>Sales Revenue — Without Tax vs. With Tax</strong><br>Without Tax (Net): ${fmtAED(totSales)}<br>5% UAE Output VAT: ${fmtAED(totSalesVat)} (KSA Exports 0% VAT)<br>With Tax (Gross): ${fmtAED(totSalesGross)}">
           <div class="lbl">Sales Revenue (Excl. / Incl. Tax)</div>
-          <div class="val">${fmtShort(totSales)} <span style="font-size:12px;font-weight:600;color:#475569;">Net</span></div>
+          <div class="val-row"><div class="val">${fmtShort(totSales)} <span style="font-size:12px;font-weight:600;color:var(--slate);">Net</span></div>${renderSparklineSvg(mSalesSpark, COLORS.sales)}</div>
           <div class="note">Incl. 5% Tax: <strong>${fmtShort(totSalesGross)}</strong> (VAT ${fmtShort(totSalesVat)})${salesGrowth.yoyPct !== null ? ` &bull; May–Aug YoY: <strong>${fmtPct(salesGrowth.yoyPct)}</strong>` : ""}</div>
         </div>
         <div class="kpi indigo" data-tip="<strong>Steel Procurement (AED)</strong><br>Net UAE domestic stockist purchases + Overseas mill CIF imports converted at 1 USD = 3.6725 AED. Not COGS.">
           <div class="lbl">Steel Procurement (AED)</div>
-          <div class="val">${fmtShort(totProc)}</div>
+          <div class="val-row"><div class="val">${fmtShort(totProc)}</div>${renderSparklineSvg(mProcSpark, COLORS.purchase)}</div>
           <div class="note">UAE ${fmtShort(domProc)} + Imports ${fmtShort(impProcAED)}${procGrowth.yoyPct !== null ? ` &bull; May–Aug YoY: <strong>${fmtPct(procGrowth.yoyPct)}</strong>` : ""}</div>
         </div>
         <div class="kpi teal" data-tip="<strong>Verified Operating Expenses (AED)</strong><br>Direct logistics/slitting/duty + SG&amp;A &amp; aggregated PAYROLL_POOL. Excludes cargo customs valuation base &amp; truck CapEx; rent/depreciation not fully captured.">
           <div class="lbl">Verified Operating Expenses (AED)</div>
-          <div class="val">${fmtShort(totOpex)}</div>
+          <div class="val-row"><div class="val">${fmtShort(totOpex)}</div>${renderSparklineSvg(mOpexSpark, COLORS.expense)}</div>
           <div class="note">${totSales > 0 ? (100*totOpex/totSales).toFixed(2) : "0.00"}% of Net Sales &bull; Excl. cargo base, CapEx &amp; unrecorded rent/depr.</div>
         </div>
         <div class="kpi amber" data-tip="<strong>Accounts Receivable — 2025 AR (AED)</strong><br>Unposted 2025 domestic invoice balances only (2026 sales AR not in workbook). Breaks down into STATUS=1 backlog, PDCs, and True Open.">
@@ -1578,6 +1725,47 @@ function render() {
           ${renderHBarList(groupSum(pay.filter(r => r.payments_made_aed > 0), r => r.payment_method, "payments_made_aed"), COLORS.purchase, 8, fmtShort, recSupOut + recExpOut)}
         </div>
       </div>
+      ${(() => {
+        const simArMap = computeCustomerArSummary(pay, DATA.meta.cutoffDate);
+        const simBacklog = Object.values(simArMap).reduce((s, c) => s + c.backlog, 0);
+        const simPdc = Object.values(simArMap).reduce((s, c) => s + c.pdc, 0);
+        const simTrueOpen = Object.values(simArMap).reduce((s, c) => s + c.trueOpen, 0);
+        const simContra = sumBy(DATA.bilateral, "offsettable_contra_volume_aed");
+        const simDnGross = sumBy(sales.filter(r => r.transaction_type === "Domestic Delivery Note (Uninvoiced)"), "gross_revenue_aed");
+        const simDnVat = sumBy(sales.filter(r => r.transaction_type === "Domestic Delivery Note (Uninvoiced)"), "vat_aed");
+        return `<div class="sim-panel" id="wcSimulator" data-backlog="${simBacklog}" data-pdc="${simPdc}" data-open="${simTrueOpen}" data-contra="${simContra}" data-dngross="${simDnGross}" data-dnvat="${simDnVat}" data-outar="${outAR}">
+          <h3>Interactive Working Capital &amp; Cash-Impact Simulator <span class="pill pill-info">Illustrative Scenario Tool &bull; Driven by Real Filtered Figures</span></h3>
+          <div class="p-desc">Drag the sliders below to simulate the immediate balance-sheet &amp; liquidity impact of four concrete management actions (not a financial forecast).</div>
+          <div class="sim-grid">
+            <div class="sim-ctrl">
+              <div class="sim-ctrl-top">1. Post STATUS=1 AR Backlog <span id="simValBacklog">100%</span></div>
+              <input type="range" id="simSlBacklog" min="0" max="100" step="10" value="100">
+              <div class="sim-sub">Pool: ${fmtShort(simBacklog)} marked paid without posted cash</div>
+            </div>
+            <div class="sim-ctrl">
+              <div class="sim-ctrl-top">2. Collect True Open 2025 AR &amp; PDCs <span id="simValCollect">75%</span></div>
+              <input type="range" id="simSlCollect" min="0" max="100" step="5" value="75">
+              <div class="sim-sub">Pool: ${fmtShort(simTrueOpen)} open + ${fmtShort(simPdc)} PDCs</div>
+            </div>
+            <div class="sim-ctrl">
+              <div class="sim-ctrl-top">3. Execute Bilateral Contra-Netting <span id="simValContra">60%</span></div>
+              <input type="range" id="simSlContra" min="0" max="100" step="5" value="60">
+              <div class="sim-sub">Max offsettable across 8 dual-role traders: ${fmtShort(simContra)}</div>
+            </div>
+            <div class="sim-ctrl">
+              <div class="sim-ctrl-top">4. Convert Aug–Sep Uninvoiced DNs <span id="simValDn">100%</span></div>
+              <input type="range" id="simSlDn" min="0" max="100" step="10" value="100">
+              <div class="sim-sub">Unbilled gross DNs: ${fmtShort(simDnGross)} (5% VAT ${fmtShort(simDnVat)})</div>
+            </div>
+          </div>
+          <div class="sim-kpis">
+            <div class="sim-kpi"><div class="sk-lbl">Simulated Cash Inflow (2025 AR)</div><div class="sk-val" id="simOutCash">—</div><div class="sk-sub">From true open AR + PDC clearance</div></div>
+            <div class="sim-kpi sales"><div class="sk-lbl">Residual Unposted 2025 AR</div><div class="sk-val" id="simOutRemAr">—</div><div class="sk-sub" id="simOutArDrop">vs. ${fmtShort(outAR)} current unposted</div></div>
+            <div class="sim-kpi indigo"><div class="sk-lbl">Cheque Float Eliminated</div><div class="sk-val" id="simOutFloat">—</div><div class="sk-sub">Bilateral two-way settlement reduction</div></div>
+            <div class="sim-kpi warn"><div class="sk-lbl">DN Billing Regularized (Incl. VAT)</div><div class="sk-val" id="simOutDn">—</div><div class="sk-sub" id="simOutVat">Output VAT formalized</div></div>
+          </div>
+        </div>`;
+      })()}
       ${renderOptionBPrivacyNote("Recorded Cash Movement Transaction Register")}`;
 
   // =========================================================================
@@ -1735,7 +1923,281 @@ function render() {
       btn.addEventListener("click", () => { agingAsOf = btn.dataset.asof; render(); });
     });
   }
+
+  // Smooth view transition, active filter chips, sortable/searchable tables & What-If simulator
+  root.classList.remove("view-anim");
+  void root.offsetWidth;
+  root.classList.add("view-anim");
+  renderActiveChips(f, sales.length, proc.length);
+  enhanceTables(root);
+  bindWcSimulator();
 }
+
+function renderActiveChips(f, salesCnt, procCnt) {
+  const bar = document.getElementById("activeChips");
+  if (!bar) return;
+  const chips = [];
+  if (f.yr !== "ALL") chips.push({ id: "slYear", label: "Year: " + f.yr });
+  if (f.fromM !== "ALL") chips.push({ id: "slFrom", label: "From: " + f.fromM });
+  if (f.toM !== "ALL") chips.push({ id: "slTo", label: "To: " + f.toM });
+  if (f.prod !== "ALL") chips.push({ id: "slProd", label: "Category: " + f.prod });
+  if (f.party !== "ALL") chips.push({ id: "slParty", label: "Counterparty: " + f.party });
+  if (f.stream !== "ALL") chips.push({ id: "slStream", label: "Stream: " + f.stream });
+  if (!chips.length) {
+    bar.classList.remove("visible");
+    bar.innerHTML = "";
+    return;
+  }
+  bar.classList.add("visible");
+  bar.innerHTML = `<strong style="color:var(--navy);">Active Filters (${salesCnt} sales &bull; ${procCnt} proc rows):</strong>` +
+    chips.map(c => `<span class="f-chip">${escHtml(c.label)} <button type="button" data-clear-id="${c.id}" aria-label="Remove filter">&times;</button></span>`).join("") +
+    `<button type="button" class="chip-clear" id="btnChipClearAll">Clear All</button>`;
+  bar.querySelectorAll("[data-clear-id]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.getElementById(btn.dataset.clearId).value = "ALL";
+      syncPresetHighlight();
+      render();
+    });
+  });
+  const clrAll = document.getElementById("btnChipClearAll");
+  if (clrAll) clrAll.addEventListener("click", () => document.getElementById("btnReset").click());
+}
+
+function parseSortableVal(text) {
+  const cleaned = String(text || "").replace(/AED|USD|MT|,|%|\\$|\+/gi, "").replace(/\u2212/g, "-").trim();
+  const m = cleaned.match(/^-?\d+(\.\d+)?$/);
+  return m ? parseFloat(cleaned) : null;
+}
+
+function enhanceTables(container) {
+  container.querySelectorAll("table.tbl").forEach((tbl, idx) => {
+    if (tbl.dataset.enhanced === "1") return;
+    tbl.dataset.enhanced = "1";
+    const thead = tbl.querySelector("thead");
+    const tbody = tbl.querySelector("tbody");
+    if (!thead || !tbody) return;
+    const ths = Array.from(thead.querySelectorAll("th"));
+    const allRows = Array.from(tbody.querySelectorAll("tr"));
+    if (allRows.length < 2) return;
+
+    // Detect pinned summary/total row at bottom so sorting keeps totals pinned
+    const isTotalRow = tr => /total|grand|blended/i.test((tr.cells[0] && tr.cells[0].textContent) || "");
+    const pinnedBottom = allRows.filter(isTotalRow);
+    const dataRows = allRows.filter(r => !isTotalRow(r));
+
+    // Make columns clickable to sort
+    ths.forEach((th, colIdx) => {
+      th.classList.add("sortable");
+      th.title = "Click to sort";
+      th.addEventListener("click", () => {
+        const asc = !th.classList.contains("sort-asc");
+        ths.forEach(h => h.classList.remove("sort-asc", "sort-desc"));
+        th.classList.add(asc ? "sort-asc" : "sort-desc");
+        dataRows.sort((a, b) => {
+          const ta = (a.cells[colIdx]?.textContent || "").trim();
+          const tb = (b.cells[colIdx]?.textContent || "").trim();
+          const na = parseSortableVal(ta), nb = parseSortableVal(tb);
+          if (na !== null && nb !== null) return asc ? na - nb : nb - na;
+          return asc ? ta.localeCompare(tb) : tb.localeCompare(ta);
+        });
+        dataRows.forEach(r => tbody.appendChild(r));
+        pinnedBottom.forEach(r => tbody.appendChild(r));
+      });
+    });
+
+    // Add live table search bar automatically for tables with 6+ rows (skip tables with custom search already)
+    const panel = tbl.closest(".panel");
+    const hasCustomSearch = panel && panel.querySelector("input[type='text'], input[type='search']");
+    if (dataRows.length >= 6 && !hasCustomSearch && tbl.parentElement) {
+      const bar = document.createElement("div");
+      bar.className = "tbl-toolbar";
+      bar.innerHTML = `<input type="search" class="tbl-filter-input" placeholder="Filter table rows..." aria-label="Filter table ${idx + 1}"><span class="tbl-count">${dataRows.length} rows</span>`;
+      tbl.parentElement.insertBefore(bar, tbl);
+      const inp = bar.querySelector("input");
+      const cnt = bar.querySelector(".tbl-count");
+      inp.addEventListener("input", () => {
+        const q = inp.value.trim().toLowerCase();
+        let shown = 0;
+        dataRows.forEach(r => {
+          const ok = !q || r.textContent.toLowerCase().includes(q);
+          r.style.display = ok ? "" : "none";
+          if (ok) shown++;
+        });
+        cnt.textContent = q ? `${shown} of ${dataRows.length} rows` : `${dataRows.length} rows`;
+      });
+    }
+  });
+}
+
+function bindWcSimulator() {
+  const sim = document.getElementById("wcSimulator");
+  if (!sim) return;
+  const backlog = Number(sim.dataset.backlog) || 0;
+  const pdc = Number(sim.dataset.pdc) || 0;
+  const openAr = Number(sim.dataset.open) || 0;
+  const contra = Number(sim.dataset.contra) || 0;
+  const dnGross = Number(sim.dataset.dngross) || 0;
+  const dnVat = Number(sim.dataset.dnvat) || 0;
+  const outArBase = Number(sim.dataset.outar) || 0;
+
+  const update = () => {
+    const pBack = Number(document.getElementById("simSlBacklog").value) / 100;
+    const pColl = Number(document.getElementById("simSlCollect").value) / 100;
+    const pCon  = Number(document.getElementById("simSlContra").value) / 100;
+    const pDn   = Number(document.getElementById("simSlDn").value) / 100;
+
+    document.getElementById("simValBacklog").textContent = Math.round(pBack * 100) + "%";
+    document.getElementById("simValCollect").textContent = Math.round(pColl * 100) + "%";
+    document.getElementById("simValContra").textContent = Math.round(pCon * 100) + "%";
+    document.getElementById("simValDn").textContent = Math.round(pDn * 100) + "%";
+
+    const cashIn = (openAr + pdc) * pColl;
+    const postedClear = backlog * pBack;
+    const remAr = Math.max(0, outArBase - postedClear - cashIn);
+    const dropPct = outArBase > 0 ? (100 * (outArBase - remAr) / outArBase) : 0;
+    const floatSaved = contra * pCon;
+    const dnReg = dnGross * pDn;
+    const vatReg = dnVat * pDn;
+
+    document.getElementById("simOutCash").textContent = fmtShort(cashIn);
+    document.getElementById("simOutRemAr").textContent = fmtShort(remAr);
+    document.getElementById("simOutArDrop").textContent = `-${dropPct.toFixed(1)}% vs. ${fmtShort(outArBase)} unposted AR`;
+    document.getElementById("simOutFloat").textContent = fmtShort(floatSaved);
+    document.getElementById("simOutDn").textContent = fmtShort(dnReg);
+    document.getElementById("simOutVat").textContent = `Includes ${fmtShort(vatReg)} formalized 5% VAT`;
+  };
+  ["simSlBacklog", "simSlCollect", "simSlContra", "simSlDn"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("input", update);
+  });
+  update();
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  const btn = document.getElementById("btnTheme");
+  if (btn) btn.textContent = theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+  try { localStorage.setItem("steel_dash_theme", theme); } catch (e) {}
+}
+
+function syncPresetHighlight() {
+  const f = getFilters();
+  let match = "";
+  if (f.yr === "ALL" && f.fromM === "ALL" && f.toM === "ALL") match = "ALL";
+  else if (f.yr === "2025" && f.fromM === "ALL" && f.toM === "ALL") match = "2025";
+  else if (f.yr === "2026" && f.fromM === "ALL" && f.toM === "ALL") match = "2026";
+  else if (f.fromM === "2026-05" && f.toM === "2026-08") match = "YOY26";
+  else if (f.fromM === "2026-06" && f.toM === "2026-08") match = "LAST3";
+  else if (f.fromM === "2026-09" && f.toM === "2026-09") match = "SEP26";
+  document.querySelectorAll("#presetGroup .preset-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.preset === match);
+  });
+}
+
+function exportVisibleTablesCsv() {
+  const tables = Array.from(document.querySelectorAll("#viewRoot table.tbl"));
+  if (!tables.length) { alert("No summary tables on this page to export."); return; }
+  const esc = v => '"' + String(v || "").replace(/\s+/g, " ").trim().replace(/"/g, '""') + '"';
+  const lines = [];
+  tables.forEach((tbl, i) => {
+    const h3 = tbl.closest(".panel")?.querySelector("h3")?.childNodes[0]?.textContent?.trim() || `Table_${i + 1}`;
+    if (i > 0) lines.push("");
+    lines.push(esc(h3));
+    tbl.querySelectorAll("tr").forEach(tr => {
+      if (tr.style.display === "none") return;
+      const cells = Array.from(tr.querySelectorAll("th, td")).map(c => esc(c.textContent));
+      if (cells.length) lines.push(cells.join(","));
+    });
+  });
+  const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `steel_analytics_page_${activePage}_summary.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+// Click-to-cross-filter delegation across bars and monthly SVG columns
+document.addEventListener("click", e => {
+  const bar = e.target.closest("[data-xfilter]");
+  if (bar) {
+    const type = bar.dataset.xfilter, val = bar.dataset.xval;
+    const selId = type === "party" ? "slParty" : "slProd";
+    const sel = document.getElementById(selId);
+    if (sel) {
+      sel.value = (sel.value === val) ? "ALL" : val;
+      syncPresetHighlight();
+      render();
+    }
+    return;
+  }
+  const mRect = e.target.closest("[data-xmonth]");
+  if (mRect) {
+    const ym = mRect.dataset.xmonth;
+    const slFrom = document.getElementById("slFrom");
+    const slTo = document.getElementById("slTo");
+    const slYr = document.getElementById("slYear");
+    if (slFrom.value === ym && slTo.value === ym) {
+      slFrom.value = "ALL"; slTo.value = "ALL";
+    } else {
+      slYr.value = "ALL"; slFrom.value = ym; slTo.value = ym;
+    }
+    syncPresetHighlight();
+    render();
+  }
+});
+
+// Period preset buttons
+document.querySelectorAll("#presetGroup .preset-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const p = btn.dataset.preset;
+    const slYr = document.getElementById("slYear");
+    const slFrom = document.getElementById("slFrom");
+    const slTo = document.getElementById("slTo");
+    slYr.value = "ALL"; slFrom.value = "ALL"; slTo.value = "ALL";
+    if (p === "2025") slYr.value = "2025";
+    else if (p === "2026") slYr.value = "2026";
+    else if (p === "YOY26") { slFrom.value = "2026-05"; slTo.value = "2026-08"; }
+    else if (p === "LAST3") { slFrom.value = "2026-06"; slTo.value = "2026-08"; }
+    else if (p === "SEP26") { slFrom.value = "2026-09"; slTo.value = "2026-09"; }
+    syncPresetHighlight();
+    render();
+  });
+});
+
+// Header toolbar controls (Dark Mode, CSV Export, Print/PDF)
+const btnTheme = document.getElementById("btnTheme");
+if (btnTheme) {
+  let savedTheme = "light";
+  try { savedTheme = localStorage.getItem("steel_dash_theme") || "light"; } catch (e) {}
+  applyTheme(savedTheme);
+  btnTheme.addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+  });
+}
+const btnExportCsv = document.getElementById("btnExportPageCsv");
+if (btnExportCsv) btnExportCsv.addEventListener("click", exportVisibleTablesCsv);
+const btnPrint = document.getElementById("btnPrint");
+if (btnPrint) btnPrint.addEventListener("click", () => window.print());
+
+// Keyboard shortcuts (D = theme, R = reset filters, Left/Right = switch pages)
+document.addEventListener("keydown", e => {
+  if (e.target && ["INPUT", "SELECT", "TEXTAREA"].includes(e.target.tagName)) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "d" || e.key === "D") {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+  } else if (e.key === "r" || e.key === "R") {
+    document.getElementById("btnReset").click();
+  } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+    const delta = e.key === "ArrowRight" ? 1 : -1;
+    const nextPg = ((activePage - 1 + delta + 11) % 11) + 1;
+    const tabBtn = document.querySelector(`#pageTabs button[data-page="${nextPg}"]`);
+    if (tabBtn) tabBtn.click();
+  }
+});
 
 // Floating tooltip event delegation (works across all SVG bars, lines & horizontal bars)
 const tipEl = document.getElementById("chartTooltip");
@@ -1762,11 +2224,12 @@ document.querySelectorAll("#pageTabs button").forEach(btn => {
 });
 
 ["slYear", "slFrom", "slTo", "slProd", "slParty", "slStream"].forEach(id => {
-  document.getElementById(id).addEventListener("change", render);
+  document.getElementById(id).addEventListener("change", () => { syncPresetHighlight(); render(); });
 });
 
 document.getElementById("btnReset").addEventListener("click", () => {
   ["slYear", "slFrom", "slTo", "slProd", "slParty", "slStream"].forEach(id => { document.getElementById(id).value = "ALL"; });
+  syncPresetHighlight();
   drillQuery = "";
   render();
 });
