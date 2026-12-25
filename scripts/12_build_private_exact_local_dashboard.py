@@ -312,7 +312,7 @@ function bindPrivateSalesLedgerEvents(salesRows) {
     # 4. Replace Option B public-safe titles, badges, banners & copy with accurate internal exact-value wording
     replacements = [
         (
-            "<title>Steel Company Financial &amp; Operational Analytics — 11-Page Interactive BI Dashboard</title>",
+            "<title>Steel Company Financial &amp; Operational Analytics — 12-Page Interactive BI Dashboard</title>",
             "<title>CONFIDENTIAL — INTERNAL MANAGEMENT USE ONLY | Steel Company Exact Financial Analytics Dashboard</title>",
         ),
         (
@@ -320,8 +320,8 @@ function bindPrivateSalesLedgerEvents(salesRows) {
             '"edition":"CONFIDENTIAL \\u2014 INTERNAL MANAGEMENT USE ONLY (Actual Unscaled Source Values)"',
         ),
         (
-            "11-Page Interactive BI Suite &bull; Option B Public-Safe Portfolio Edition (2025-03 &ndash; 2026-09* &bull; Generalized Scaled Figures)",
-            "11-Page Interactive BI Suite &bull; Internal Management Edition (2025-03-06 &ndash; 2026-09-15* &bull; Actual Unscaled Source Values)",
+            "12-Page Interactive BI Suite &bull; Option B Public-Safe Portfolio Edition (2025-03 &ndash; 2026-09* &bull; Generalized Scaled Figures)",
+            "12-Page Interactive BI Suite &bull; Internal Management Edition (2025-03-06 &ndash; 2026-09-15* &bull; Actual Unscaled Source Values)",
         ),
         (
             '<span class="badge">Public-Safe Scaled Edition &bull; YYYY-MM Dates &bull; No Fabricated Profit</span>',

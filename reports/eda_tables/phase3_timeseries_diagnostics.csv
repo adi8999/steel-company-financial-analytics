@@ -1,0 +1,6 @@
+series_name,complete_window,n_months,mean_aed,median_aed,std_aed,cv_ratio,skewness,acf_lag1,acf_lag3,ols_monthly_slope_aed,trend_p_value,spearman_trend_rho,iqr_high_months,zero_months
+Total Net Sales Revenue,2025-05..2026-08,16,1152487.02,916668.73,1260391.04,1.09,1.56,-0.026,0.317,79829.1,0.2564,0.418,1,0
+UAE Domestic Net Sales,2025-05..2026-08,16,790541.46,419040.54,1084060.23,1.37,2.52,-0.044,0.355,98993.17,0.0924,0.624,1,0
+KSA Export Sales (Zero-Rated),2025-05..2026-08,16,361945.56,0.0,668504.81,1.85,1.81,0.405,-0.005,-19164.07,0.6143,-0.415,4,9
+Total Steel Procurement,2025-05..2026-08,16,1457412.3,1260716.53,1333791.91,0.92,0.94,-0.188,0.113,77931.71,0.2968,0.2,0,0
+Verified Operating Expenses,2025-04..2026-08,17,44780.17,43545.11,33261.0,0.74,0.25,0.769,0.201,3400.78,0.0339,0.537,0,0

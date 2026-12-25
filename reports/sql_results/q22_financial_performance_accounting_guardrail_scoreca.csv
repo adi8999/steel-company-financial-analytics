@@ -1,0 +1,7 @@
+metric_order,metric_code,metric_label,availability_status,numeric_value,unit,accounting_note
+1,VERIFIED_EXPENSE_TO_REVENUE_PCT,Verified Operating Expense-to-Net-Revenue Ratio (%),COMPUTABLE_PARTIAL_OPEX,3.85,%,"Tracked OpEx / Net Sales; excludes unrecorded warehouse rent, depreciation & bank LC fees"
+2,VERIFIED_PROCUREMENT_TO_REVENUE_PCT,Total Steel Procurement-to-Net-Revenue Ratio (%),COMPUTABLE_CASH_STOCK_BUILD,125.52,%,Exceeds 100% because Jan-26 received mill stock and Jun-26 open POs remain outside sold COGS
+3,RECORDED_2025_AR_POSTED_COLLECTION_PCT,2025 Domestic AR Cash-Posted Collection Rate (%),COMPUTABLE_2025_SUBLEDGER_ONLY,42.16,%,Posted receipts only; additional 50.8% of apparent unpaid 2025 AR sits in STATUS=1 unposted backlog
+4,COMPANY_WIDE_GROSS_PROFIT,Company-Wide GAAP Gross Profit / Gross Margin,UNAVAILABLE_MISSING_COGS_AND_CLOSING_STOCK,,AED,Intentionally NULL: 77.5% of post-Jan-2026 domestic sales omit item/MT weights & closing yard count is absent
+5,COMPANY_WIDE_NET_PROFIT,Company-Wide GAAP Net Profit,UNAVAILABLE_MISSING_COGS_RENT_DEPR_BANK_FEES,,AED,Intentionally NULL: Sales minus Purchases is never Net Profit without COGS and full accrual overheads
+6,COMPLETE_BALANCE_SHEET_WORKING_CAPITAL,Complete GAAP Net Working Capital (Current Assets - Current Liabilities),UNAVAILABLE_PARTIAL_SUBLEDGERS,,AED,"Intentionally NULL: Cash balance, 2026 AR/AP ledgers, and live Sep-2026 domestic inventory count are outside workbook"
