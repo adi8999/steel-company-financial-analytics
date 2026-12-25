@@ -1,0 +1,273 @@
+target_key,target_label,model_name,train_end_month,test_month,train_size,actual_aed,predicted_aed,error_aed,abs_error_aed
+total_net_revenue_aed,Monthly Net Sales Revenue,Naive_Last_Value,2025-12,2026-01,8,1753336.71,3660680.07,1907343.36,1907343.36
+total_net_revenue_aed,Monthly Net Sales Revenue,Seasonal_Naive_Lag3,2025-12,2026-01,8,1753336.71,1693401.31,-59935.4,59935.4
+total_net_revenue_aed,Monthly Net Sales Revenue,Moving_Average_3M,2025-12,2026-01,8,1753336.71,2109722.37,356385.66,356385.66
+total_net_revenue_aed,Monthly Net Sales Revenue,Simple_Exp_Smoothing,2025-12,2026-01,8,1753336.71,2929917.23,1176580.52,1176580.52
+total_net_revenue_aed,Monthly Net Sales Revenue,Holt_Linear_Trend,2025-12,2026-01,8,1753336.71,1877664.73,124328.02,124328.02
+total_net_revenue_aed,Monthly Net Sales Revenue,Holt_Damped_Trend,2025-12,2026-01,8,1753336.71,2056867.31,303530.6,303530.6
+total_net_revenue_aed,Monthly Net Sales Revenue,Holt_Winters_Additive_m4,2025-12,2026-01,8,1753336.71,2065062.47,311725.76,311725.76
+total_net_revenue_aed,Monthly Net Sales Revenue,Naive_Last_Value,2026-01,2026-02,9,858251.73,1753336.71,895084.98,895084.98
+total_net_revenue_aed,Monthly Net Sales Revenue,Seasonal_Naive_Lag3,2026-01,2026-02,9,858251.73,975085.73,116834.0,116834.0
+total_net_revenue_aed,Monthly Net Sales Revenue,Moving_Average_3M,2026-01,2026-02,9,858251.73,2129700.84,1271449.11,1271449.11
+total_net_revenue_aed,Monthly Net Sales Revenue,Simple_Exp_Smoothing,2026-01,2026-02,9,858251.73,2057287.8,1199036.07,1199036.07
+total_net_revenue_aed,Monthly Net Sales Revenue,Holt_Linear_Trend,2026-01,2026-02,9,858251.73,2193429.6,1335177.87,1335177.87
+total_net_revenue_aed,Monthly Net Sales Revenue,Holt_Damped_Trend,2026-01,2026-02,9,858251.73,2173331.25,1315079.52,1315079.52
+total_net_revenue_aed,Monthly Net Sales Revenue,Holt_Winters_Additive_m4,2026-01,2026-02,9,858251.73,2285684.68,1427432.95,1427432.95
+total_net_revenue_aed,Monthly Net Sales Revenue,Naive_Last_Value,2026-02,2026-03,10,4311628.13,858251.73,-3453376.4,3453376.4
+total_net_revenue_aed,Monthly Net Sales Revenue,Seasonal_Naive_Lag3,2026-02,2026-03,10,4311628.13,3660680.07,-650948.06,650948.06
+total_net_revenue_aed,Monthly Net Sales Revenue,Moving_Average_3M,2026-02,2026-03,10,4311628.13,2090756.17,-2220871.96,2220871.96
+total_net_revenue_aed,Monthly Net Sales Revenue,Simple_Exp_Smoothing,2026-02,2026-03,10,4311628.13,1469883.79,-2841744.34,2841744.34
+total_net_revenue_aed,Monthly Net Sales Revenue,Holt_Linear_Trend,2026-02,2026-03,10,4311628.13,2269292.31,-2042335.82,2042335.82
+total_net_revenue_aed,Monthly Net Sales Revenue,Holt_Damped_Trend,2026-02,2026-03,10,4311628.13,2133964.57,-2177663.56,2177663.56
+total_net_revenue_aed,Monthly Net Sales Revenue,Holt_Winters_Additive_m4,2026-02,2026-03,10,4311628.13,2033616.35,-2278011.78,2278011.78
+total_net_revenue_aed,Monthly Net Sales Revenue,Naive_Last_Value,2026-03,2026-04,11,56488.74,4311628.13,4255139.39,4255139.39
+total_net_revenue_aed,Monthly Net Sales Revenue,Seasonal_Naive_Lag3,2026-03,2026-04,11,56488.74,1753336.71,1696847.97,1696847.97
+total_net_revenue_aed,Monthly Net Sales Revenue,Moving_Average_3M,2026-03,2026-04,11,56488.74,2307738.86,2251250.12,2251250.12
+total_net_revenue_aed,Monthly Net Sales Revenue,Simple_Exp_Smoothing,2026-03,2026-04,11,56488.74,2664332.68,2607843.94,2607843.94
+total_net_revenue_aed,Monthly Net Sales Revenue,Holt_Linear_Trend,2026-03,2026-04,11,56488.74,3033799.63,2977310.89,2977310.89
+total_net_revenue_aed,Monthly Net Sales Revenue,Holt_Damped_Trend,2026-03,2026-04,11,56488.74,3054240.05,2997751.31,2997751.31
+total_net_revenue_aed,Monthly Net Sales Revenue,Holt_Winters_Additive_m4,2026-03,2026-04,11,56488.74,2870482.38,2813993.64,2813993.64
+total_net_revenue_aed,Monthly Net Sales Revenue,Naive_Last_Value,2026-04,2026-05,12,1577270.66,56488.74,-1520781.92,1520781.92
+total_net_revenue_aed,Monthly Net Sales Revenue,Seasonal_Naive_Lag3,2026-04,2026-05,12,1577270.66,858251.73,-719018.93,719018.93
+total_net_revenue_aed,Monthly Net Sales Revenue,Moving_Average_3M,2026-04,2026-05,12,1577270.66,1742122.87,164852.21,164852.21
+total_net_revenue_aed,Monthly Net Sales Revenue,Simple_Exp_Smoothing,2026-04,2026-05,12,1577270.66,1529079.64,-48191.02,48191.02
+total_net_revenue_aed,Monthly Net Sales Revenue,Holt_Linear_Trend,2026-04,2026-05,12,1577270.66,2606147.68,1028877.02,1028877.02
+total_net_revenue_aed,Monthly Net Sales Revenue,Holt_Damped_Trend,2026-04,2026-05,12,1577270.66,2236128.43,658857.77,658857.77
+total_net_revenue_aed,Monthly Net Sales Revenue,Holt_Winters_Additive_m4,2026-04,2026-05,12,1577270.66,2242582.11,665311.45,665311.45
+total_net_revenue_aed,Monthly Net Sales Revenue,Naive_Last_Value,2026-05,2026-06,13,1047266.36,1577270.66,530004.3,530004.3
+total_net_revenue_aed,Monthly Net Sales Revenue,Seasonal_Naive_Lag3,2026-05,2026-06,13,1047266.36,4311628.13,3264361.77,3264361.77
+total_net_revenue_aed,Monthly Net Sales Revenue,Moving_Average_3M,2026-05,2026-06,13,1047266.36,1981795.84,934529.48,934529.48
+total_net_revenue_aed,Monthly Net Sales Revenue,Simple_Exp_Smoothing,2026-05,2026-06,13,1047266.36,1519662.57,472396.21,472396.21
+total_net_revenue_aed,Monthly Net Sales Revenue,Holt_Linear_Trend,2026-05,2026-06,13,1047266.36,2604613.21,1557346.85,1557346.85
+total_net_revenue_aed,Monthly Net Sales Revenue,Holt_Damped_Trend,2026-05,2026-06,13,1047266.36,2102869.39,1055603.03,1055603.03
+total_net_revenue_aed,Monthly Net Sales Revenue,Holt_Winters_Additive_m4,2026-05,2026-06,13,1047266.36,2285391.91,1238125.55,1238125.55
+total_net_revenue_aed,Monthly Net Sales Revenue,Naive_Last_Value,2026-06,2026-07,14,626563.15,1047266.36,420703.21,420703.21
+total_net_revenue_aed,Monthly Net Sales Revenue,Seasonal_Naive_Lag3,2026-06,2026-07,14,626563.15,56488.74,-570074.41,570074.41
+total_net_revenue_aed,Monthly Net Sales Revenue,Moving_Average_3M,2026-06,2026-07,14,626563.15,893675.25,267112.1,267112.1
+total_net_revenue_aed,Monthly Net Sales Revenue,Simple_Exp_Smoothing,2026-06,2026-07,14,626563.15,1183989.4,557426.25,557426.25
+total_net_revenue_aed,Monthly Net Sales Revenue,Holt_Linear_Trend,2026-06,2026-07,14,626563.15,2491062.79,1864499.64,1864499.64
+total_net_revenue_aed,Monthly Net Sales Revenue,Holt_Damped_Trend,2026-06,2026-07,14,626563.15,1897150.65,1270587.5,1270587.5
+total_net_revenue_aed,Monthly Net Sales Revenue,Holt_Winters_Additive_m4,2026-06,2026-07,14,626563.15,2697551.48,2070988.33,2070988.33
+total_net_revenue_aed,Monthly Net Sales Revenue,Naive_Last_Value,2026-07,2026-08,15,1157334.83,626563.15,-530771.68,530771.68
+total_net_revenue_aed,Monthly Net Sales Revenue,Seasonal_Naive_Lag3,2026-07,2026-08,15,1157334.83,1577270.66,419935.83,419935.83
+total_net_revenue_aed,Monthly Net Sales Revenue,Moving_Average_3M,2026-07,2026-08,15,1157334.83,1083700.06,-73634.77,73634.77
+total_net_revenue_aed,Monthly Net Sales Revenue,Simple_Exp_Smoothing,2026-07,2026-08,15,1157334.83,1154461.87,-2872.96,2872.96
+total_net_revenue_aed,Monthly Net Sales Revenue,Holt_Linear_Trend,2026-07,2026-08,15,1157334.83,2430542.37,1273207.54,1273207.54
+total_net_revenue_aed,Monthly Net Sales Revenue,Holt_Damped_Trend,2026-07,2026-08,15,1157334.83,1657324.18,499989.35,499989.35
+total_net_revenue_aed,Monthly Net Sales Revenue,Holt_Winters_Additive_m4,2026-07,2026-08,15,1157334.83,1536413.09,379078.26,379078.26
+net_domestic_revenue_aed,UAE Domestic Net Sales,Naive_Last_Value,2025-12,2026-01,8,398420.92,1599296.09,1200875.17,1200875.17
+net_domestic_revenue_aed,UAE Domestic Net Sales,Seasonal_Naive_Lag3,2025-12,2026-01,8,398420.92,144324.91,-254096.01,254096.01
+net_domestic_revenue_aed,UAE Domestic Net Sales,Moving_Average_3M,2025-12,2026-01,8,398420.92,727760.38,329339.46,329339.46
+net_domestic_revenue_aed,UAE Domestic Net Sales,Simple_Exp_Smoothing,2025-12,2026-01,8,398420.92,1599296.07,1200875.15,1200875.15
+net_domestic_revenue_aed,UAE Domestic Net Sales,Holt_Linear_Trend,2025-12,2026-01,8,398420.92,2758931.99,2360511.07,2360511.07
+net_domestic_revenue_aed,UAE Domestic Net Sales,Holt_Damped_Trend,2025-12,2026-01,8,398420.92,2753133.81,2354712.89,2354712.89
+net_domestic_revenue_aed,UAE Domestic Net Sales,Holt_Winters_Additive_m4,2025-12,2026-01,8,398420.92,2725825.29,2327404.37,2327404.37
+net_domestic_revenue_aed,UAE Domestic Net Sales,Naive_Last_Value,2026-01,2026-02,9,858251.73,398420.92,-459830.81,459830.81
+net_domestic_revenue_aed,UAE Domestic Net Sales,Seasonal_Naive_Lag3,2026-01,2026-02,9,858251.73,439660.15,-418591.58,418591.58
+net_domestic_revenue_aed,UAE Domestic Net Sales,Moving_Average_3M,2026-01,2026-02,9,858251.73,812459.05,-45792.68,45792.68
+net_domestic_revenue_aed,UAE Domestic Net Sales,Simple_Exp_Smoothing,2026-01,2026-02,9,858251.73,576126.7,-282125.03,282125.03
+net_domestic_revenue_aed,UAE Domestic Net Sales,Holt_Linear_Trend,2026-01,2026-02,9,858251.73,690730.54,-167521.19,167521.19
+net_domestic_revenue_aed,UAE Domestic Net Sales,Holt_Damped_Trend,2026-01,2026-02,9,858251.73,676205.96,-182045.77,182045.77
+net_domestic_revenue_aed,UAE Domestic Net Sales,Holt_Winters_Additive_m4,2026-01,2026-02,9,858251.73,577643.12,-280608.61,280608.61
+net_domestic_revenue_aed,UAE Domestic Net Sales,Naive_Last_Value,2026-02,2026-03,10,4311628.13,858251.73,-3453376.4,3453376.4
+net_domestic_revenue_aed,UAE Domestic Net Sales,Seasonal_Naive_Lag3,2026-02,2026-03,10,4311628.13,1599296.09,-2712332.04,2712332.04
+net_domestic_revenue_aed,UAE Domestic Net Sales,Moving_Average_3M,2026-02,2026-03,10,4311628.13,951989.58,-3359638.55,3359638.55
+net_domestic_revenue_aed,UAE Domestic Net Sales,Simple_Exp_Smoothing,2026-02,2026-03,10,4311628.13,720154.46,-3591473.67,3591473.67
+net_domestic_revenue_aed,UAE Domestic Net Sales,Holt_Linear_Trend,2026-02,2026-03,10,4311628.13,966406.71,-3345221.42,3345221.42
+net_domestic_revenue_aed,UAE Domestic Net Sales,Holt_Damped_Trend,2026-02,2026-03,10,4311628.13,956623.72,-3355004.41,3355004.41
+net_domestic_revenue_aed,UAE Domestic Net Sales,Holt_Winters_Additive_m4,2026-02,2026-03,10,4311628.13,812942.77,-3498685.36,3498685.36
+net_domestic_revenue_aed,UAE Domestic Net Sales,Naive_Last_Value,2026-03,2026-04,11,56488.74,4311628.13,4255139.39,4255139.39
+net_domestic_revenue_aed,UAE Domestic Net Sales,Seasonal_Naive_Lag3,2026-03,2026-04,11,56488.74,398420.92,341932.18,341932.18
+net_domestic_revenue_aed,UAE Domestic Net Sales,Moving_Average_3M,2026-03,2026-04,11,56488.74,1856100.26,1799611.52,1799611.52
+net_domestic_revenue_aed,UAE Domestic Net Sales,Simple_Exp_Smoothing,2026-03,2026-04,11,56488.74,2889168.35,2832679.61,2832679.61
+net_domestic_revenue_aed,UAE Domestic Net Sales,Holt_Linear_Trend,2026-03,2026-04,11,56488.74,1938436.04,1881947.3,1881947.3
+net_domestic_revenue_aed,UAE Domestic Net Sales,Holt_Damped_Trend,2026-03,2026-04,11,56488.74,2258499.23,2202010.49,2202010.49
+net_domestic_revenue_aed,UAE Domestic Net Sales,Holt_Winters_Additive_m4,2026-03,2026-04,11,56488.74,1681399.31,1624910.57,1624910.57
+net_domestic_revenue_aed,UAE Domestic Net Sales,Naive_Last_Value,2026-04,2026-05,12,1577270.66,56488.74,-1520781.92,1520781.92
+net_domestic_revenue_aed,UAE Domestic Net Sales,Seasonal_Naive_Lag3,2026-04,2026-05,12,1577270.66,858251.73,-719018.93,719018.93
+net_domestic_revenue_aed,UAE Domestic Net Sales,Moving_Average_3M,2026-04,2026-05,12,1577270.66,1742122.87,164852.21,164852.21
+net_domestic_revenue_aed,UAE Domestic Net Sales,Simple_Exp_Smoothing,2026-04,2026-05,12,1577270.66,691001.67,-886268.99,886268.99
+net_domestic_revenue_aed,UAE Domestic Net Sales,Holt_Linear_Trend,2026-04,2026-05,12,1577270.66,1665973.03,88702.37,88702.37
+net_domestic_revenue_aed,UAE Domestic Net Sales,Holt_Damped_Trend,2026-04,2026-05,12,1577270.66,1647132.05,69861.39,69861.39
+net_domestic_revenue_aed,UAE Domestic Net Sales,Holt_Winters_Additive_m4,2026-04,2026-05,12,1577270.66,1038747.37,-538523.29,538523.29
+net_domestic_revenue_aed,UAE Domestic Net Sales,Naive_Last_Value,2026-05,2026-06,13,1047266.36,1577270.66,530004.3,530004.3
+net_domestic_revenue_aed,UAE Domestic Net Sales,Seasonal_Naive_Lag3,2026-05,2026-06,13,1047266.36,4311628.13,3264361.77,3264361.77
+net_domestic_revenue_aed,UAE Domestic Net Sales,Moving_Average_3M,2026-05,2026-06,13,1047266.36,1981795.84,934529.48,934529.48
+net_domestic_revenue_aed,UAE Domestic Net Sales,Simple_Exp_Smoothing,2026-05,2026-06,13,1047266.36,1130150.82,82884.46,82884.46
+net_domestic_revenue_aed,UAE Domestic Net Sales,Holt_Linear_Trend,2026-05,2026-06,13,1047266.36,1789069.74,741803.38,741803.38
+net_domestic_revenue_aed,UAE Domestic Net Sales,Holt_Damped_Trend,2026-05,2026-06,13,1047266.36,1767640.99,720374.63,720374.63
+net_domestic_revenue_aed,UAE Domestic Net Sales,Holt_Winters_Additive_m4,2026-05,2026-06,13,1047266.36,1784650.28,737383.92,737383.92
+net_domestic_revenue_aed,UAE Domestic Net Sales,Naive_Last_Value,2026-06,2026-07,14,626563.15,1047266.36,420703.21,420703.21
+net_domestic_revenue_aed,UAE Domestic Net Sales,Seasonal_Naive_Lag3,2026-06,2026-07,14,626563.15,56488.74,-570074.41,570074.41
+net_domestic_revenue_aed,UAE Domestic Net Sales,Moving_Average_3M,2026-06,2026-07,14,626563.15,893675.25,267112.1,267112.1
+net_domestic_revenue_aed,UAE Domestic Net Sales,Simple_Exp_Smoothing,2026-06,2026-07,14,626563.15,1093670.24,467107.09,467107.09
+net_domestic_revenue_aed,UAE Domestic Net Sales,Holt_Linear_Trend,2026-06,2026-07,14,626563.15,1777982.36,1151419.21,1151419.21
+net_domestic_revenue_aed,UAE Domestic Net Sales,Holt_Damped_Trend,2026-06,2026-07,14,626563.15,1760157.66,1133594.51,1133594.51
+net_domestic_revenue_aed,UAE Domestic Net Sales,Holt_Winters_Additive_m4,2026-06,2026-07,14,626563.15,2808276.75,2181713.6,2181713.6
+net_domestic_revenue_aed,UAE Domestic Net Sales,Naive_Last_Value,2026-07,2026-08,15,1157334.83,626563.15,-530771.68,530771.68
+net_domestic_revenue_aed,UAE Domestic Net Sales,Seasonal_Naive_Lag3,2026-07,2026-08,15,1157334.83,1577270.66,419935.83,419935.83
+net_domestic_revenue_aed,UAE Domestic Net Sales,Moving_Average_3M,2026-07,2026-08,15,1157334.83,1083700.06,-73634.77,73634.77
+net_domestic_revenue_aed,UAE Domestic Net Sales,Simple_Exp_Smoothing,2026-07,2026-08,15,1157334.83,766701.47,-390633.36,390633.36
+net_domestic_revenue_aed,UAE Domestic Net Sales,Holt_Linear_Trend,2026-07,2026-08,15,1157334.83,1687560.6,530225.77,530225.77
+net_domestic_revenue_aed,UAE Domestic Net Sales,Holt_Damped_Trend,2026-07,2026-08,15,1157334.83,1466035.49,308700.66,308700.66
+net_domestic_revenue_aed,UAE Domestic Net Sales,Holt_Winters_Additive_m4,2026-07,2026-08,15,1157334.83,1080290.92,-77043.91,77043.91
+export_revenue_aed,KSA Export Sales (Zero-Rated),Naive_Last_Value,2025-12,2026-01,8,1354915.79,2061383.98,706468.19,706468.19
+export_revenue_aed,KSA Export Sales (Zero-Rated),Seasonal_Naive_Lag3,2025-12,2026-01,8,1354915.79,1549076.4,194160.61,194160.61
+export_revenue_aed,KSA Export Sales (Zero-Rated),Moving_Average_3M,2025-12,2026-01,8,1354915.79,1381961.99,27046.2,27046.2
+export_revenue_aed,KSA Export Sales (Zero-Rated),Simple_Exp_Smoothing,2025-12,2026-01,8,1354915.79,1437514.03,82598.24,82598.24
+export_revenue_aed,KSA Export Sales (Zero-Rated),Holt_Linear_Trend,2025-12,2026-01,8,1354915.79,1542097.74,187181.95,187181.95
+export_revenue_aed,KSA Export Sales (Zero-Rated),Holt_Damped_Trend,2025-12,2026-01,8,1354915.79,1327226.43,-27689.36,27689.36
+export_revenue_aed,KSA Export Sales (Zero-Rated),Naive_Last_Value,2026-01,2026-02,9,0.0,1354915.79,1354915.79,1354915.79
+export_revenue_aed,KSA Export Sales (Zero-Rated),Seasonal_Naive_Lag3,2026-01,2026-02,9,0.0,535425.58,535425.58,535425.58
+export_revenue_aed,KSA Export Sales (Zero-Rated),Moving_Average_3M,2026-01,2026-02,9,0.0,1317241.78,1317241.78,1317241.78
+export_revenue_aed,KSA Export Sales (Zero-Rated),Simple_Exp_Smoothing,2026-01,2026-02,9,0.0,1383194.85,1383194.85,1383194.85
+export_revenue_aed,KSA Export Sales (Zero-Rated),Holt_Linear_Trend,2026-01,2026-02,9,0.0,1390832.05,1390832.05,1390832.05
+export_revenue_aed,KSA Export Sales (Zero-Rated),Holt_Damped_Trend,2026-01,2026-02,9,0.0,1383935.57,1383935.57,1383935.57
+export_revenue_aed,KSA Export Sales (Zero-Rated),Naive_Last_Value,2026-02,2026-03,10,0.0,0.0,0.0,0.0
+export_revenue_aed,KSA Export Sales (Zero-Rated),Seasonal_Naive_Lag3,2026-02,2026-03,10,0.0,2061383.98,2061383.98,2061383.98
+export_revenue_aed,KSA Export Sales (Zero-Rated),Moving_Average_3M,2026-02,2026-03,10,0.0,1138766.59,1138766.59,1138766.59
+export_revenue_aed,KSA Export Sales (Zero-Rated),Simple_Exp_Smoothing,2026-02,2026-03,10,0.0,762791.63,762791.63,762791.63
+export_revenue_aed,KSA Export Sales (Zero-Rated),Holt_Linear_Trend,2026-02,2026-03,10,0.0,1302972.83,1302972.83,1302972.83
+export_revenue_aed,KSA Export Sales (Zero-Rated),Holt_Damped_Trend,2026-02,2026-03,10,0.0,1138790.16,1138790.16,1138790.16
+export_revenue_aed,KSA Export Sales (Zero-Rated),Naive_Last_Value,2026-03,2026-04,11,0.0,0.0,0.0,0.0
+export_revenue_aed,KSA Export Sales (Zero-Rated),Seasonal_Naive_Lag3,2026-03,2026-04,11,0.0,1354915.79,1354915.79,1354915.79
+export_revenue_aed,KSA Export Sales (Zero-Rated),Moving_Average_3M,2026-03,2026-04,11,0.0,451638.6,451638.6,451638.6
+export_revenue_aed,KSA Export Sales (Zero-Rated),Simple_Exp_Smoothing,2026-03,2026-04,11,0.0,527060.44,527060.44,527060.44
+export_revenue_aed,KSA Export Sales (Zero-Rated),Holt_Linear_Trend,2026-03,2026-04,11,0.0,1098264.9,1098264.9,1098264.9
+export_revenue_aed,KSA Export Sales (Zero-Rated),Holt_Damped_Trend,2026-03,2026-04,11,0.0,841282.95,841282.95,841282.95
+export_revenue_aed,KSA Export Sales (Zero-Rated),Naive_Last_Value,2026-04,2026-05,12,0.0,0.0,0.0,0.0
+export_revenue_aed,KSA Export Sales (Zero-Rated),Seasonal_Naive_Lag3,2026-04,2026-05,12,0.0,0.0,0.0,0.0
+export_revenue_aed,KSA Export Sales (Zero-Rated),Moving_Average_3M,2026-04,2026-05,12,0.0,0.0,0.0,0.0
+export_revenue_aed,KSA Export Sales (Zero-Rated),Simple_Exp_Smoothing,2026-04,2026-05,12,0.0,120468.81,120468.81,120468.81
+export_revenue_aed,KSA Export Sales (Zero-Rated),Holt_Linear_Trend,2026-04,2026-05,12,0.0,171069.77,171069.77,171069.77
+export_revenue_aed,KSA Export Sales (Zero-Rated),Holt_Damped_Trend,2026-04,2026-05,12,0.0,720653.72,720653.72,720653.72
+export_revenue_aed,KSA Export Sales (Zero-Rated),Naive_Last_Value,2026-05,2026-06,13,0.0,0.0,0.0,0.0
+export_revenue_aed,KSA Export Sales (Zero-Rated),Seasonal_Naive_Lag3,2026-05,2026-06,13,0.0,0.0,0.0,0.0
+export_revenue_aed,KSA Export Sales (Zero-Rated),Moving_Average_3M,2026-05,2026-06,13,0.0,0.0,0.0,0.0
+export_revenue_aed,KSA Export Sales (Zero-Rated),Simple_Exp_Smoothing,2026-05,2026-06,13,0.0,46045.11,46045.11,46045.11
+export_revenue_aed,KSA Export Sales (Zero-Rated),Holt_Linear_Trend,2026-05,2026-06,13,0.0,59861.97,59861.97,59861.97
+export_revenue_aed,KSA Export Sales (Zero-Rated),Holt_Damped_Trend,2026-05,2026-06,13,0.0,94389.41,94389.41,94389.41
+export_revenue_aed,KSA Export Sales (Zero-Rated),Naive_Last_Value,2026-06,2026-07,14,0.0,0.0,0.0,0.0
+export_revenue_aed,KSA Export Sales (Zero-Rated),Seasonal_Naive_Lag3,2026-06,2026-07,14,0.0,0.0,0.0,0.0
+export_revenue_aed,KSA Export Sales (Zero-Rated),Moving_Average_3M,2026-06,2026-07,14,0.0,0.0,0.0,0.0
+export_revenue_aed,KSA Export Sales (Zero-Rated),Simple_Exp_Smoothing,2026-06,2026-07,14,0.0,18540.21,18540.21,18540.21
+export_revenue_aed,KSA Export Sales (Zero-Rated),Holt_Linear_Trend,2026-06,2026-07,14,0.0,30366.19,30366.19,30366.19
+export_revenue_aed,KSA Export Sales (Zero-Rated),Holt_Damped_Trend,2026-06,2026-07,14,0.0,599988.46,599988.46,599988.46
+export_revenue_aed,KSA Export Sales (Zero-Rated),Naive_Last_Value,2026-07,2026-08,15,0.0,0.0,0.0,0.0
+export_revenue_aed,KSA Export Sales (Zero-Rated),Seasonal_Naive_Lag3,2026-07,2026-08,15,0.0,0.0,0.0,0.0
+export_revenue_aed,KSA Export Sales (Zero-Rated),Moving_Average_3M,2026-07,2026-08,15,0.0,0.0,0.0,0.0
+export_revenue_aed,KSA Export Sales (Zero-Rated),Simple_Exp_Smoothing,2026-07,2026-08,15,0.0,7638.15,7638.15,7638.15
+export_revenue_aed,KSA Export Sales (Zero-Rated),Holt_Linear_Trend,2026-07,2026-08,15,0.0,39340.39,39340.39,39340.39
+export_revenue_aed,KSA Export Sales (Zero-Rated),Holt_Damped_Trend,2026-07,2026-08,15,0.0,27752.86,27752.86,27752.86
+total_procurement_aed,Total Steel Procurement,Naive_Last_Value,2025-12,2026-01,8,2704700.27,987052.25,-1717648.02,1717648.02
+total_procurement_aed,Total Steel Procurement,Seasonal_Naive_Lag3,2025-12,2026-01,8,2704700.27,2066049.4,-638650.87,638650.87
+total_procurement_aed,Total Steel Procurement,Moving_Average_3M,2025-12,2026-01,8,2704700.27,1580273.05,-1124427.22,1124427.22
+total_procurement_aed,Total Steel Procurement,Simple_Exp_Smoothing,2025-12,2026-01,8,2704700.27,987052.26,-1717648.01,1717648.01
+total_procurement_aed,Total Steel Procurement,Holt_Linear_Trend,2025-12,2026-01,8,2704700.27,1058685.77,-1646014.5,1646014.5
+total_procurement_aed,Total Steel Procurement,Holt_Damped_Trend,2025-12,2026-01,8,2704700.27,1029129.56,-1675570.71,1675570.71
+total_procurement_aed,Total Steel Procurement,Holt_Winters_Additive_m4,2025-12,2026-01,8,2704700.27,3918267.24,1213566.97,1213566.97
+total_procurement_aed,Total Steel Procurement,Naive_Last_Value,2026-01,2026-02,9,94050.99,2704700.27,2610649.28,2610649.28
+total_procurement_aed,Total Steel Procurement,Seasonal_Naive_Lag3,2026-01,2026-02,9,94050.99,1687717.51,1593666.52,1593666.52
+total_procurement_aed,Total Steel Procurement,Moving_Average_3M,2026-01,2026-02,9,94050.99,1793156.68,1699105.69,1699105.69
+total_procurement_aed,Total Steel Procurement,Simple_Exp_Smoothing,2026-01,2026-02,9,94050.99,2148284.73,2054233.74,2054233.74
+total_procurement_aed,Total Steel Procurement,Holt_Linear_Trend,2026-01,2026-02,9,94050.99,2681627.21,2587576.22,2587576.22
+total_procurement_aed,Total Steel Procurement,Holt_Damped_Trend,2026-01,2026-02,9,94050.99,2471434.02,2377383.03,2377383.03
+total_procurement_aed,Total Steel Procurement,Holt_Winters_Additive_m4,2026-01,2026-02,9,94050.99,2240162.05,2146111.06,2146111.06
+total_procurement_aed,Total Steel Procurement,Naive_Last_Value,2026-02,2026-03,10,2961657.72,94050.99,-2867606.73,2867606.73
+total_procurement_aed,Total Steel Procurement,Seasonal_Naive_Lag3,2026-02,2026-03,10,2961657.72,987052.25,-1974605.47,1974605.47
+total_procurement_aed,Total Steel Procurement,Moving_Average_3M,2026-02,2026-03,10,2961657.72,1261934.5,-1699723.22,1699723.22
+total_procurement_aed,Total Steel Procurement,Simple_Exp_Smoothing,2026-02,2026-03,10,2961657.72,1256803.11,-1704854.61,1704854.61
+total_procurement_aed,Total Steel Procurement,Holt_Linear_Trend,2026-02,2026-03,10,2961657.72,1903327.75,-1058329.97,1058329.97
+total_procurement_aed,Total Steel Procurement,Holt_Damped_Trend,2026-02,2026-03,10,2961657.72,1639959.37,-1321698.35,1321698.35
+total_procurement_aed,Total Steel Procurement,Holt_Winters_Additive_m4,2026-02,2026-03,10,2961657.72,0.0,-2961657.72,2961657.72
+total_procurement_aed,Total Steel Procurement,Naive_Last_Value,2026-03,2026-04,11,98706.17,2961657.72,2862951.55,2862951.55
+total_procurement_aed,Total Steel Procurement,Seasonal_Naive_Lag3,2026-03,2026-04,11,98706.17,2704700.27,2605994.1,2605994.1
+total_procurement_aed,Total Steel Procurement,Moving_Average_3M,2026-03,2026-04,11,98706.17,1920136.33,1821430.16,1821430.16
+total_procurement_aed,Total Steel Procurement,Simple_Exp_Smoothing,2026-03,2026-04,11,98706.17,1408433.84,1309727.67,1309727.67
+total_procurement_aed,Total Steel Procurement,Holt_Linear_Trend,2026-03,2026-04,11,98706.17,2295211.35,2196505.18,2196505.18
+total_procurement_aed,Total Steel Procurement,Holt_Damped_Trend,2026-03,2026-04,11,98706.17,2085340.5,1986634.33,1986634.33
+total_procurement_aed,Total Steel Procurement,Holt_Winters_Additive_m4,2026-03,2026-04,11,98706.17,2238334.37,2139628.2,2139628.2
+total_procurement_aed,Total Steel Procurement,Naive_Last_Value,2026-04,2026-05,12,241935.15,98706.17,-143228.98,143228.98
+total_procurement_aed,Total Steel Procurement,Seasonal_Naive_Lag3,2026-04,2026-05,12,241935.15,94050.99,-147884.16,147884.16
+total_procurement_aed,Total Steel Procurement,Moving_Average_3M,2026-04,2026-05,12,241935.15,1051471.63,809536.48,809536.48
+total_procurement_aed,Total Steel Procurement,Simple_Exp_Smoothing,2026-04,2026-05,12,241935.15,1299586.31,1057651.16,1057651.16
+total_procurement_aed,Total Steel Procurement,Holt_Linear_Trend,2026-04,2026-05,12,241935.15,1912124.67,1670189.52,1670189.52
+total_procurement_aed,Total Steel Procurement,Holt_Damped_Trend,2026-04,2026-05,12,241935.15,1630859.18,1388924.03,1388924.03
+total_procurement_aed,Total Steel Procurement,Holt_Winters_Additive_m4,2026-04,2026-05,12,241935.15,2781658.9,2539723.75,2539723.75
+total_procurement_aed,Total Steel Procurement,Naive_Last_Value,2026-05,2026-06,13,4610642.95,241935.15,-4368707.8,4368707.8
+total_procurement_aed,Total Steel Procurement,Seasonal_Naive_Lag3,2026-05,2026-06,13,4610642.95,2961657.72,-1648985.23,1648985.23
+total_procurement_aed,Total Steel Procurement,Moving_Average_3M,2026-05,2026-06,13,4610642.95,1100766.35,-3509876.6,3509876.6
+total_procurement_aed,Total Steel Procurement,Simple_Exp_Smoothing,2026-05,2026-06,13,4610642.95,1225691.79,-3384951.16,3384951.16
+total_procurement_aed,Total Steel Procurement,Holt_Linear_Trend,2026-05,2026-06,13,4610642.95,1644103.1,-2966539.85,2966539.85
+total_procurement_aed,Total Steel Procurement,Holt_Damped_Trend,2026-05,2026-06,13,4610642.95,1469439.4,-3141203.55,3141203.55
+total_procurement_aed,Total Steel Procurement,Holt_Winters_Additive_m4,2026-05,2026-06,13,4610642.95,660780.13,-3949862.82,3949862.82
+total_procurement_aed,Total Steel Procurement,Naive_Last_Value,2026-06,2026-07,14,1414894.69,4610642.95,3195748.26,3195748.26
+total_procurement_aed,Total Steel Procurement,Seasonal_Naive_Lag3,2026-06,2026-07,14,1414894.69,98706.17,-1316188.52,1316188.52
+total_procurement_aed,Total Steel Procurement,Moving_Average_3M,2026-06,2026-07,14,1414894.69,1650428.09,235533.4,235533.4
+total_procurement_aed,Total Steel Procurement,Simple_Exp_Smoothing,2026-06,2026-07,14,1414894.69,1465376.57,50481.88,50481.88
+total_procurement_aed,Total Steel Procurement,Holt_Linear_Trend,2026-06,2026-07,14,1414894.69,2331307.66,916412.97,916412.97
+total_procurement_aed,Total Steel Procurement,Holt_Damped_Trend,2026-06,2026-07,14,1414894.69,2122926.88,708032.19,708032.19
+total_procurement_aed,Total Steel Procurement,Holt_Winters_Additive_m4,2026-06,2026-07,14,1414894.69,2189792.42,774897.73,774897.73
+total_procurement_aed,Total Steel Procurement,Naive_Last_Value,2026-07,2026-08,15,1459292.17,1414894.69,-44397.48,44397.48
+total_procurement_aed,Total Steel Procurement,Seasonal_Naive_Lag3,2026-07,2026-08,15,1459292.17,241935.15,-1217357.02,1217357.02
+total_procurement_aed,Total Steel Procurement,Moving_Average_3M,2026-07,2026-08,15,1459292.17,2089157.6,629865.43,629865.43
+total_procurement_aed,Total Steel Procurement,Simple_Exp_Smoothing,2026-07,2026-08,15,1459292.17,1456120.37,-3171.8,3171.8
+total_procurement_aed,Total Steel Procurement,Holt_Linear_Trend,2026-07,2026-08,15,1459292.17,2268835.02,809542.85,809542.85
+total_procurement_aed,Total Steel Procurement,Holt_Damped_Trend,2026-07,2026-08,15,1459292.17,1978811.0,519518.83,519518.83
+total_procurement_aed,Total Steel Procurement,Holt_Winters_Additive_m4,2026-07,2026-08,15,1459292.17,1210491.87,-248800.3,248800.3
+total_verified_opex_aed,Verified Operating Expenses,Naive_Last_Value,2025-12,2026-01,9,55723.16,51626.44,-4096.72,4096.72
+total_verified_opex_aed,Verified Operating Expenses,Seasonal_Naive_Lag3,2025-12,2026-01,9,55723.16,77096.69,21373.53,21373.53
+total_verified_opex_aed,Verified Operating Expenses,Moving_Average_3M,2025-12,2026-01,9,55723.16,65213.85,9490.69,9490.69
+total_verified_opex_aed,Verified Operating Expenses,Simple_Exp_Smoothing,2025-12,2026-01,9,55723.16,51626.44,-4096.72,4096.72
+total_verified_opex_aed,Verified Operating Expenses,Holt_Linear_Trend,2025-12,2026-01,9,55723.16,56626.82,903.66,903.66
+total_verified_opex_aed,Verified Operating Expenses,Holt_Damped_Trend,2025-12,2026-01,9,55723.16,56488.98,765.82,765.82
+total_verified_opex_aed,Verified Operating Expenses,Holt_Winters_Additive_m4,2025-12,2026-01,9,55723.16,61201.93,5478.77,5478.77
+total_verified_opex_aed,Verified Operating Expenses,Naive_Last_Value,2026-01,2026-02,10,91041.71,55723.16,-35318.55,35318.55
+total_verified_opex_aed,Verified Operating Expenses,Seasonal_Naive_Lag3,2026-01,2026-02,10,91041.71,66918.41,-24123.3,24123.3
+total_verified_opex_aed,Verified Operating Expenses,Moving_Average_3M,2026-01,2026-02,10,91041.71,58089.34,-32952.37,32952.37
+total_verified_opex_aed,Verified Operating Expenses,Simple_Exp_Smoothing,2026-01,2026-02,10,91041.71,55723.16,-35318.55,35318.55
+total_verified_opex_aed,Verified Operating Expenses,Holt_Linear_Trend,2026-01,2026-02,10,91041.71,74626.7,-16415.01,16415.01
+total_verified_opex_aed,Verified Operating Expenses,Holt_Damped_Trend,2026-01,2026-02,10,91041.71,74076.59,-16965.12,16965.12
+total_verified_opex_aed,Verified Operating Expenses,Holt_Winters_Additive_m4,2026-01,2026-02,10,91041.71,71318.62,-19723.09,19723.09
+total_verified_opex_aed,Verified Operating Expenses,Naive_Last_Value,2026-02,2026-03,11,75543.63,91041.71,15498.08,15498.08
+total_verified_opex_aed,Verified Operating Expenses,Seasonal_Naive_Lag3,2026-02,2026-03,11,75543.63,51626.44,-23917.19,23917.19
+total_verified_opex_aed,Verified Operating Expenses,Moving_Average_3M,2026-02,2026-03,11,75543.63,66130.44,-9413.19,9413.19
+total_verified_opex_aed,Verified Operating Expenses,Simple_Exp_Smoothing,2026-02,2026-03,11,75543.63,91041.71,15498.08,15498.08
+total_verified_opex_aed,Verified Operating Expenses,Holt_Linear_Trend,2026-02,2026-03,11,75543.63,86670.52,11126.89,11126.89
+total_verified_opex_aed,Verified Operating Expenses,Holt_Damped_Trend,2026-02,2026-03,11,75543.63,85795.59,10251.96,10251.96
+total_verified_opex_aed,Verified Operating Expenses,Holt_Winters_Additive_m4,2026-02,2026-03,11,75543.63,84808.28,9264.65,9264.65
+total_verified_opex_aed,Verified Operating Expenses,Naive_Last_Value,2026-03,2026-04,12,104347.06,75543.63,-28803.43,28803.43
+total_verified_opex_aed,Verified Operating Expenses,Seasonal_Naive_Lag3,2026-03,2026-04,12,104347.06,55723.16,-48623.9,48623.9
+total_verified_opex_aed,Verified Operating Expenses,Moving_Average_3M,2026-03,2026-04,12,104347.06,74102.83,-30244.23,30244.23
+total_verified_opex_aed,Verified Operating Expenses,Simple_Exp_Smoothing,2026-03,2026-04,12,104347.06,75543.63,-28803.43,28803.43
+total_verified_opex_aed,Verified Operating Expenses,Holt_Linear_Trend,2026-03,2026-04,12,104347.06,92164.14,-12182.92,12182.92
+total_verified_opex_aed,Verified Operating Expenses,Holt_Damped_Trend,2026-03,2026-04,12,104347.06,91205.62,-13141.44,13141.44
+total_verified_opex_aed,Verified Operating Expenses,Holt_Winters_Additive_m4,2026-03,2026-04,12,104347.06,69212.75,-35134.31,35134.31
+total_verified_opex_aed,Verified Operating Expenses,Naive_Last_Value,2026-04,2026-05,13,79085.2,104347.06,25261.86,25261.86
+total_verified_opex_aed,Verified Operating Expenses,Seasonal_Naive_Lag3,2026-04,2026-05,13,79085.2,91041.71,11956.51,11956.51
+total_verified_opex_aed,Verified Operating Expenses,Moving_Average_3M,2026-04,2026-05,13,79085.2,90310.8,11225.6,11225.6
+total_verified_opex_aed,Verified Operating Expenses,Simple_Exp_Smoothing,2026-04,2026-05,13,79085.2,103074.79,23989.59,23989.59
+total_verified_opex_aed,Verified Operating Expenses,Holt_Linear_Trend,2026-04,2026-05,13,79085.2,102800.09,23714.89,23714.89
+total_verified_opex_aed,Verified Operating Expenses,Holt_Damped_Trend,2026-04,2026-05,13,79085.2,101654.52,22569.32,22569.32
+total_verified_opex_aed,Verified Operating Expenses,Holt_Winters_Additive_m4,2026-04,2026-05,13,79085.2,112268.18,33182.98,33182.98
+total_verified_opex_aed,Verified Operating Expenses,Naive_Last_Value,2026-05,2026-06,14,43545.11,79085.2,35540.09,35540.09
+total_verified_opex_aed,Verified Operating Expenses,Seasonal_Naive_Lag3,2026-05,2026-06,14,43545.11,75543.63,31998.52,31998.52
+total_verified_opex_aed,Verified Operating Expenses,Moving_Average_3M,2026-05,2026-06,14,43545.11,86325.3,42780.19,42780.19
+total_verified_opex_aed,Verified Operating Expenses,Simple_Exp_Smoothing,2026-05,2026-06,14,43545.11,82868.67,39323.56,39323.56
+total_verified_opex_aed,Verified Operating Expenses,Holt_Linear_Trend,2026-05,2026-06,14,43545.11,106062.3,62517.19,62517.19
+total_verified_opex_aed,Verified Operating Expenses,Holt_Damped_Trend,2026-05,2026-06,14,43545.11,103273.83,59728.72,59728.72
+total_verified_opex_aed,Verified Operating Expenses,Holt_Winters_Additive_m4,2026-05,2026-06,14,43545.11,117810.37,74265.26,74265.26
+total_verified_opex_aed,Verified Operating Expenses,Naive_Last_Value,2026-06,2026-07,15,27710.0,43545.11,15835.11,15835.11
+total_verified_opex_aed,Verified Operating Expenses,Seasonal_Naive_Lag3,2026-06,2026-07,15,27710.0,104347.06,76637.06,76637.06
+total_verified_opex_aed,Verified Operating Expenses,Moving_Average_3M,2026-06,2026-07,15,27710.0,75659.12,47949.12,47949.12
+total_verified_opex_aed,Verified Operating Expenses,Simple_Exp_Smoothing,2026-06,2026-07,15,27710.0,43545.11,15835.11,15835.11
+total_verified_opex_aed,Verified Operating Expenses,Holt_Linear_Trend,2026-06,2026-07,15,27710.0,101813.97,74103.97,74103.97
+total_verified_opex_aed,Verified Operating Expenses,Holt_Damped_Trend,2026-06,2026-07,15,27710.0,86081.06,58371.06,58371.06
+total_verified_opex_aed,Verified Operating Expenses,Holt_Winters_Additive_m4,2026-06,2026-07,15,27710.0,35888.26,8178.26,8178.26
+total_verified_opex_aed,Verified Operating Expenses,Naive_Last_Value,2026-07,2026-08,16,22407.7,27710.0,5302.3,5302.3
+total_verified_opex_aed,Verified Operating Expenses,Seasonal_Naive_Lag3,2026-07,2026-08,16,22407.7,79085.2,56677.5,56677.5
+total_verified_opex_aed,Verified Operating Expenses,Moving_Average_3M,2026-07,2026-08,16,22407.7,50113.44,27705.74,27705.74
+total_verified_opex_aed,Verified Operating Expenses,Simple_Exp_Smoothing,2026-07,2026-08,16,22407.7,27710.0,5302.3,5302.3
+total_verified_opex_aed,Verified Operating Expenses,Holt_Linear_Trend,2026-07,2026-08,16,22407.7,29986.27,7578.57,7578.57
+total_verified_opex_aed,Verified Operating Expenses,Holt_Damped_Trend,2026-07,2026-08,16,22407.7,28405.07,5997.37,5997.37
+total_verified_opex_aed,Verified Operating Expenses,Holt_Winters_Additive_m4,2026-07,2026-08,16,22407.7,27827.5,5419.8,5419.8

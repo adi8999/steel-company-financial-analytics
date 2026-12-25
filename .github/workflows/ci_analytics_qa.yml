@@ -1,0 +1,44 @@
+name: Financial Analytics Platform QA & Privacy CI
+
+on:
+  push:
+    branches: [ main, "feature/**" ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-analytics-platform:
+    name: ETL, SQL, Forecasting, 12-Page Dashboard & Privacy QA
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout public repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Set up Node.js 20 (for Dashboard JS VM Runtime QA)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Phase 1 ETL & 121-Check Data Quality Pipeline
+        run: python scripts/13_advanced_etl_pipeline.py
+
+      - name: Verify Phase 2 SQL Views & Window Queries on SQLite Mirror
+        run: python scripts/14_verify_advanced_mysql_views_and_analytics.py --login-path ""
+
+      - name: Run Full Pytest Automated Test Suite (ETL, SQL, Forecasting, Anomalies & 12-Page Dashboard)
+        run: python -m pytest -v
+
+      - name: Enforce Zero-Leak Confidentiality Guardrail
+        run: python scripts/09_final_privacy_and_integrity_audit.py

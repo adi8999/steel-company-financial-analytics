@@ -5,8 +5,9 @@ reports/internal/
 *.key_map.csv
 *_pii_*
 
-# Python / Jupyter / OS
+# Python / Jupyter / Pytest / OS
 __pycache__/
+.pytest_cache/
 .ipynb_checkpoints/
 .DS_Store
 .venv/

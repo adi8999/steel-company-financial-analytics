@@ -1,0 +1,47 @@
+reporting_month,product_category,purchase_itemized_mt,purchase_net_aed,avg_purchase_aed_per_mt,sales_itemized_mt,sales_gross_line_aed,avg_sales_aed_per_mt
+2025-05,Hot-Rolled (HR) Coil & Slit,34.563,77930.34,2254.73,34.563,88860.27,2570.97
+2025-06,Hot-Rolled (HR) Coil & Slit,32.627,76008.36,2329.62,32.627,83883.1,2570.97
+2025-06,Hot-Rolled (HR) Sheet,7.898,16782.19,2124.87,7.899,19686.85,2492.32
+2025-06,Hot-Rolled Chequered Sheet,3.742,8541.22,2282.53,3.85,9797.13,2544.71
+2025-06,Mild Steel (MS) Sheet,26.706,58853.23,2203.75,24.986,63583.38,2544.76
+2025-06,Structural Beams & Angles,23.562,65280.0,2770.56,23.562,70461.6,2990.48
+2025-07,Hot-Rolled (HR) Sheet,17.998,38718.35,2151.26,17.998,44856.63,2492.31
+2025-07,Hot-Rolled Chequered Sheet,31.833,73703.5,2315.32,31.833,88595.5,2783.13
+2025-07,Mild Steel (MS) Sheet,19.974,43494.09,2177.54,19.974,50830.43,2544.83
+2025-07,Structural Beams & Angles,12.204,33195.34,2720.04,12.204,36523.65,2992.76
+2025-08,Structural Beams & Angles,4.79,13838.0,2888.94,4.79,14829.1,3095.85
+2025-09,Hot-Rolled Chequered Sheet,0.0,0.0,,43.997,101572.79,2308.63
+2025-09,Tubes & Hollow Sections,0.0,0.0,,17.961,49004.54,2728.39
+2025-10,Hot-Rolled (HR) Sheet,457.54,976164.84,2133.51,657.612,1448074.46,2202.02
+2025-10,Hot-Rolled Chequered Sheet,0.0,0.0,,55.19,134428.65,2435.74
+2025-10,Hot-Rolled Heavy Plate,114.453,242528.03,2119.02,47.69,110898.2,2325.4
+2025-10,Tubes & Hollow Sections,17.961,33634.5,1872.64,0.0,0.0,
+2025-11,Hot-Rolled (HR) Coil & Slit,97.958,209450.98,2138.17,79.533,205983.9,2589.92
+2025-11,Hot-Rolled (HR) Sheet,118.325,242127.6,2046.29,304.64,668515.66,2194.44
+2025-11,Hot-Rolled Chequered Sheet,0.0,0.0,,14.462,34169.36,2362.7
+2025-11,Hot-Rolled Heavy Plate,0.0,0.0,,24.798,56599.43,2282.42
+2025-11,Transport & Handling Recharge,0.0,0.0,,0.0,9817.38,
+2025-12,Galvanized (GI) Coil & Slit,126.65,325617.62,2571.0,126.65,338576.59,2673.32
+2025-12,Hot-Rolled (HR) Coil & Slit,119.094,264323.18,2219.45,119.094,271821.71,2282.41
+2025-12,Hot-Rolled (HR) Sheet,129.746,289349.22,2230.12,1187.342,2524853.03,2126.47
+2025-12,Hot-Rolled Chequered Sheet,48.9,107762.23,2203.73,84.539,190077.49,2248.4
+2025-12,Hot-Rolled Heavy Plate,0.0,0.0,,41.966,98035.7,2336.07
+2025-12,Mild Steel (MS) Sheet,0.0,0.0,,102.051,237315.55,2325.46
+2026-01,Galvanized (GI) Coil & Slit,30.075,77323.22,2571.01,24.026,63031.75,2623.48
+2026-01,Hot-Rolled (HR) Coil & Slit,0.0,0.0,,84.361,186838.5,2214.75
+2026-01,Hot-Rolled (HR) Sheet,63.601,130146.9,2046.3,584.939,1280243.18,2188.68
+2026-01,Seamless & Line Pipe,0.0,0.0,,80.117,206703.53,2580.02
+2026-01,Tubes & Hollow Sections,5.797,16519.75,2849.71,5.797,16519.75,2849.71
+2026-02,Unspecified (Invoice Summary),0.0,94050.99,,0.0,858251.73,
+2026-03,Galvanized (GI) Coil & Slit,0.0,1803005.17,,41.16,164610.32,2728.41
+2026-03,Hot-Rolled (HR) Sheet,0.0,171439.88,,0.0,0.0,
+2026-03,Seamless & Line Pipe,0.0,747580.19,,0.0,0.0,
+2026-03,Unspecified (Invoice Summary),0.0,239632.48,,0.0,4147017.81,
+2026-04,Galvanized (GI) Coil & Slit,0.0,45896.81,,0.0,0.0,
+2026-04,Scaffolding & Painted Accessories,0.0,48173.75,,0.0,0.0,
+2026-04,Unspecified (Invoice Summary),0.0,0.0,,0.0,56488.74,
+2026-05,Unspecified (Invoice Summary),0.0,241935.15,,0.0,1577270.66,
+2026-06,Unspecified (Invoice Summary),0.0,564856.28,,0.0,1047266.36,
+2026-07,Unspecified (Invoice Summary),0.0,1430446.8,,0.0,763275.45,
+2026-08,Unspecified (Invoice Summary),0.0,1459292.17,,0.0,1157334.83,
+2026-09,Unspecified (Invoice Summary),0.0,1493850.7,,0.0,1327480.83,

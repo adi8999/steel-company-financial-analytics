@@ -1,0 +1,122 @@
+category,table_name,check_name,status,observed,expected,detail
+Source Integrity,2-ALL REPORT.xlsx,Immutable raw source workbook SHA-256 verification,PASS,27c3e0e441263d14...,27c3e0e441263d14...,Original source Excel file verified untouched
+Schema & Columns,dim_counterparties,dim_counterparties: required columns present,PASS,12 cols,0 missing required (8 checked),All required columns verified
+Row Count Conservation,dim_counterparties,dim_counterparties: normalized row count,PASS,97,97,Exact match (97 rows)
+Primary Key & Duplicates,dim_counterparties,dim_counterparties: PK (party_id) unique & non-null,PASS,"nulls=0, dups=0","nulls=0, dups=0",Primary key integrity holds
+Missing Value Control,dim_counterparties,dim_counterparties: zero NULLs in 4 critical fields,PASS,0 critical NULLs,0 critical NULLs,Optional NULLs isolated strictly to non-critical descriptive/weight fields
+Datatype Validation,dim_counterparties,dim_counterparties: numeric coercion & finite check (4 cols),PASS,0 invalid numeric cells,0 invalid numeric cells,All numeric/currency fields parse cleanly as finite numbers
+Schema & Columns,domestic_sales_documents,domestic_sales_documents: required columns present,PASS,12 cols,0 missing required (8 checked),All required columns verified
+Row Count Conservation,domestic_sales_documents,domestic_sales_documents: normalized row count,PASS,143,143,Exact match (143 rows)
+Primary Key & Duplicates,domestic_sales_documents,domestic_sales_documents: PK (document_no) unique & non-null,PASS,"nulls=0, dups=0","nulls=0, dups=0",Primary key integrity holds
+Missing Value Control,domestic_sales_documents,domestic_sales_documents: zero NULLs in 7 critical fields,PASS,0 critical NULLs,0 critical NULLs,Optional NULLs isolated strictly to non-critical descriptive/weight fields
+Datatype Validation,domestic_sales_documents,domestic_sales_documents: numeric coercion & finite check (4 cols),PASS,0 invalid numeric cells,0 invalid numeric cells,All numeric/currency fields parse cleanly as finite numbers
+Date Standardization,domestic_sales_documents,domestic_sales_documents: ISO YYYY-MM-DD & domain range (inv_date),PASS,0 invalid dates,0 invalid dates,All populated dates conform to ISO YYYY-MM-DD within valid business bounds
+Schema & Columns,domestic_sales_lines,domestic_sales_lines: required columns present,PASS,23 cols,0 missing required (8 checked),All required columns verified
+Row Count Conservation,domestic_sales_lines,domestic_sales_lines: normalized row count,PASS,174,174,Exact match (174 rows)
+Primary Key & Duplicates,domestic_sales_lines,domestic_sales_lines: PK (sales_line_id) unique & non-null,PASS,"nulls=0, dups=0","nulls=0, dups=0",Primary key integrity holds
+Missing Value Control,domestic_sales_lines,domestic_sales_lines: zero NULLs in 8 critical fields,PASS,0 critical NULLs,0 critical NULLs,Optional NULLs isolated strictly to non-critical descriptive/weight fields
+Datatype Validation,domestic_sales_lines,domestic_sales_lines: numeric coercion & finite check (3 cols),PASS,0 invalid numeric cells,0 invalid numeric cells,All numeric/currency fields parse cleanly as finite numbers
+Date Standardization,domestic_sales_lines,domestic_sales_lines: ISO YYYY-MM-DD & domain range (inv_date),PASS,0 invalid dates,0 invalid dates,All populated dates conform to ISO YYYY-MM-DD within valid business bounds
+Schema & Columns,sales_credit_notes,sales_credit_notes: required columns present,PASS,16 cols,0 missing required (8 checked),All required columns verified
+Row Count Conservation,sales_credit_notes,sales_credit_notes: normalized row count,PASS,6,6,Exact match (6 rows)
+Primary Key & Duplicates,sales_credit_notes,sales_credit_notes: PK (sales_cn_line_id) unique & non-null,PASS,"nulls=0, dups=0","nulls=0, dups=0",Primary key integrity holds
+Missing Value Control,sales_credit_notes,sales_credit_notes: zero NULLs in 8 critical fields,PASS,0 critical NULLs,0 critical NULLs,Optional NULLs isolated strictly to non-critical descriptive/weight fields
+Datatype Validation,sales_credit_notes,sales_credit_notes: numeric coercion & finite check (3 cols),PASS,0 invalid numeric cells,0 invalid numeric cells,All numeric/currency fields parse cleanly as finite numbers
+Date Standardization,sales_credit_notes,sales_credit_notes: ISO YYYY-MM-DD & domain range (cn_date),PASS,0 invalid dates,0 invalid dates,All populated dates conform to ISO YYYY-MM-DD within valid business bounds
+Schema & Columns,voided_sales_invoices,voided_sales_invoices: required columns present,PASS,5 cols,0 missing required (4 checked),All required columns verified
+Row Count Conservation,voided_sales_invoices,voided_sales_invoices: normalized row count,PASS,15,15,Exact match (15 rows)
+Primary Key & Duplicates,voided_sales_invoices,voided_sales_invoices: PK (sales_inv_no) unique & non-null,PASS,"nulls=0, dups=0","nulls=0, dups=0",Primary key integrity holds
+Missing Value Control,voided_sales_invoices,voided_sales_invoices: zero NULLs in 3 critical fields,PASS,0 critical NULLs,0 critical NULLs,Optional NULLs isolated strictly to non-critical descriptive/weight fields
+Datatype Validation,voided_sales_invoices,voided_sales_invoices: numeric coercion & finite check (2 cols),PASS,0 invalid numeric cells,0 invalid numeric cells,All numeric/currency fields parse cleanly as finite numbers
+Schema & Columns,export_invoices,export_invoices: required columns present,PASS,11 cols,0 missing required (7 checked),All required columns verified
+Row Count Conservation,export_invoices,export_invoices: normalized row count,PASS,63,63,Exact match (63 rows)
+Primary Key & Duplicates,export_invoices,export_invoices: PK (export_inv_no) unique & non-null,PASS,"nulls=0, dups=0","nulls=0, dups=0",Primary key integrity holds
+Missing Value Control,export_invoices,export_invoices: zero NULLs in 5 critical fields,PASS,0 critical NULLs,0 critical NULLs,Optional NULLs isolated strictly to non-critical descriptive/weight fields
+Datatype Validation,export_invoices,export_invoices: numeric coercion & finite check (3 cols),PASS,0 invalid numeric cells,0 invalid numeric cells,All numeric/currency fields parse cleanly as finite numbers
+Date Standardization,export_invoices,export_invoices: ISO YYYY-MM-DD & domain range (inv_date),PASS,0 invalid dates,0 invalid dates,All populated dates conform to ISO YYYY-MM-DD within valid business bounds
+Schema & Columns,export_lines,export_lines: required columns present,PASS,20 cols,0 missing required (9 checked),All required columns verified
+Row Count Conservation,export_lines,export_lines: normalized row count,PASS,271,271,Exact match (271 rows)
+Primary Key & Duplicates,export_lines,export_lines: PK (export_line_id) unique & non-null,PASS,"nulls=0, dups=0","nulls=0, dups=0",Primary key integrity holds
+Missing Value Control,export_lines,export_lines: zero NULLs in 9 critical fields,PASS,0 critical NULLs,0 critical NULLs,Optional NULLs isolated strictly to non-critical descriptive/weight fields
+Datatype Validation,export_lines,export_lines: numeric coercion & finite check (4 cols),PASS,0 invalid numeric cells,0 invalid numeric cells,All numeric/currency fields parse cleanly as finite numbers
+Date Standardization,export_lines,export_lines: ISO YYYY-MM-DD & domain range (inv_date),PASS,0 invalid dates,0 invalid dates,All populated dates conform to ISO YYYY-MM-DD within valid business bounds
+Schema & Columns,purchase_invoices,purchase_invoices: required columns present,PASS,12 cols,0 missing required (7 checked),All required columns verified
+Row Count Conservation,purchase_invoices,purchase_invoices: normalized row count,PASS,102,102,Exact match (102 rows)
+Primary Key & Duplicates,purchase_invoices,purchase_invoices: PK (purchase_invoice_id) unique & non-null,PASS,"nulls=0, dups=0","nulls=0, dups=0",Primary key integrity holds
+Missing Value Control,purchase_invoices,purchase_invoices: zero NULLs in 6 critical fields,PASS,0 critical NULLs,0 critical NULLs,Optional NULLs isolated strictly to non-critical descriptive/weight fields
+Datatype Validation,purchase_invoices,purchase_invoices: numeric coercion & finite check (4 cols),PASS,0 invalid numeric cells,0 invalid numeric cells,All numeric/currency fields parse cleanly as finite numbers
+Date Standardization,purchase_invoices,purchase_invoices: ISO YYYY-MM-DD & domain range (inv_date),PASS,0 invalid dates,0 invalid dates,All populated dates conform to ISO YYYY-MM-DD within valid business bounds
+Schema & Columns,purchase_lines,purchase_lines: required columns present,PASS,23 cols,0 missing required (8 checked),All required columns verified
+Row Count Conservation,purchase_lines,purchase_lines: normalized row count,PASS,138,138,Exact match (138 rows)
+Primary Key & Duplicates,purchase_lines,purchase_lines: PK (purchase_line_id) unique & non-null,PASS,"nulls=0, dups=0","nulls=0, dups=0",Primary key integrity holds
+Missing Value Control,purchase_lines,purchase_lines: zero NULLs in 8 critical fields,PASS,0 critical NULLs,0 critical NULLs,Optional NULLs isolated strictly to non-critical descriptive/weight fields
+Datatype Validation,purchase_lines,purchase_lines: numeric coercion & finite check (3 cols),PASS,0 invalid numeric cells,0 invalid numeric cells,All numeric/currency fields parse cleanly as finite numbers
+Date Standardization,purchase_lines,purchase_lines: ISO YYYY-MM-DD & domain range (inv_date),PASS,0 invalid dates,0 invalid dates,All populated dates conform to ISO YYYY-MM-DD within valid business bounds
+Schema & Columns,purchase_credit_notes,purchase_credit_notes: required columns present,PASS,19 cols,0 missing required (8 checked),All required columns verified
+Row Count Conservation,purchase_credit_notes,purchase_credit_notes: normalized row count,PASS,5,5,Exact match (5 rows)
+Primary Key & Duplicates,purchase_credit_notes,purchase_credit_notes: PK (purchase_cn_line_id) unique & non-null,PASS,"nulls=0, dups=0","nulls=0, dups=0",Primary key integrity holds
+Missing Value Control,purchase_credit_notes,purchase_credit_notes: zero NULLs in 7 critical fields,PASS,0 critical NULLs,0 critical NULLs,Optional NULLs isolated strictly to non-critical descriptive/weight fields
+Datatype Validation,purchase_credit_notes,purchase_credit_notes: numeric coercion & finite check (4 cols),PASS,0 invalid numeric cells,0 invalid numeric cells,All numeric/currency fields parse cleanly as finite numbers
+Date Standardization,purchase_credit_notes,purchase_credit_notes: ISO YYYY-MM-DD & domain range (cn_date),PASS,0 invalid dates,0 invalid dates,All populated dates conform to ISO YYYY-MM-DD within valid business bounds
+Schema & Columns,import_contracts,import_contracts: required columns present,PASS,9 cols,0 missing required (8 checked),All required columns verified
+Row Count Conservation,import_contracts,import_contracts: normalized row count,PASS,12,12,Exact match (12 rows)
+Primary Key & Duplicates,import_contracts,import_contracts: PK (contract_key) unique & non-null,PASS,"nulls=0, dups=0","nulls=0, dups=0",Primary key integrity holds
+Missing Value Control,import_contracts,import_contracts: zero NULLs in 5 critical fields,PASS,0 critical NULLs,0 critical NULLs,Optional NULLs isolated strictly to non-critical descriptive/weight fields
+Datatype Validation,import_contracts,import_contracts: numeric coercion & finite check (4 cols),PASS,0 invalid numeric cells,0 invalid numeric cells,All numeric/currency fields parse cleanly as finite numbers
+Date Standardization,import_contracts,import_contracts: ISO YYYY-MM-DD & domain range (contract_date),PASS,0 invalid dates,0 invalid dates,All populated dates conform to ISO YYYY-MM-DD within valid business bounds
+Schema & Columns,import_shipments,import_shipments: required columns present,PASS,19 cols,0 missing required (11 checked),All required columns verified
+Row Count Conservation,import_shipments,import_shipments: normalized row count,PASS,17,17,Exact match (17 rows)
+Primary Key & Duplicates,import_shipments,import_shipments: PK (import_shipment_id) unique & non-null,PASS,"nulls=0, dups=0","nulls=0, dups=0",Primary key integrity holds
+Missing Value Control,import_shipments,import_shipments: zero NULLs in 7 critical fields,PASS,0 critical NULLs,0 critical NULLs,Optional NULLs isolated strictly to non-critical descriptive/weight fields
+Datatype Validation,import_shipments,import_shipments: numeric coercion & finite check (3 cols),PASS,0 invalid numeric cells,0 invalid numeric cells,All numeric/currency fields parse cleanly as finite numbers
+Date Standardization,import_shipments,"import_shipments: ISO YYYY-MM-DD & domain range (contract_date,inv_date,received_date)",PASS,0 invalid dates,0 invalid dates,All populated dates conform to ISO YYYY-MM-DD within valid business bounds
+Schema & Columns,import_payments,import_payments: required columns present,PASS,9 cols,0 missing required (7 checked),All required columns verified
+Row Count Conservation,import_payments,import_payments: normalized row count,PASS,36,36,Exact match (36 rows)
+Primary Key & Duplicates,import_payments,import_payments: PK (import_payment_id) unique & non-null,PASS,"nulls=0, dups=0","nulls=0, dups=0",Primary key integrity holds
+Missing Value Control,import_payments,import_payments: zero NULLs in 7 critical fields,PASS,0 critical NULLs,0 critical NULLs,Optional NULLs isolated strictly to non-critical descriptive/weight fields
+Datatype Validation,import_payments,import_payments: numeric coercion & finite check (2 cols),PASS,0 invalid numeric cells,0 invalid numeric cells,All numeric/currency fields parse cleanly as finite numbers
+Date Standardization,import_payments,import_payments: ISO YYYY-MM-DD & domain range (payment_date),PASS,0 invalid dates,0 invalid dates,All populated dates conform to ISO YYYY-MM-DD within valid business bounds
+Schema & Columns,service_invoices,service_invoices: required columns present,PASS,13 cols,0 missing required (9 checked),All required columns verified
+Row Count Conservation,service_invoices,service_invoices: normalized row count,PASS,145,145,Exact match (145 rows)
+Primary Key & Duplicates,service_invoices,service_invoices: PK (service_invoice_id) unique & non-null,PASS,"nulls=0, dups=0","nulls=0, dups=0",Primary key integrity holds
+Missing Value Control,service_invoices,service_invoices: zero NULLs in 7 critical fields,PASS,0 critical NULLs,0 critical NULLs,Optional NULLs isolated strictly to non-critical descriptive/weight fields
+Datatype Validation,service_invoices,service_invoices: numeric coercion & finite check (6 cols),PASS,0 invalid numeric cells,0 invalid numeric cells,All numeric/currency fields parse cleanly as finite numbers
+Date Standardization,service_invoices,service_invoices: ISO YYYY-MM-DD & domain range (inv_date),PASS,0 invalid dates,0 invalid dates,All populated dates conform to ISO YYYY-MM-DD within valid business bounds
+Schema & Columns,service_lines,service_lines: required columns present,PASS,18 cols,0 missing required (12 checked),All required columns verified
+Row Count Conservation,service_lines,service_lines: normalized row count,PASS,171,171,Exact match (171 rows)
+Primary Key & Duplicates,service_lines,service_lines: PK (service_line_id) unique & non-null,PASS,"nulls=0, dups=0","nulls=0, dups=0",Primary key integrity holds
+Missing Value Control,service_lines,service_lines: zero NULLs in 8 critical fields,PASS,0 critical NULLs,0 critical NULLs,Optional NULLs isolated strictly to non-critical descriptive/weight fields
+Datatype Validation,service_lines,service_lines: numeric coercion & finite check (6 cols),PASS,0 invalid numeric cells,0 invalid numeric cells,All numeric/currency fields parse cleanly as finite numbers
+Date Standardization,service_lines,service_lines: ISO YYYY-MM-DD & domain range (inv_date),PASS,0 invalid dates,0 invalid dates,All populated dates conform to ISO YYYY-MM-DD within valid business bounds
+Schema & Columns,operating_expenses,operating_expenses: required columns present,PASS,15 cols,0 missing required (8 checked),All required columns verified
+Row Count Conservation,operating_expenses,operating_expenses: normalized row count,PASS,63,63,Exact match (63 rows)
+Primary Key & Duplicates,operating_expenses,operating_expenses: PK (expense_id) unique & non-null,PASS,"nulls=0, dups=0","nulls=0, dups=0",Primary key integrity holds
+Missing Value Control,operating_expenses,operating_expenses: zero NULLs in 7 critical fields,PASS,0 critical NULLs,0 critical NULLs,Optional NULLs isolated strictly to non-critical descriptive/weight fields
+Datatype Validation,operating_expenses,operating_expenses: numeric coercion & finite check (1 cols),PASS,0 invalid numeric cells,0 invalid numeric cells,All numeric/currency fields parse cleanly as finite numbers
+Date Standardization,operating_expenses,"operating_expenses: ISO YYYY-MM-DD & domain range (expense_date,payment_date)",PASS,0 invalid dates,0 invalid dates,All populated dates conform to ISO YYYY-MM-DD within valid business bounds
+Schema & Columns,receivables_2025,receivables_2025: required columns present,PASS,16 cols,0 missing required (11 checked),All required columns verified
+Row Count Conservation,receivables_2025,receivables_2025: normalized row count,PASS,41,41,Exact match (41 rows)
+Primary Key & Duplicates,receivables_2025,receivables_2025: PK (ar_line_id) unique & non-null,PASS,"nulls=0, dups=0","nulls=0, dups=0",Primary key integrity holds
+Missing Value Control,receivables_2025,receivables_2025: zero NULLs in 8 critical fields,PASS,0 critical NULLs,0 critical NULLs,Optional NULLs isolated strictly to non-critical descriptive/weight fields
+Datatype Validation,receivables_2025,receivables_2025: numeric coercion & finite check (4 cols),PASS,0 invalid numeric cells,0 invalid numeric cells,All numeric/currency fields parse cleanly as finite numbers
+Date Standardization,receivables_2025,"receivables_2025: ISO YYYY-MM-DD & domain range (inv_date,due_date,receipt_date)",PASS,0 invalid dates,0 invalid dates,All populated dates conform to ISO YYYY-MM-DD within valid business bounds
+Chronological Order,receivables_2025,receivables_2025: due_date >= inv_date,PASS,0 inversions,0 inversions,Contractual due dates never precede invoice dates
+Schema & Columns,payables_2025,payables_2025: required columns present,PASS,21 cols,0 missing required (12 checked),All required columns verified
+Row Count Conservation,payables_2025,payables_2025: normalized row count,PASS,96,96,Exact match (96 rows)
+Primary Key & Duplicates,payables_2025,payables_2025: PK (ap_line_id) unique & non-null,PASS,"nulls=0, dups=0","nulls=0, dups=0",Primary key integrity holds
+Missing Value Control,payables_2025,payables_2025: zero NULLs in 9 critical fields,PASS,0 critical NULLs,0 critical NULLs,Optional NULLs isolated strictly to non-critical descriptive/weight fields
+Datatype Validation,payables_2025,payables_2025: numeric coercion & finite check (5 cols),PASS,0 invalid numeric cells,0 invalid numeric cells,All numeric/currency fields parse cleanly as finite numbers
+Date Standardization,payables_2025,"payables_2025: ISO YYYY-MM-DD & domain range (inv_date,due_date,cheque_date)",PASS,0 invalid dates,0 invalid dates,All populated dates conform to ISO YYYY-MM-DD within valid business bounds
+Chronological Order,payables_2025,payables_2025: due_date >= inv_date,PASS,0 inversions,0 inversions,Contractual due dates never precede invoice dates
+Referential Integrity,ALL_18_TABLES,All 27 Foreign Key relationships zero-orphan check,PASS,0 orphan rows across 27 FKs,0 orphan rows,"100% referential integrity verified across dimension, header, and line tables"
+Financial Conservation,domestic_sales_documents vs domestic_sales_lines,Header (doc_net_aed) == Line (net_amount_aed) total,PASS,"drift=0.00 (14,112,856.56 vs 14,112,856.56)",drift <= 0.02,Zero header-to-line aggregation drift
+Financial Conservation,export_invoices vs export_lines,Header (invoice_net_aed) == Line (net_amount_aed) total,PASS,"drift=0.00 (5,791,128.96 vs 5,791,128.96)",drift <= 0.02,Zero header-to-line aggregation drift
+Financial Conservation,purchase_invoices vs purchase_lines,Header (invoice_net_aed) == Line (net_amount_aed) total,PASS,"drift=0.00 (11,761,453.06 vs 11,761,453.06)",drift <= 0.02,Zero header-to-line aggregation drift
+Financial Conservation,import_contracts vs import_shipments,Header (contract_value_usd) == Line (inv_value_usd) total,PASS,"drift=0.00 (3,575,660.73 vs 3,575,660.73)",drift <= 0.02,Zero header-to-line aggregation drift
+Financial Conservation,service_invoices vs service_lines,Header (invoice_opex_net_aed) == Line (opex_net_aed) total,PASS,"drift=0.00 (290,208.97 vs 290,208.97)",drift <= 0.02,Zero header-to-line aggregation drift
+Tax & Currency Arithmetic,domestic_sales_lines,Domestic Sales row-level Net + 5% VAT == Gross,PASS,max_row_drift=AED 0.0000,max_row_drift <= AED 0.05,Accounts for standard +/-0.01 Excel half-cent VAT rounding
+Tax & Currency Arithmetic,export_lines,KSA Overland Exports 0% zero-rated VAT & Net == Gross,PASS,"vat_sum=0.00, max_drift=0.0000","vat_sum=0.00, max_drift=0.00",All 271 KSA export lines verified zero-rated
+Tax & Currency Arithmetic,import_shipments & import_payments,USD * 3.6725 == AED peg conversion accuracy,PASS,"ship_drift=0.0050, wire_drift=0.0050",drift <= AED 0.05,Fixed UAE dirham peg applied consistently across all 17 shipments & 36 wires
+Financial Conservation,service_lines,Services forensic split (Raw = OpEx + PassThrough + CapEx),PASS,max_row_drift=AED 0.0000,max_row_drift <= AED 0.02,Every dirham of raw Services spend accounted for without silent loss
+Transformation Lineage,cleaning_audit_log,Zero-silent-discard cleaning audit log completeness,PASS,23 documented transformation/exclusion rules,>= 20 documented rules with explicit row counts & reasons,Total audited row actions logged = 1636
+Duplicate & Sequence Forensics,domestic_sales_documents,Reused Delivery Note sequence SAL_DN_034 preserved & flagged,PASS,flagged_docs=1,flagged_docs=1 (SAL_DN_034),Distinct customer dispatches sharing SAL_DN_034 preserved without silent deletion

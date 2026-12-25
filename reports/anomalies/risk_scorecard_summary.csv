@@ -1,0 +1,12 @@
+risk_category,severity_tier,flagged_count
+Unusual Procurement Surge,ELEVATED_WATCH,3
+Abnormal Transaction Pattern,ELEVATED_WATCH,1
+Unusual Expense Movement,ELEVATED_WATCH,1
+Monthly Revenue Drop,HIGH_RISK,2
+Billing & VAT Control Risk,HIGH_RISK,1
+Channel Structural Break,HIGH_RISK,1
+Customer Concentration Risk,HIGH_RISK,1
+Receivables Ledger Control Risk,HIGH_RISK,1
+Supplier Concentration Risk,HIGH_RISK,1
+Abnormal Transaction Pattern,STATISTICAL_OUTLIER,1
+Monthly Revenue Surge,STATISTICAL_OUTLIER,1
