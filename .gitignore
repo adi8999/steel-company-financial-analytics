@@ -2,6 +2,7 @@
 data/raw/
 data/internal/
 reports/internal/
+sales_dashboard_new/
 *.key_map.csv
 *_pii_*
 
