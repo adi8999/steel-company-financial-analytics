@@ -1,0 +1,275 @@
+// =============================================================================
+// Steel Company Business & Financial Analytics (UAE)
+// 49 Structured Production DAX Measures — Connected to `steel_dw` Star Schema
+// =============================================================================
+// Conventions:
+//   - Every ratio uses DIVIDE(numerator, denominator, BLANK()) for zero-safety.
+//   - Credit notes are stored SIGNED NEGATIVE in fact_sales_unified / procurement.
+//   - Physical Stock and Open Purchase Orders are NEVER combined silently.
+//   - Sales - Purchases is NEVER labeled Net Profit (no COGS/overhead ledger).
+//   - Exact Count: 49 measures across 6 Display Folders (M01..M49).
+// =============================================================================
+
+// ── Folder: 01 Revenue & Margin (10 measures) ───────────────────────────────
+
+// M01
+Net Sales (AED) =
+SUM(fact_sales_unified[net_amount_aed])
+
+// M02
+Output VAT 5% (AED) =
+SUM(fact_sales_unified[vat_amount_aed])
+
+// M03
+Gross Sales Incl. VAT (AED) =
+SUM(fact_sales_unified[gross_amount_aed])
+
+// M04
+Domestic Tax Invoice Sales (AED) =
+CALCULATE([Net Sales (AED)], fact_sales_unified[sales_stream] = "TAX_INVOICE")
+
+// M05
+Uninvoiced Delivery Note Sales (AED) =
+CALCULATE([Net Sales (AED)], fact_sales_unified[sales_stream] = "DELIVERY_NOTE")
+
+// M06
+Sales Credit Notes (AED) =
+CALCULATE([Net Sales (AED)], fact_sales_unified[sales_stream] = "SALES_CN")
+
+// M07
+KSA Export Sales 0% VAT (AED) =
+CALCULATE([Net Sales (AED)], fact_sales_unified[sales_stream] = "EXPORT_0PCT")
+
+// M08
+Effective Blended VAT % =
+DIVIDE([Output VAT 5% (AED)], [Net Sales (AED)], BLANK())
+
+// M09
+Uninvoiced DN Share % =
+DIVIDE([Uninvoiced Delivery Note Sales (AED)], [Net Sales (AED)], BLANK())
+
+// M10
+Avg Revenue per Document (AED) =
+DIVIDE([Net Sales (AED)], DISTINCTCOUNT(fact_sales_unified[document_no]), BLANK())
+
+// ── Folder: 02 Tonnage & Volume (7 measures) ────────────────────────────────
+
+// M11
+Sales Volume (MT) =
+SUM(fact_sales_unified[qty_mt])
+
+// M12
+Procurement Volume (MT) =
+SUM(fact_procurement_unified[qty_mt])
+
+// M13
+Sales Document Count =
+DISTINCTCOUNT(fact_sales_unified[document_no])
+
+// M14
+Active Customer Count =
+CALCULATE(
+    DISTINCTCOUNT(fact_sales_unified[counterparty_sk]),
+    fact_sales_unified[counterparty_sk] <> -1
+)
+
+// M15
+Realized ASP (AED/MT) =
+DIVIDE(
+    CALCULATE([Net Sales (AED)], NOT ISBLANK(fact_sales_unified[qty_mt]) && fact_sales_unified[qty_mt] > 0),
+    [Sales Volume (MT)],
+    BLANK()
+)
+
+// M16
+Avg Procurement Cost (AED/MT) =
+DIVIDE(
+    CALCULATE(SUM(fact_procurement_unified[net_amount_aed]), NOT ISBLANK(fact_procurement_unified[qty_mt]) && fact_procurement_unified[qty_mt] > 0),
+    [Procurement Volume (MT)],
+    BLANK()
+)
+
+// M17
+Gross Spread Indicator (AED/MT) =
+// Partial realized price spread ONLY — NOT company-wide GAAP gross margin!
+IF(
+    NOT ISBLANK([Realized ASP (AED/MT)]) && NOT ISBLANK([Avg Procurement Cost (AED/MT)]),
+    [Realized ASP (AED/MT)] - [Avg Procurement Cost (AED/MT)],
+    BLANK()
+)
+
+// ── Folder: 03 AR-AP & Cash Flow (10 measures) ──────────────────────────────
+
+// M18
+AR Outstanding 2025 (AED) =
+CALCULATE(SUM(fact_payments_and_balances[outstanding_aed]), fact_payments_and_balances[ledger_type] = "AR_2025_DOMESTIC")
+
+// M19
+AP Outstanding 2025 (AED) =
+CALCULATE(SUM(fact_payments_and_balances[outstanding_aed]), fact_payments_and_balances[ledger_type] = "AP_2025_DOMESTIC")
+
+// M20
+AR Overdue 90+ Days (AED) =
+CALCULATE(
+    [AR Outstanding 2025 (AED)],
+    fact_payments_and_balances[aging_bucket] = "OVER_90"
+)
+
+// M21
+AP Overdue 90+ Days (AED) =
+CALCULATE(
+    [AP Outstanding 2025 (AED)],
+    fact_payments_and_balances[aging_bucket] = "OVER_90"
+)
+
+// M22
+AR Overdue Share % =
+DIVIDE([AR Overdue 90+ Days (AED)], [AR Outstanding 2025 (AED)], BLANK())
+
+// M23
+AR Billed 2025 (AED) =
+CALCULATE(SUM(fact_payments_and_balances[billed_aed]), fact_payments_and_balances[ledger_type] = "AR_2025_DOMESTIC")
+
+// M24
+AR Collected Posted 2025 (AED) =
+CALCULATE(SUM(fact_payments_and_balances[settled_aed]), fact_payments_and_balances[ledger_type] = "AR_2025_DOMESTIC")
+
+// M25
+AR Collection Rate % =
+DIVIDE([AR Collected Posted 2025 (AED)], [AR Billed 2025 (AED)], BLANK())
+
+// M26
+Import Wire Outflows (USD) =
+CALCULATE(SUM(fact_payments_and_balances[payment_usd]), fact_payments_and_balances[ledger_type] = "IMPORT_WIRE_USD")
+
+// M27
+Verified Operating Expenses (AED) =
+SUM(fact_expenses_unified[verified_opex_aed])
+
+// ── Folder: 04 Inventory Turnover & Procurement (7 measures) ────────────────
+
+// M28
+Total Procurement Net (AED) =
+SUM(fact_procurement_unified[net_amount_aed])
+
+// M29
+Local Purchases Net (AED) =
+CALCULATE([Total Procurement Net (AED)], fact_procurement_unified[procurement_stream] IN {"LOCAL_PURCHASE", "PURCHASE_CN"})
+
+// M30
+Overseas Mill Imports (USD) =
+CALCULATE(SUM(fact_procurement_unified[amount_usd]), fact_procurement_unified[procurement_stream] = "OVERSEAS_IMPORT")
+
+// M31
+Physical Stock Value (AED Peg) =
+// Static Jan-26 received snapshot — STRICTLY EXCLUDES Open POs!
+CALCULATE([Total Procurement Net (AED)], fact_procurement_unified[inventory_bucket] = "PHYSICAL_STOCK")
+
+// M32
+Physical Stock Volume (MT) =
+CALCULATE(SUM(fact_procurement_unified[qty_mt]), fact_procurement_unified[inventory_bucket] = "PHYSICAL_STOCK")
+
+// M33
+Open Purchase Orders (AED Peg) =
+// Unreceived orders — NOT physical inventory!
+CALCULATE([Total Procurement Net (AED)], fact_procurement_unified[inventory_bucket] = "OPEN_ORDER")
+
+// M34
+Import-to-Stock Ratio % =
+DIVIDE(
+    [Physical Stock Value (AED Peg)],
+    CALCULATE([Total Procurement Net (AED)], fact_procurement_unified[procurement_stream] = "OVERSEAS_IMPORT"),
+    BLANK()
+)
+
+// ── Folder: 05 YoY-MoM Growth & Concentration (8 measures) ──────────────────
+
+// M35
+Net Sales PM (AED) =
+CALCULATE([Net Sales (AED)], DATEADD(dim_calendar[calendar_date], -1, MONTH))
+
+// M36
+MoM Sales Growth % =
+// Guard against comparing partial 2026-09* against full August 2026!
+IF(
+    MAX(dim_calendar[is_partial_month]) = 1,
+    BLANK(),
+    DIVIDE([Net Sales (AED)] - [Net Sales PM (AED)], ABS([Net Sales PM (AED)]), BLANK())
+)
+
+// M37
+Net Sales PY (AED) =
+CALCULATE([Net Sales (AED)], SAMEPERIODLASTYEAR(dim_calendar[calendar_date]))
+
+// M38
+YoY Sales Growth % =
+IF(
+    MAX(dim_calendar[is_partial_month]) = 1,
+    BLANK(),
+    DIVIDE([Net Sales (AED)] - [Net Sales PY (AED)], ABS([Net Sales PY (AED)]), BLANK())
+)
+
+// M39
+Net Sales YTD (AED) =
+TOTALYTD([Net Sales (AED)], dim_calendar[calendar_date])
+
+// M40
+OpEx to Revenue Ratio % =
+DIVIDE([Verified Operating Expenses (AED)], [Net Sales (AED)], BLANK())
+
+// M41
+Top 5 Customer Sales (AED) =
+CALCULATE(
+    [Net Sales (AED)],
+    TOPN(5, ALLSELECTED(dim_counterparty[party_display_name]), [Net Sales (AED)], DESC)
+)
+
+// M42
+Top 5 Customer Concentration % =
+DIVIDE(
+    [Top 5 Customer Sales (AED)],
+    CALCULATE([Net Sales (AED)], ALLSELECTED(dim_counterparty[party_display_name])),
+    BLANK()
+)
+
+// ── Folder: 06 Data Quality & Tie-Outs (7 measures) ─────────────────────────
+
+// M43
+Pass-Through Excluded (AED) =
+SUM(fact_expenses_unified[passthrough_excluded_aed])
+
+// M44
+CapEx Excluded from OpEx (AED) =
+SUM(fact_expenses_unified[capex_excluded_aed])
+
+// M45
+Unknown SK -1 Sales Rows =
+CALCULATE(
+    COUNTROWS(fact_sales_unified),
+    fact_sales_unified[date_sk] = -1 || fact_sales_unified[counterparty_sk] = -1
+)
+
+// M46
+Latest ETL Checks Passed =
+MAXX(vw_etl_dq_status_strip, vw_etl_dq_status_strip[checks_passed])
+
+// M47
+Latest ETL Checks Total =
+MAXX(vw_etl_dq_status_strip, vw_etl_dq_status_strip[checks_total])
+
+// M48
+Latest Quarantined Row Count =
+MAXX(vw_etl_dq_status_strip, vw_etl_dq_status_strip[quarantined_rows])
+
+// M49
+Data Quality Status Strip =
+VAR _status = SELECTEDVALUE(vw_etl_dq_status_strip[status], "UNKNOWN")
+VAR _batch  = SELECTEDVALUE(vw_etl_dq_status_strip[batch_id], "N/A")
+VAR _pass   = [Latest ETL Checks Passed]
+VAR _tot    = [Latest ETL Checks Total]
+VAR _quar   = [Latest Quarantined Row Count]
+RETURN
+    "ETL: " & _status & "  |  Recon: " & FORMAT(_pass, "0") & "/" & FORMAT(_tot, "0") & " PASS" &
+    "  |  Quarantined: " & FORMAT(_quar, "#,##0") &
+    "  |  Batch: " & _batch &
+    IF(MAX(dim_calendar[is_partial_month]) = 1, "  |  ⚠ Partial Month (2026-09*)", "")

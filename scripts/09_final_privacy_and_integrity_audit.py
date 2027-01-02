@@ -25,7 +25,7 @@ RAW = Path("data/raw/2-ALL REPORT.xlsx")
 EXPECTED_SHA = "27c3e0e441263d1435f9f1f88eeadd0c975d2943db8e3ddbb5aae6f33e1d0ca0"
 PII_MAP = Path("data/internal/pii_anonymization_map.csv")
 SENSITIVE_TOKENS_JSON = Path("data/internal/sensitive_audit_tokens.json")
-PRIVATE_DIRS = ("data/raw", "data/internal", "reports/internal", ".venv", ".git")
+PRIVATE_DIRS = ("data/raw", "data/internal", "reports/internal", "sales_dashboard_new", ".venv", ".git")
 TEXT_SUFFIXES = {".md", ".py", ".sql", ".csv", ".dax", ".pq", ".json", ".html", ".txt", ".ipynb", ".gitignore"}
 
 
